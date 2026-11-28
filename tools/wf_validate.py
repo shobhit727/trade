@@ -22,9 +22,9 @@ import pandas as pd
 
 logging.disable(logging.CRITICAL)
 
-from cryptobot.backtest.metrics import PerformanceMetrics  # noqa: E402
-from cryptobot.backtest.optimize import ParamSpec, optimize_strategy  # noqa: E402
-from cryptobot.backtest.runner import OhlcvBar, make_strategy, run_backtest  # noqa: E402
+from kestrel.backtest.metrics import PerformanceMetrics  # noqa: E402
+from kestrel.backtest.optimize import ParamSpec, optimize_strategy  # noqa: E402
+from kestrel.backtest.runner import OhlcvBar, make_strategy, run_backtest  # noqa: E402
 
 LOG = Path("PROJECT_MEMORY/32_WF_Validation_Log.md")
 

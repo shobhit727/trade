@@ -6,7 +6,7 @@
 
 | Error | Solution |
 |-------|----------|
-| `ModuleNotFoundError: No module named 'cryptobot'` | Run `pip install -e .` from project root |
+| `ModuleNotFoundError: No module named 'kestrel'` | Run `pip install -e .` from project root |
 | `ModuleNotFoundError: No module named 'ccxt'` | Run `pip install ccxt` |
 | `ModuleNotFoundError: No module named 'prometheus_client'` | Run `pip install prometheus-client` |
 | `ModuleNotFoundError: No module named 'asyncpg'` | Run `pip install asyncpg` |
@@ -124,7 +124,7 @@
 
 ```bash
 export APP_LOG_LEVEL=DEBUG
-python -m cryptobot.cli.main backtest --strategy trend_following --bars 100
+python -m kestrel.cli.main backtest --strategy trend_following --bars 100
 ```
 
 ### Debug in VS Code
@@ -134,7 +134,7 @@ python -m cryptobot.cli.main backtest --strategy trend_following --bars 100
   "name": "Python: Backtest",
   "type": "python",
   "request": "launch",
-  "module": "cryptobot.cli.main",
+  "module": "kestrel.cli.main",
   "args": ["backtest", "--strategy", "trend_following", "--bars", "500"],
   "console": "integratedTerminal",
   "justMyCode": true
@@ -154,7 +154,7 @@ debugpy.wait_for_client()
 
 ```bash
 # CPU profiling
-python -m cProfile -o profile.stats -m cryptobot.cli.main backtest --strategy trend_following --bars 1000
+python -m cProfile -o profile.stats -m kestrel.cli.main backtest --strategy trend_following --bars 1000
 
 # Analyze
 python -c "import pstats; p = pstats.Stats('profile.stats'); p.sort_stats('cumulative').print_stats(20)"
@@ -183,7 +183,7 @@ export APP_LOG_LEVEL=DEBUG  # DEBUG, INFO, WARNING, ERROR, CRITICAL
 {
   "timestamp": "2024-01-15T10:30:45.123Z",
   "level": "INFO",
-  "logger": "cryptobot.execution.engine",
+  "logger": "kestrel.execution.engine",
   "message": "Order submitted",
   "symbol": "BTCUSDT",
   "side": "BUY",
@@ -213,7 +213,7 @@ export APP_LOG_LEVEL=DEBUG  # DEBUG, INFO, WARNING, ERROR, CRITICAL
 - Commit: abc123
 
 **Steps to Reproduce:**
-1. Run `python -m cryptobot.cli.main backtest --strategy trend_following --bars 500`
+1. Run `python -m kestrel.cli.main backtest --strategy trend_following --bars 500`
 2. Observe error
 
 **Expected:** Backtest completes

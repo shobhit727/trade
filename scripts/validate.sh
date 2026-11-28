@@ -13,7 +13,7 @@ echo "  Data: $DATA_SOURCE"
 echo "  Symbol: $SYMBOL"
 echo "  Timeframe: $TIMEFRAME"
 
-python3 -m cryptobot.backtest.validation \
+python3 -m kestrel.backtest.validation \
     --source "$DATA_SOURCE" \
     --symbol "$SYMBOL" \
     --timeframe "$TIMEFRAME" \

@@ -80,7 +80,7 @@ def test_panel() -> pd.DataFrame:
 def ts_zscore(panel: pd.DataFrame, lookback: int) -> pd.DataFrame:
     """Catalog z-score, per symbol, over its own trailing `lookback` closes.
 
-    Reproduces `cryptobot.strategies.indicators.zscore`:
+    Reproduces `kestrel.strategies.indicators.zscore`:
         z = (last - mean(window)) / stdev(window)
     evaluated at every point of a rolling window. Population stdev (ddof=0), which is
     what `np.std()` returns in the catalog. Window uses only the current and prior

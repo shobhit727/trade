@@ -26,9 +26,9 @@ logging.disable(logging.CRITICAL)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from cryptobot.backtest.metrics import PerformanceMetrics  # noqa: E402
-from cryptobot.backtest.runner import OhlcvBar, make_strategy, run_backtest  # noqa: E402
-from cryptobot.strategies.registry import _STRATEGY_REGISTRY_MAP  # noqa: E402
+from kestrel.backtest.metrics import PerformanceMetrics  # noqa: E402
+from kestrel.backtest.runner import OhlcvBar, make_strategy, run_backtest  # noqa: E402
+from kestrel.strategies.registry import _STRATEGY_REGISTRY_MAP  # noqa: E402
 
 SYMBOLS = ["BTCUSDT", "ETHUSDT"]
 TIMEFRAMES = ["1m", "5m", "15m", "1h", "4h", "1d"]

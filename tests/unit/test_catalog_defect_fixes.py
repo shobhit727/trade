@@ -12,31 +12,31 @@ import math
 import numpy as np
 import pytest
 
-from cryptobot.strategies.catalog.adx_trend import (
+from kestrel.strategies.catalog.adx_trend import (
     AdxTrendConfig,
     AdxTrendStrategy,
     wilder_adx,
     wilder_di,
 )
-from cryptobot.strategies.catalog.atr_trailing_stop import (
+from kestrel.strategies.catalog.atr_trailing_stop import (
     AtrTrailingConfig,
     AtrTrailingStrategy,
 )
-from cryptobot.strategies.catalog.cointegration_strategy import (
+from kestrel.strategies.catalog.cointegration_strategy import (
     CointegrationConfig,
     CointegrationStrategy,
     _hedge_ratio,
     cointegration_zscore,
 )
-from cryptobot.strategies.catalog.correlation_gate import (
+from kestrel.strategies.catalog.correlation_gate import (
     CorrGateConfig,
     CorrGateStrategy,
     _pearson,
 )
-from cryptobot.strategies.catalog.donchian_channel import DonchianConfig, DonchianStrategy
-from cryptobot.strategies.catalog.flag_pattern import FlagConfig, FlagStrategy
-from cryptobot.strategies.catalog.gap_strategy import GapConfig, GapStrategy
-from cryptobot.strategies.catalog.gaussian_strategy import (
+from kestrel.strategies.catalog.donchian_channel import DonchianConfig, DonchianStrategy
+from kestrel.strategies.catalog.flag_pattern import FlagConfig, FlagStrategy
+from kestrel.strategies.catalog.gap_strategy import GapConfig, GapStrategy
+from kestrel.strategies.catalog.gaussian_strategy import (
     GaussianConfig,
     GaussianStrategy,
 )
@@ -455,7 +455,7 @@ def test_atr_trailing_keeps_a_peak_and_a_stop():
     assert state[1] == pytest.approx(11.2)
 
     # The stop ratchets: peak (held) minus multiplier*ATR rises as ATR decays.
-    from cryptobot.strategies.indicators import atr as _atr
+    from kestrel.strategies.indicators import atr as _atr
 
     highs, lows, closes = [], [], []
     atrs = []

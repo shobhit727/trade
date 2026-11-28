@@ -1,4 +1,4 @@
-"""Cross-check: my vectorised %R vs the real cryptobot indicator, bar for bar."""
+"""Cross-check: my vectorised %R vs the real kestrel indicator, bar for bar."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, "src")
-from cryptobot.strategies.indicators import williams_r  # noqa: E402
+from kestrel.strategies.indicators import williams_r  # noqa: E402
 from nsealgo.data.loader import load_symbol  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(__file__))

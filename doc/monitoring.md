@@ -2,14 +2,14 @@
 
 ## Overview
 
-Cryptobot provides comprehensive monitoring with Prometheus metrics, structured logging, health checks, and alerting.
+Kestrel provides comprehensive monitoring with Prometheus metrics, structured logging, health checks, and alerting.
 
 ## Metrics
 
 ### Prometheus Metrics
 
 ```python
-from cryptobot.monitoring.metrics import (
+from kestrel.monitoring.metrics import (
     record_order,
     record_fill,
     record_pnl,
@@ -91,7 +91,7 @@ record_routing_decision(
 ### Exposing Metrics
 
 ```python
-from cryptobot.monitoring.metrics import get_metrics_text, generate_latest, registry
+from kestrel.monitoring.metrics import get_metrics_text, generate_latest, registry
 
 # Text format (Prometheus scrape)
 metrics_text = get_metrics_text()
@@ -105,9 +105,9 @@ metrics_bytes = generate_latest(registry)
 ```yaml
 # prometheus.yml
 scrape_configs:
-  - job_name: 'cryptobot'
+  - job_name: 'kestrel'
     static_configs:
-      - targets: ['cryptobot:8080']
+      - targets: ['kestrel:8080']
     metrics_path: /metrics
 ```
 
@@ -116,7 +116,7 @@ scrape_configs:
 ### Structured Logging
 
 ```python
-from cryptobot.utils.logging import get_logger, configure_logging
+from kestrel.utils.logging import get_logger, configure_logging
 
 # Configure
 configure_logging(
@@ -143,7 +143,7 @@ logger.info(
 {
   "timestamp": "2024-01-15T10:30:45.123Z",
   "level": "INFO",
-  "logger": "cryptobot.execution.engine",
+  "logger": "kestrel.execution.engine",
   "message": "Order submitted",
   "symbol": "BTCUSDT",
   "side": "BUY",
@@ -156,7 +156,7 @@ logger.info(
 ### Log Levels
 
 ```python
-from cryptobot.utils.logging import configure_logging
+from kestrel.utils.logging import configure_logging
 
 configure_logging(
     level="DEBUG",          # DEBUG, INFO, WARNING, ERROR, CRITICAL
@@ -177,7 +177,7 @@ docker run --log-opt max-size=10m --log-opt max-file=3 ...
 ### Health Monitor
 
 ```python
-from cryptobot.monitoring.health import HealthMonitor, HealthCheck, ComponentType
+from kestrel.monitoring.health import HealthMonitor, HealthCheck, ComponentType
 
 monitor = HealthMonitor(check_interval=30.0)
 
@@ -205,7 +205,7 @@ overall_status = monitor.get_overall_status()
 ### Built-in Checkers
 
 ```python
-from cryptobot.monitoring.health import (
+from kestrel.monitoring.health import (
     ExchangeHealthChecker,
     DataFeedHealthChecker,
     DatabaseHealthChecker,
@@ -230,7 +230,7 @@ for check in checks:
 ### HealthCheck Definition
 
 ```python
-from cryptobot.monitoring.health import HealthCheck, ComponentType
+from kestrel.monitoring.health import HealthCheck, ComponentType
 
 check = HealthCheck(
     name="exchange_ping",
@@ -246,7 +246,7 @@ check = HealthCheck(
 ### Component Types
 
 ```python
-from cryptobot.monitoring.health import ComponentType
+from kestrel.monitoring.health import ComponentType
 
 ComponentType.EXCHANGE
 ComponentType.DATA_FEED
@@ -262,7 +262,7 @@ ComponentType.EXECUTION
 ### HealthResult
 
 ```python
-from cryptobot.monitoring.health import HealthResult, HealthStatus
+from kestrel.monitoring.health import HealthResult, HealthStatus
 
 result = HealthResult(
     check_name="exchange_ping",
@@ -277,7 +277,7 @@ result = HealthResult(
 ### ComponentHealth
 
 ```python
-from cryptobot.monitoring.health import ComponentHealth
+from kestrel.monitoring.health import ComponentHealth
 
 comp = ComponentHealth(
     component=ComponentType.EXCHANGE,
@@ -296,7 +296,7 @@ print(comp.is_healthy)    # True
 ### Health Status
 
 ```python
-from cryptobot.monitoring.health import HealthStatus
+from kestrel.monitoring.health import HealthStatus
 
 HealthStatus.HEALTHY
 HealthStatus.DEGRADED
@@ -324,7 +324,7 @@ if monitor.is_healthy():
 ### Health HTTP Endpoint
 
 ```python
-from cryptobot.utils.health_server import create_health_server
+from kestrel.utils.health_server import create_health_server
 
 app = create_health_server(monitor)
 
@@ -338,10 +338,10 @@ app = create_health_server(monitor)
 
 ```bash
 # Standalone
-python -m cryptobot.utils.health_server
+python -m kestrel.utils.health_server
 
 # In Docker
-docker run -p 8080:8080 cryptobot:latest serve --health-port 8080
+docker run -p 8080:8080 kestrel:latest serve --health-port 8080
 ```
 
 ## Alerting
@@ -349,7 +349,7 @@ docker run -p 8080:8080 cryptobot:latest serve --health-port 8080
 ### Alert Manager
 
 ```python
-from cryptobot.monitoring.alerting import (
+from kestrel.monitoring.alerting import (
     AlertManager,
     Alert,
     AlertSeverity,
@@ -362,7 +362,7 @@ from cryptobot.monitoring.alerting import (
 ### Alert Rules
 
 ```python
-from cryptobot.monitoring.alerting import AlertRule, AlertSeverity, AlertCategory
+from kestrel.monitoring.alerting import AlertRule, AlertSeverity, AlertCategory
 
 rule = AlertRule(
     name="high_drawdown",
@@ -379,7 +379,7 @@ rule = AlertRule(
 ### Channels
 
 ```python
-from cryptobot.monitoring.alerting import (
+from kestrel.monitoring.alerting import (
     TelegramChannel,
     DiscordChannel,
     EmailChannel,
@@ -425,7 +425,7 @@ manager.add_rule("high_drawdown", rule)
 ### Alert Severity
 
 ```python
-from cryptobot.monitoring.alerting import AlertSeverity
+from kestrel.monitoring.alerting import AlertSeverity
 
 AlertSeverity.INFO
 AlertSeverity.WARNING
@@ -436,7 +436,7 @@ AlertSeverity.EMERGENCY
 ### Alert Categories
 
 ```python
-from cryptobot.monitoring.alerting import AlertCategory
+from kestrel.monitoring.alerting import AlertCategory
 
 AlertCategory.SYSTEM
 AlertCategory.TRADING
@@ -494,7 +494,7 @@ alert = Alert(
 ### Built-in Rules
 
 ```python
-from cryptobot.monitoring.alerting import create_standard_rules
+from kestrel.monitoring.alerting import create_standard_rules
 
 rules = create_standard_rules(
     kill_switch_active=True,
@@ -536,7 +536,7 @@ for rule in rules:
 ```yaml
 # grafana/alerting/rules.yml
 groups:
-  - name: cryptobot
+  - name: kestrel
     rules:
       - alert: HighDrawdown
         expr: drawdown_pct > 0.15
@@ -616,12 +616,12 @@ with tracer.start_as_current_span("submit_order") as span:
 
 ## Files
 
-- `src/cryptobot/monitoring/metrics.py` - Prometheus metrics
-- `src/cryptobot/monitoring/alerting.py` - AlertManager
-- `src/cryptobot/monitoring/health.py` - HealthMonitor
-- `src/cryptobot/monitoring/dashboard.py` - Grafana JSON
-- `src/cryptobot/utils/logging.py` - Structured logging
-- `src/cryptobot/utils/health_server.py` - HTTP health endpoint
+- `src/kestrel/monitoring/metrics.py` - Prometheus metrics
+- `src/kestrel/monitoring/alerting.py` - AlertManager
+- `src/kestrel/monitoring/health.py` - HealthMonitor
+- `src/kestrel/monitoring/dashboard.py` - Grafana JSON
+- `src/kestrel/utils/logging.py` - Structured logging
+- `src/kestrel/utils/health_server.py` - HTTP health endpoint
 - `monitoring/prometheus/prometheus.yml` - Prometheus config
 - `monitoring/grafana/dashboards/*.json` - Grafana dashboards
 - `monitoring/alertmanager/alertmanager.yml` - Alertmanager config

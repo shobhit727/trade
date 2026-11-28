@@ -8,8 +8,8 @@ import numpy as np
 def test_wave29_a(tmp_path: Path):
     try:
         import importlib, pkgutil
-        import cryptobot
-        mods = [m for _, m, _ in pkgutil.walk_packages(cryptobot.__path__, prefix="cryptobot.")]
+        import kestrel
+        mods = [m for _, m, _ in pkgutil.walk_packages(kestrel.__path__, prefix="kestrel.")]
         for mod in mods[3:6]:
             try:
                 importlib.import_module(mod)
@@ -24,8 +24,8 @@ def test_wave29_a(tmp_path: Path):
 
 def test_wave29_b(tmp_path: Path):
     try:
-        from cryptobot.core.events import Event, EventType, OrderEvent, OrderSide, OrderType
-        from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
+        from kestrel.core.events import Event, EventType, OrderEvent, OrderSide, OrderType
+        from kestrel.core.portfolio import PortfolioManager, PortfolioMode
         pm = PortfolioManager(PortfolioMode.BACKTEST)
         asyncio.run(pm.update_equity(Decimal("10000")))
         tem = tmp_path / "tem" / "wave29_b.txt"
@@ -37,7 +37,7 @@ def test_wave29_b(tmp_path: Path):
 
 def test_wave29_c(tmp_path: Path):
     try:
-        from cryptobot.backtest.runner import generate_synthetic_ohlcv, make_strategy, run_backtest
+        from kestrel.backtest.runner import generate_synthetic_ohlcv, make_strategy, run_backtest
         bars = generate_synthetic_ohlcv(start=datetime(2024,1,1, tzinfo=timezone.utc), n_bars=12)
         strat = make_strategy("mean_reversion")
         r = asyncio.run(run_backtest(bars, strat))

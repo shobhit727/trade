@@ -3,7 +3,7 @@
 Three jobs, all before any parameter is chosen:
 
 1. Reproduce the `load_universe` cleaning report.
-2. **Verify** that my vectorised TEMA equals `cryptobot.strategies.indicators.tema`
+2. **Verify** that my vectorised TEMA equals `kestrel.strategies.indicators.tema`
    called bar-by-bar on the observed bar sequence. This is asserted numerically, not
    argued from reading the source.
 3. Check the source `TemaStrategy.signal` really is `close > tema` by calling it.
@@ -21,8 +21,8 @@ import pandas as pd
 
 sys.path.insert(0, "src")
 
-from cryptobot.strategies.catalog.tema_strategy import TemaConfig, TemaStrategy  # noqa: E402
-from cryptobot.strategies.indicators import tema as ref_tema  # noqa: E402
+from kestrel.strategies.catalog.tema_strategy import TemaConfig, TemaStrategy  # noqa: E402
+from kestrel.strategies.indicators import tema as ref_tema  # noqa: E402
 from nsealgo.data.loader import load_universe  # noqa: E402
 
 OUT = {}

@@ -5,7 +5,7 @@
 Generates realistic OHLCV data: synthetic prices use a vectorized, mean-reverting (Ornstein-Uhlenbeck) random walk in log space, so long runs never overflow and keep trading; generation is deterministic per `seed`.
 
 ```bash
-python -m cryptobot.cli.main backtest --strategy trend_following --bars 1000
+python -m kestrel.cli.main backtest --strategy trend_following --bars 1000
 ```
 
 **Characteristics**:
@@ -15,7 +15,7 @@ python -m cryptobot.cli.main backtest --strategy trend_following --bars 1000
 - Deterministic with seed for reproducibility
 
 ```python
-from cryptobot.backtest.data import generate_synthetic_ohlcv
+from kestrel.backtest.data import generate_synthetic_ohlcv
 
 bars = generate_synthetic_ohlcv(
     start=datetime(2024, 1, 1),
@@ -28,7 +28,7 @@ bars = generate_synthetic_ohlcv(
 ## CSV
 
 ```bash
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy trend_following \
   --source csv \
   --path ./data/btcusdt_1m.csv
@@ -48,7 +48,7 @@ timestamp,open,high,low,close,volume
 
 ```bash
 # With custom columns
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --source csv \
   --path ./data.csv \
   --timestamp-col timestamp \
@@ -62,7 +62,7 @@ python -m cryptobot.cli.main backtest \
 ## Parquet
 
 ```bash
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy trend_following \
   --source parquet \
   --path ./data/btcusdt.parquet
@@ -80,7 +80,7 @@ Supports partitioned and flat Parquet files. Must contain:
 ## TimescaleDB
 
 ```bash
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy trend_following \
   --source timescale \
   --symbol BTCUSDT \
@@ -96,8 +96,8 @@ python -m cryptobot.cli.main backtest \
 database:
   timescaledb_host: timescaledb
   timescaledb_port: 5432
-  timescaledb_name: cryptobot
-  timescaledb_user: cryptobot
+  timescaledb_name: kestrel
+  timescaledb_user: kestrel
   timescaledb_password: ${DB_PASSWORD}
   timescaledb_pool_size: 10
 ```
@@ -105,7 +105,7 @@ database:
 ### Programmatic Access
 
 ```python
-from cryptobot.backtest.data import load_bars
+from kestrel.backtest.data import load_bars
 
 bars = await load_bars(
     source="timescale",
@@ -119,7 +119,7 @@ bars = await load_bars(
 ## Synthetic Data Generation
 
 ```python
-from cryptobot.backtest.runner import generate_synthetic_ohlcv
+from kestrel.backtest.runner import generate_synthetic_ohlcv
 from datetime import datetime
 
 bars = generate_synthetic_ohlcv(
@@ -139,7 +139,7 @@ bars = generate_synthetic_ohlcv(
 ### Custom OhlcvDataset
 
 ```python
-from cryptobot.backtest.data import OhlcvDataset, OhlcvBar
+from kestrel.backtest.data import OhlcvDataset, OhlcvBar
 from decimal import Decimal
 from datetime import datetime
 
@@ -164,7 +164,7 @@ dataset = OhlcvDataset(bars=bars, symbol="BTCUSDT", source="custom")
 ### Custom Data Loader
 
 ```python
-from cryptobot.backtest.data import load_bars
+from kestrel.backtest.data import load_bars
 
 # Custom source (implement in runner.py)
 bars = await load_bars(
@@ -180,7 +180,7 @@ bars = await load_bars(
 ## OhlcvDataset API
 
 ```python
-from cryptobot.backtest.data import OhlcvDataset
+from kestrel.backtest.data import OhlcvDataset
 
 dataset = OhlcvDataset(bars=bars, symbol="BTCUSDT", source="csv")
 
@@ -204,7 +204,7 @@ bars_list = dataset.to_runner_bars()
 ## Data Cleaning
 
 ```python
-from cryptobot.data.cleaning import DataCleaner, validate_ohlcv
+from kestrel.data.cleaning import DataCleaner, validate_ohlcv
 
 cleaner = DataCleaner()
 
@@ -234,13 +234,13 @@ clean_trades = cleaner.clean_trades(raw_trades)
 ### TimescaleDB
 
 ```python
-from cryptobot.data.storage import TimescaleDBStorage, StorageConfig
+from kestrel.data.storage import TimescaleDBStorage, StorageConfig
 
 config = StorageConfig(
     timescaledb_host="localhost",
     timescaledb_port=5432,
-    timescaledb_name="cryptobot",
-    timescaledb_user="cryptobot",
+    timescaledb_name="kestrel",
+    timescaledb_user="kestrel",
     timescaledb_password="password",
 )
 
@@ -258,7 +258,7 @@ df = await storage.read_klines("BTCUSDT", "1m", start, end)
 ### Parquet Storage
 
 ```python
-from cryptobot.data.storage import ParquetStorage
+from kestrel.data.storage import ParquetStorage
 
 storage = ParquetStorage(config)
 
@@ -269,7 +269,7 @@ df = await storage.read_klines("BTCUSDT", "1m", start, end)
 ### Hybrid Storage
 
 ```python
-from cryptobot.data.storage import HybridStorage
+from kestrel.data.storage import HybridStorage
 
 # Writes to both TimescaleDB and Parquet
 storage = HybridStorage(config)
@@ -280,7 +280,7 @@ df = await storage.read_klines("BTCUSDT", "1m", start, end)
 ## Custom Data Source
 
 ```python
-from cryptobot.backtest.data import OhlcvDataset, OhlcvBar
+from kestrel.backtest.data import OhlcvDataset, OhlcvBar
 
 # Create custom bars
 bars = [
@@ -302,7 +302,7 @@ bars = [
 dataset = OhlcvDataset(bars=bars, symbol="BTCUSDT", source="custom")
 
 # Use in backtest
-from cryptobot.backtest.data import load_bars
+from kestrel.backtest.data import load_bars
 
 ds = load_bars(source="synthetic", symbol="BTCUSDT", timeframe="1h", n_bars=500)
 result = await run_backtest(ds.bars, strategy=strategy, symbol=ds.symbol)

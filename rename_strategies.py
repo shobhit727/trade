@@ -186,10 +186,10 @@ KEEP_AS_IS = {
     "zscore.py",
 }
 
-CATALOG_DIR = Path("/home/ph03n1x/trade/src/cryptobot/strategies/catalog")
+CATALOG_DIR = Path("/home/ph03n1x/trade/src/kestrel/strategies/catalog")
 
 def main():
-    catalog_dir = Path("/home/ph03n1x/trade/src/cryptobot/strategies/catalog")
+    catalog_dir = Path("/home/ph03n1x/trade/src/kestrel/strategies/catalog")
     
     # First, let's see what files exist
     existing_files = set(f.name for f in catalog_dir.iterdir() if f.is_file() and f.suffix == '.py')

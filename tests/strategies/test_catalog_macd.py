@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.macd_strategy import MacdStrategy
+from kestrel.strategies.catalog.macd_strategy import MacdStrategy
 
 
 def _series(up: bool):

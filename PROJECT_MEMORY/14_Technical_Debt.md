@@ -45,8 +45,8 @@
 - Many modules have unused imports.
 - ~~`docker-compose.yml` default profile references missing `monitoring/{loki,promtail,nginx}` dirs~~ — **RESOLVED**: scaffolded.
 - ~~`deploy/k8s/` missing `Service` and `HPA`~~ — **RESOLVED** (B053).
-- ~~**NEW** Rust workspace: 7 members declared in `Cargo.toml`; only `cryptobot-core` has manifest~~ — **RESOLVED 2026-08-04**: all 7 crates fleshed out (PyO3 0.29), fmt/clippy/test green.
-- **NEW** 6 dead empty dirs under `src/cryptobot/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/` — **RESOLVED 2026-07-31** (dirs removed).
+- ~~**NEW** Rust workspace: 7 members declared in `Cargo.toml`; only `kestrel-core` has manifest~~ — **RESOLVED 2026-08-04**: all 7 crates fleshed out (PyO3 0.29), fmt/clippy/test green.
+- **NEW** 6 dead empty dirs under `src/kestrel/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/` — **RESOLVED 2026-07-31** (dirs removed).
 
 ### Test coverage
 
@@ -74,7 +74,7 @@
 | Fix `docker-compose.yml` default profile (loki/promtail/nginx) | 0.5 day | Critical | **Done** |
 | Add `Service` + `HPA` to `deploy/k8s/` | 0.5 day | High | **Done** (B053) |
 | Implement `ml_strategy.py` or downgrade plan.md | 1-2 days | High | **Done** (B054) |
-| Remove dead dirs `src/cryptobot/{allocator,altdata,api,exchanges,funding,xmr}/` | 5 min | Medium | **Open** |
+| Remove dead dirs `src/kestrel/{allocator,altdata,api,exchanges,funding,xmr}/` | 5 min | Medium | **Open** |
 | Drop `lightgbm` from `requirements/prod.txt` | 5 min | Medium | **Done** (B055) |
 | Fix `configs/base.yaml` `ml.models.direction.type` mismatch | 5 min | Medium | **Done** (B058) |
 | Add `data/features.py` as alias | 1 day | Medium | **Done** (B056) |
@@ -83,7 +83,7 @@
 
 ## Removal candidates
 
-- 6 dead empty dirs under `src/cryptobot/`.
+- 6 dead empty dirs under `src/kestrel/`.
 - Stray `)` character in `plan.md` section 3.
 - Self-contradiction in `plan.md` Section 8 (claims Service + HPA done; Section 2 still says "No Service, no HPA"). Both wrong post-fix.
 
@@ -94,7 +94,7 @@
 
 ## Lazy noop fallbacks for monitoring (B051, resolved)
 
-When `prometheus_client` or `aiohttp` are absent, `cryptobot.monitoring.{metrics, alerting}` import cleanly:
+When `prometheus_client` or `aiohttp` are absent, `kestrel.monitoring.{metrics, alerting}` import cleanly:
 
 - `metrics.py` exposes `PROMETHEUS_AVAILABLE` and a `_NoOpMetric` stub that swallows `.inc/.set/.observe/.labels/.time/.info/.dec` calls.
 - `alerting.py` defers `import aiohttp` to the HTTP channel `_send` methods.

@@ -187,9 +187,9 @@ def update_test_file(filepath: Path):
     
     # Replace imports
     for old_name, new_name in RENAME_MAP.items():
-        # Pattern: from cryptobot.strategies.catalog.old_name import ...
-        old_import = f"from cryptobot.strategies.catalog.{old_name} import"
-        new_import = f"from cryptobot.strategies.catalog.{new_name} import"
+        # Pattern: from kestrel.strategies.catalog.old_name import ...
+        old_import = f"from kestrel.strategies.catalog.{old_name} import"
+        new_import = f"from kestrel.strategies.catalog.{new_name} import"
         if old_import in content:
             content = content.replace(old_import, new_import)
     

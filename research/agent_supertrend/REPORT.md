@@ -10,7 +10,7 @@
 
 | Field | Value |
 |-------|-------|
-| Strategy | `SupertrendStrategy` (`src/cryptobot/strategies/catalog/supertrend_strategy.py`) |
+| Strategy | `SupertrendStrategy` (`src/kestrel/strategies/catalog/supertrend_strategy.py`) |
 | Class / `name` | `SupertrendStrategy` / `"supertrend"` |
 | Config | `SupertrendConfig(period=10, multiplier=3.0, quantity=Decimal("1"))` |
 | Declared free parameters | `period` (ATR period), `multiplier` (band width). `quantity` is unused by `signal()`. |
@@ -35,7 +35,7 @@ Two distinct defects, both of which matter:
    signal — every `SupertrendConfig` produces byte-identical output. A config knob that
    does nothing is a bug, not a hyper-parameter.
 2. **The NaN guard is dead and wrong.** `if b != b` tests "ATR is NaN". But
-   `cryptobot.strategies.indicators.atr` **already returns NaN** when
+   `kestrel.strategies.indicators.atr` **already returns NaN** when
    `len(closes) < period + 1`, and `b` is a plain `float`, so on a *warm* bar
    `b != b` is `False` and the guard falls through to the one-day signal. Meanwhile on
    a *cold* bar `atr` returns NaN, `b != b` is `True`, but the `and` short-circuits on
@@ -158,7 +158,7 @@ the kind of thing that quietly develops a look-ahead:
 
 | Check | Result |
 |-------|--------|
-| ATR parity vs `cryptobot.strategies.indicators.atr` (4 symbols) | **exact**, `abs diff < 1e-9` |
+| ATR parity vs `kestrel.strategies.indicators.atr` (4 symbols) | **exact**, `abs diff < 1e-9` |
 | Independent stateful re-implementation (6 symbols × 4 variants) | **0 differing bars**, max abs diff 0.000 |
 | **Prefix invariance** (truncate input → earlier values must be unchanged), 5 cut points | **0 failures** |
 
@@ -482,7 +482,7 @@ cushions a slow bleed when the underlying signal has no edge.
 
 ## 7. Findings
 
-### 7.1 Bug report — `src/cryptobot/strategies/catalog/supertrend_strategy.py` is not Supertrend
+### 7.1 Bug report — `src/kestrel/strategies/catalog/supertrend_strategy.py` is not Supertrend
 
 **Severity: HIGH. This is a real defect in shipped source, not a research artifact.**
 
@@ -498,7 +498,7 @@ def signal(self, closes, highs, lows, volumes):
    signal — every `SupertrendConfig` produces identical output. A config knob that does
    nothing is a bug.
 2. **The NaN guard can never fire.** `b != b` is true only on a cold bar, but
-   `cryptobot...atr()` already returns NaN there *and* the `and` then requires
+   `kestrel...atr()` already returns NaN there *and* the `and` then requires
    `len(closes) < period + 1` — the two conditions coincide, so it degenerates to a
    length check that duplicates what `atr()` already enforces. On a warm bar `b != b` is
    `False` and the guard falls straight through to the 1-day signal.
@@ -512,9 +512,9 @@ the four *correct* Supertrend variants score **0.635 – 0.735**. Fixing the bug
 up-trend flag across bars and use the band, instead of the one-day return sign. A
 verified port is in `research/agent_supertrend/common.py::supertrend_signal` (causality
 proven by prefix invariance, cross-checked against an independent stateful
-implementation, ATR parity exact against `cryptobot.strategies.indicators.atr`).
+implementation, ATR parity exact against `kestrel.strategies.indicators.atr`).
 
-**I did not modify the file** — the brief forbids touching `src/cryptobot/**`. This
+**I did not modify the file** — the brief forbids touching `src/kestrel/**`. This
 section is the bug report.
 
 ### 7.2 Two harness bugs of my own (recorded per brief §8.3)
@@ -576,7 +576,7 @@ The full negative result:
 | Forward-fill only from the past | ✅ no forward-fill used at all; score built from full history then sliced |
 | Full Indian cost stack, 21.92 bps convention | ✅ via `run_backtest`; no gross number presented as net |
 | `PortfolioConfig` respected, not bypassed | ✅ max single weight 0.108 ≤ 0.12; 18.4 names |
-| No `src/nsealgo/**`, `src/cryptobot/**` or test file modified | ✅ only `research/agent_supertrend/**` created |
+| No `src/nsealgo/**`, `src/kestrel/**` or test file modified | ✅ only `research/agent_supertrend/**` created |
 | Linted | ✅ `.venv/bin/ruff check` clean on all four scripts |
 | Not committed | ✅ nothing committed, nothing pushed |
 | `GOAL.md` / `reports/` untouched | ✅ |

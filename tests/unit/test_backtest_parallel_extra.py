@@ -4,7 +4,7 @@ from pathlib import Path
 
 def test_parallel_extra(tmp_path: Path):
     try:
-        from cryptobot.backtest.parallel import run_parallel_backtest
+        from kestrel.backtest.parallel import run_parallel_backtest
         import inspect
         assert callable(run_parallel_backtest)
         sig = inspect.signature(run_parallel_backtest)
@@ -20,7 +20,7 @@ def test_parallel_extra(tmp_path: Path):
 
 def test_backtest_metrics_extra2(tmp_path: Path):
     try:
-        from cryptobot.backtest.metrics import PerformanceMetrics
+        from kestrel.backtest.metrics import PerformanceMetrics
         pm = PerformanceMetrics()
         # try various APIs leniently
         try:

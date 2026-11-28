@@ -9,8 +9,8 @@ import logging
 from datetime import UTC, datetime
 from pathlib import Path
 
-from cryptobot.backtest.runner import OhlcvBar, make_strategy, run_backtest
-from cryptobot.backtest.validation import run_validation
+from kestrel.backtest.runner import OhlcvBar, make_strategy, run_backtest
+from kestrel.backtest.validation import run_validation
 
 logging.disable(logging.CRITICAL)
 
@@ -61,7 +61,7 @@ def run_one(bars, name, args):
 
 
 CATALOG_NAMES = sorted(
-    {(Path(p).stem) for p in Path("src/cryptobot/strategies/catalog").glob("*.py") if p.stem != "__init__"}
+    {(Path(p).stem) for p in Path("src/kestrel/strategies/catalog").glob("*.py") if p.stem != "__init__"}
 )
 
 

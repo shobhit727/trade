@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from cryptobot.strategies.ml_strategy import (
+from kestrel.strategies.ml_strategy import (
     MLStrategy,
     MLStrategyConfig,
 )
@@ -70,7 +70,7 @@ def test_ml_strategy_multi_symbol_state():
 
 def test_ml_strategy_retrain_triggers(monkeypatch):
     # Mock _retrain to set a dummy classifier
-    from cryptobot.ml.models.direction import DirectionClassifier, DirectionConfig
+    from kestrel.ml.models.direction import DirectionClassifier, DirectionConfig
     s = MLStrategy(MLStrategyConfig(train_min_samples=3, horizon=1, retrain_every=2))
 
     def mock_retrain(buf):

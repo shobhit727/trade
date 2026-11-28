@@ -1,7 +1,7 @@
 """Shared plumbing for the bollinger_band_squeeze NSE evaluation.
 
 Faithful vectorised port of
-``src/cryptobot/strategies/catalog/bollinger_band_squeeze.py``.
+``src/kestrel/strategies/catalog/bollinger_band_squeeze.py``.
 
 Catalog logic, per symbol, at bar *t*:
     m    = sma(closes, period)            # mean of last `period` closes

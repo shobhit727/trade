@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 def test_wave_costs(tmp_path: Path):
     from decimal import Decimal
-    from cryptobot.execution.costs import TransactionCostModel
+    from kestrel.execution.costs import TransactionCostModel
     m = TransactionCostModel()
     costs = m.calculate_total_cost(symbol="BTCUSDT", side="BUY", order_type="MARKET", quantity=Decimal("1"), price=Decimal("50000"), mark_price=Decimal("50000"))
     assert "total" in costs

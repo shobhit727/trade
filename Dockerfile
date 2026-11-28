@@ -53,7 +53,7 @@ RUN pip install --no-cache-dir -e .
 
 ARG GIT_SHA=dev
 ARG BUILD_DATE=unknown
-LABEL org.opencontainers.image.title="cryptobot" \
+LABEL org.opencontainers.image.title="kestrel" \
       org.opencontainers.image.description="Elite Quantitative Trading System" \
       org.opencontainers.image.source="https://github.com/shobhit727/trade" \
       org.opencontainers.image.licenses="MIT" \
@@ -66,7 +66,7 @@ RUN mkdir -p /app/data /app/state && chown -R 1000:1000 /app/data /app/state
 USER 1000:1000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD python -c "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3).read()" || exit 1
-ENTRYPOINT ["python", "-m", "cryptobot.cli.main"]
+ENTRYPOINT ["python", "-m", "kestrel.cli.main"]
 CMD ["bot", "--host=0.0.0.0", "--port=8080"]
 
 FROM base AS test

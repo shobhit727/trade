@@ -1,6 +1,6 @@
 # PARAMETER BUDGET — DECLARED BEFORE ANY BACKTEST WAS RUN
 
-Strategy: `cmf_strategy` (`src/cryptobot/strategies/catalog/cmf_strategy.py`)
+Strategy: `cmf_strategy` (`src/kestrel/strategies/catalog/cmf_strategy.py`)
 Signal: CMF(period) > +0.10 -> long(+1); CMF < -0.10 -> short(-1). Long-only NSE
 book cannot short, so the short leg must be expressed either by inverting the
 signal (long the LOW-CMF names) or by ignoring it.

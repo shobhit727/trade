@@ -3,7 +3,7 @@
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 import asyncio
-from cryptobot.core.clock import ClockFactory, ClockConfig, ClockMode, SimulatedClock, RealtimeClock, AcceleratedClock
+from kestrel.core.clock import ClockFactory, ClockConfig, ClockMode, SimulatedClock, RealtimeClock, AcceleratedClock
 
 def test_clock_extra(tmp_path: Path):
     # realtime

@@ -14,7 +14,7 @@
 
 ┌─────────────────────────────────────────────────────────────────┐
 │          Rust Layer (buildable; core stub only)                 │
-│  Cargo.toml (root) → 1 member: cryptobot-core (lib.rs stub +    │
+│  Cargo.toml (root) → 1 member: kestrel-core (lib.rs stub +    │
 │  unit test). Sibling crates (backtest/features/orderbook/py/    │
 │  risk/stats) deleted until each gets a Cargo.toml + lib.rs.     │
 │  `cargo build` + `cargo test` pass (rustup stable 1.97.1).      │
@@ -25,9 +25,9 @@
 
 | Layer | Files | Status |
 |-------|-------|--------|
-| Config | `src/cryptobot/config.py` | ✅ Pydantic v2 BaseSettings + `from_yaml_safe` (uses `_flatten_yaml`) translates nested YAML to flat field names. `extra="ignore"` retained as safety net. |
-| Core | `events.py`, `bus.py`, `clock.py`, `state.py`, `portfolio.py` | ✅ Implemented. SQLite path now `/app/data/cryptobot.db` (B069). Daily PnL auto-resets at UTC day boundary (B034). |
-| Data | `ingestion.py`, `storage.py`, `cleaning.py`, `features.py` | ✅ `data/features.py` re-exports `cryptobot.ml.features` (B056). `BinanceDataIngestion` reuses `aiohttp.ClientSession` via `_ensure_session()` (B042). |
+| Config | `src/kestrel/config.py` | ✅ Pydantic v2 BaseSettings + `from_yaml_safe` (uses `_flatten_yaml`) translates nested YAML to flat field names. `extra="ignore"` retained as safety net. |
+| Core | `events.py`, `bus.py`, `clock.py`, `state.py`, `portfolio.py` | ✅ Implemented. SQLite path now `/app/data/kestrel.db` (B069). Daily PnL auto-resets at UTC day boundary (B034). |
+| Data | `ingestion.py`, `storage.py`, `cleaning.py`, `features.py` | ✅ `data/features.py` re-exports `kestrel.ml.features` (B056). `BinanceDataIngestion` reuses `aiohttp.ClientSession` via `_ensure_session()` (B042). |
 | Strategies | `base.py`, `registry.py` + 6 concrete (`mean_reversion`, `trend_following`, `stat_arb`, `funding_arb`, `market_making`, `ml_strategy`) | ✅ All 6 implemented. Registry wired to YAML via `load_strategies_from_config` (B057/B059). |
 | Risk | `manager.py`, `limits.py`, `sizing.py`, `kill_switch.py`, `correlation.py` | ✅ Implemented. Notional check skipped on no-price (B038, B060, B061). |
 | Execution | `engine.py`, `algorithms.py`, `router.py`, `adverse_selection.py`, `costs.py`, `venue/{base,simulated,realistic,binance}.py` | ✅ Implemented. `BinanceVenue` via `ccxt.async_support` with sandbox, retries, guards. SOR + adverse-selection wired. Phase 4 transaction cost model (`costs.py`). |
@@ -66,11 +66,11 @@
 - Optional third-party: `prometheus_client`, `aiohttp`, `asyncpg`, `pyarrow`, `pandas`, `numpy`, `ccxt`, `scikit-learn`.
 - Optional infrastructure: TimescaleDB, Redis.
 - If `_sqlite3` unavailable, `core.state.StateManager` skips persistence and emits a warning (B024).
-- Container DB path resolves to `/app/data/cryptobot.db` first (B069); falls back to cwd.
+- Container DB path resolves to `/app/data/kestrel.db` first (B069); falls back to cwd.
 
 ## Known gaps
 
-- `crates/{cryptobot-backtest,features,risk,stats,orderbook,py}/` lack `Cargo.toml` even though listed in workspace `members`. `cargo build` from root errors until either each gets a manifest or the array is trimmed.
+- `crates/{kestrel-backtest,features,risk,stats,orderbook,py}/` lack `Cargo.toml` even though listed in workspace `members`. `cargo build` from root errors until either each gets a manifest or the array is trimmed.
 - ~~6 dead empty dirs~~ → resolved 2026-07-31 (dirs removed).
 - ML volatility / regime / ensemble models implemented; volatility/regime disabled in `configs/base.yaml` until validated.
 

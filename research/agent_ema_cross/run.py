@@ -22,7 +22,7 @@ The book is LONG-ONLY (no shorts in an Indian delivery account, GOAL.md 3.1), so
 the +1 branch is holdable and the -1 names are excluded, not shorted. The cross-sectional
 score is 126d trailing momentum ranked only among names flagged long that day (brief 5).
 
-`cryptobot.strategies.indicators.ema()` is a recursive EMA seeded at the first bar, which
+`kestrel.strategies.indicators.ema()` is a recursive EMA seeded at the first bar, which
 is exactly pandas `ewm(span=n, adjust=False).mean()`. Verified numerically to 0.0 max
 absolute difference for spans 5/12/26/200 -- see `_verify_ema_equivalence`.
 """
@@ -67,7 +67,7 @@ COST = CostModel(segment="delivery", slippage_bps=5)
 
 
 def ema_panel(panel: pd.DataFrame, span: int) -> pd.DataFrame:
-    """Recursive EMA seeded at the first bar -- identical to cryptobot's `ema()`."""
+    """Recursive EMA seeded at the first bar -- identical to kestrel's `ema()`."""
     return panel.ewm(span=span, adjust=False).mean()
 
 
@@ -189,9 +189,9 @@ def long_frac(panel, fast, slow, window=None) -> float:
 
 
 def _verify_ema_equivalence() -> dict:
-    """Numerically prove pandas ewm == cryptobot's recursive `ema()`. No assertion taken
+    """Numerically prove pandas ewm == kestrel's recursive `ema()`. No assertion taken
     on faith -- this is sanity check 6 in the report."""
-    from cryptobot.strategies.indicators import _ema_series, ema
+    from kestrel.strategies.indicators import _ema_series, ema
 
     rng = np.random.default_rng(0)
     px = np.cumprod(rng.normal(1.0, 0.02, 600)) * 100.0
@@ -241,7 +241,7 @@ def main() -> None:  # noqa: C901, PLR0915
           f"TEST bars {panel.loc[TEST[0]:TEST[1]].shape[0]}")
 
     eq = _verify_ema_equivalence()
-    print(f"\nEMA equivalence vs cryptobot.strategies.indicators: {eq}")
+    print(f"\nEMA equivalence vs kestrel.strategies.indicators: {eq}")
     out["ema_equivalence_max_abs_diff"] = eq
 
     scores = {k: ema_cross_score(panel, f, s) for k, (f, s) in VARIANTS.items()}

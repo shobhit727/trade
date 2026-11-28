@@ -7,7 +7,7 @@ The risk management system provides pre-trade checks, position limits, kill swit
 ## Risk Manager
 
 ```python
-from cryptobot.risk.manager import RiskManager, RiskLimits
+from kestrel.risk.manager import RiskManager, RiskLimits
 
 limits = RiskLimits(
     max_order_size_usd=10000,      # Max single order size
@@ -26,7 +26,7 @@ risk_manager = RiskManager(limits=limits)
 ### Risk Check Result
 
 ```python
-from cryptobot.risk.manager import RiskCheckResult
+from kestrel.risk.manager import RiskCheckResult
 
 result = risk_manager.check_order(order, price=Decimal("50000"))
 
@@ -54,7 +54,7 @@ class RiskCheckResult:
 ### Risk Event
 
 ```python
-from cryptobot.core.events import RiskEvent
+from kestrel.core.events import RiskEvent
 
 event = RiskEvent(
     check_type="pre_trade",
@@ -103,7 +103,7 @@ if total_exposure / equity > limits.max_total_exposure_pct:
 
 ### 4. Correlation Limits
 ```python
-from cryptobot.risk.correlation import max_abs_correlation
+from kestrel.risk.correlation import max_abs_correlation
 
 max_corr = max_abs_correlation(positions)
 if max_corr > limits.max_correlation:
@@ -113,7 +113,7 @@ if max_corr > limits.max_correlation:
 ## Kill Switch
 
 ```python
-from cryptobot.risk.kill_switch import KillSwitch
+from kestrel.risk.kill_switch import KillSwitch
 
 kill_switch = KillSwitch()
 
@@ -147,7 +147,7 @@ KillSwitchConfig:
 ## Portfolio Manager
 
 ```python
-from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
+from kestrel.core.portfolio import PortfolioManager, PortfolioMode
 
 pm = PortfolioManager(PortfolioMode.BACKTEST)
 await pm.update_equity(Decimal("10000"))
@@ -188,7 +188,7 @@ if drawdown_pct >= settings.risk.max_drawdown_pct:
 ## Position Sizing
 
 ```python
-from cryptobot.risk.sizing import (
+from kestrel.risk.sizing import (
     fixed_fraction_size,
     kelly_size,
     volatility_target_size,
@@ -231,7 +231,7 @@ size = volatility_target_size(
 ## Correlation Risk
 
 ```python
-from cryptobot.risk.correlation import max_abs_correlation
+from kestrel.risk.correlation import max_abs_correlation
 
 # Correlation matrix of positions
 corr_matrix = np.corrcoef(returns_matrix)
@@ -273,8 +273,8 @@ class RiskLimits:
 ## Integration with Execution Engine
 
 ```python
-from cryptobot.execution.engine import ExecutionEngine
-from cryptobot.risk.manager import RiskManager
+from kestrel.execution.engine import ExecutionEngine
+from kestrel.risk.manager import RiskManager
 
 engine = ExecutionEngine(
     venue=venue,
@@ -290,7 +290,7 @@ if filled.status == OrderStatus.REJECTED:
 ## Risk Events
 
 ```python
-from cryptobot.core.events import RiskEvent
+from kestrel.core.events import RiskEvent
 
 event = RiskEvent(
     check_type="pre_trade",
@@ -306,7 +306,7 @@ event = RiskEvent(
 ## Monitoring Risk
 
 ```python
-from cryptobot.monitoring.metrics import record_risk_check
+from kestrel.monitoring.metrics import record_risk_check
 
 # Record risk check
 record_risk_check(

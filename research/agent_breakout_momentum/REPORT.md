@@ -1,6 +1,6 @@
 # `breakout_momentum_strategy` on NSE NIFTY-50 — validation report
 
-**Agent:** `breakout_momentum` · **Source:** `src/cryptobot/strategies/catalog/breakout_momentum_strategy.py`
+**Agent:** `breakout_momentum` · **Source:** `src/kestrel/strategies/catalog/breakout_momentum_strategy.py`
 **Data:** `data/nse/*_1d.csv` (primary daily substrate), 48 symbols, 2008-01-01 → 2026-10-01
 **Split:** TRAIN 2016-01-01 → 2023-12-31 (1975 bars) · TEST 2024-01-01 → 2026-10-01 (685 bars)
 **Costs:** `CostModel(segment="delivery", slippage_bps=5)` → 11.92 bps statutory + 10 bps
@@ -283,7 +283,7 @@ to.
 - Costs are *not* why it fails — drag is 0.63%/y. The signal is.
 - The catalog version as shipped is worse than "fails": it is **mathematically inert**,
   firing zero times in 8 years of the tuning window, because `donchian_high` includes the
-  current bar. That is worth fixing in `src/cryptobot/` regardless of NSE — it is a bug in
+  current bar. That is worth fixing in `src/kestrel/` regardless of NSE — it is a bug in
   the indicator's use, not a market finding.
 
 **A strategy that loses out-of-sample is a useful, publishable result. This is one.**

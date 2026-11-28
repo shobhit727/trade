@@ -1,6 +1,6 @@
 # agent_dema — DECLARED PLAN (written BEFORE any run)
 
-Strategy: `DemaStrategy` (`src/cryptobot/strategies/catalog/dema_strategy.py`)
+Strategy: `DemaStrategy` (`src/kestrel/strategies/catalog/dema_strategy.py`)
 Signal: `+1 if close > DEMA(close, period) else -1`, DEMA = `2*EMA1 - EMA(EMA1, period)`,
 EMA seeded at the first available close, `k = 2/(period+1)`.
 

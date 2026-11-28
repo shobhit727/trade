@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# View logs from cryptobot service
+# View logs from kestrel service
 # Usage: ./scripts/logs.sh [service] [lines]
 
 set -euo pipefail
 
-SERVICE="${1:-cryptobot-paper}"
+SERVICE="${1:-kestrel-paper}"
 LINES="${2:-100}"
 
 echo "Showing last $LINES lines of $SERVICE logs..."

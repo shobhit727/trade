@@ -2,7 +2,7 @@
 from pathlib import Path
 def test_wave_paper_harness(tmp_path: Path):
     try:
-        from cryptobot.live.paper_harness import FundingPaperHarness, PaperState
+        from kestrel.live.paper_harness import FundingPaperHarness, PaperState
         ps = PaperState(symbol="BTCUSDT")
         assert ps.symbol == "BTCUSDT"
         tem_dir = tmp_path / "tem"

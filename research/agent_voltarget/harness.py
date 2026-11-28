@@ -2,7 +2,7 @@
 
 What the source strategy actually does
 --------------------------------------
-`cryptobot.strategies.catalog.volatility_target.VolTargetStrategy.signal` returns
+`kestrel.strategies.catalog.volatility_target.VolTargetStrategy.signal` returns
 
     +1  if close[t] > close[t-1]  AND  ATR(period)/close[t] < 2 * target
     -1  if close[t] < close[t-1]  AND  ATR(period)/close[t] < 2 * target
@@ -157,7 +157,7 @@ def load_hl() -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def atr_panel(panel: pd.DataFrame, period: int = 14) -> pd.DataFrame:
-    """ATR matching `cryptobot.strategies.indicators.atr`: mean of the last `period`
+    """ATR matching `kestrel.strategies.indicators.atr`: mean of the last `period`
     true ranges. Trailing, no lookahead."""
     high, low = load_hl()
     prev = panel.shift(1)
@@ -400,7 +400,7 @@ def composite_score(panel: pd.DataFrame) -> pd.DataFrame:
 def verify_source_signal() -> dict:
     """Mechanically confirm the source signal is the two-part flag (direction AND
     volatility regime), and that BOTH `period` and `target` actually change it."""
-    from cryptobot.strategies.catalog.volatility_target import (
+    from kestrel.strategies.catalog.volatility_target import (
         VolTargetConfig,
         VolTargetStrategy,
     )

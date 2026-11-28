@@ -96,7 +96,7 @@ receivers:
         auth_password: '${EMAIL_PASSWORD}'
         send_resolved: true
         headers:
-          Subject: '[Cryptobot] {{ .Status | title }}: {{ .Annotations.summary }}'
+          Subject: '[Kestrel] {{ .Status | title }}: {{ .Annotations.summary }}'
 
 inhibit_rules:
   - source_match:
@@ -106,7 +106,7 @@ inhibit_rules:
     equal: ['category', 'source']
 
   - source_match:
-      alertname: 'CryptobotDown'
+      alertname: 'KestrelDown'
     target_match_re:
       alertname: '.*'
     equal: ['instance']

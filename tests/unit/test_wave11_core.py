@@ -5,8 +5,8 @@ from datetime import datetime, timezone
 
 def test_core_wave11(tmp_path: Path):
     try:
-        from cryptobot.core.bus import EventBus
-        from cryptobot.core.events import Event, EventType
+        from kestrel.core.bus import EventBus
+        from kestrel.core.events import Event, EventType
         import asyncio
         async def _run():
             bus = EventBus()

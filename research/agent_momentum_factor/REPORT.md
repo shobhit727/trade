@@ -1,7 +1,7 @@
 # `momentum_factor_strategy` on NSE NIFTY-50 — agent report
 
 **Status:** COMPLETE — validated negative finding. All 5 declared variants tested; TEST touched once.
-**Assigned strategy:** `src/cryptobot/strategies/catalog/momentum_factor_strategy.py`
+**Assigned strategy:** `src/kestrel/strategies/catalog/momentum_factor_strategy.py`
 (`MomentumFactorStrategy`, name = `momentum_factor`)
 **Agent:** `momentum_factor`
 **Scratch dir:** `research/agent_momentum_factor/`

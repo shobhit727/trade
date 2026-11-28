@@ -7,4 +7,4 @@ set -euo pipefail
 PORT="${1:-8080}"
 
 echo "Starting health server on port $PORT..."
-python3 -m cryptobot.cli.main serve --port "$PORT"
+python3 -m kestrel.cli.main serve --port "$PORT"

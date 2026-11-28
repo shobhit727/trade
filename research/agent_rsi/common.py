@@ -5,7 +5,7 @@ Reuses `nsealgo` infrastructure end to end: same loader, same `CostModel`, same
 `src/` is modified.
 
 The only thing implemented locally is a *vectorised* RSI, because the catalog indicator
-`cryptobot.strategies.indicators.rsi` is a streaming function over a window while the
+`kestrel.strategies.indicators.rsi` is a streaming function over a window while the
 panel needs one value per bar. `validate_rsi_matches_catalog` proves the vectorised
 version is numerically identical to the catalog original over random probes.
 """
@@ -102,7 +102,7 @@ def load_panels(data_dir: str = DATA_DIR) -> Panels:
 
 
 # --------------------------------------------------------------------------- #
-# Vectorised RSI — identical maths to cryptobot.strategies.indicators.rsi
+# Vectorised RSI — identical maths to kestrel.strategies.indicators.rsi
 # --------------------------------------------------------------------------- #
 
 
@@ -144,7 +144,7 @@ def validate_rsi_matches_catalog(
     This is the check that matters: if the two disagree, every downstream number
     describes a different indicator than the one the catalog strategy trades.
     """
-    from cryptobot.strategies.indicators import rsi as catalog_rsi
+    from kestrel.strategies.indicators import rsi as catalog_rsi
 
     vec = rsi_panel(close, period)
     cols = list(close.columns)

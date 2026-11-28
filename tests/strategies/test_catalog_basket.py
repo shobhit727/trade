@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.basket import BasketStrategy
+from kestrel.strategies.catalog.basket import BasketStrategy
 
 
 def _series(up: bool):

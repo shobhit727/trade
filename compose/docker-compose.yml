@@ -4,11 +4,11 @@ services:
   # TimescaleDB for time-series data
   timescaledb:
     image: timescale/timescaledb:latest-pg16
-    container_name: cryptobot-timescaledb
+    container_name: kestrel-timescaledb
     environment:
-      POSTGRES_DB: cryptobot
-      POSTGRES_USER: cryptobot
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-cryptobot}
+      POSTGRES_DB: kestrel
+      POSTGRES_USER: kestrel
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-kestrel}
       POSTGRES_HOST_AUTH_METHOD: trust
     ports:
       - "5432:5432"
@@ -16,7 +16,7 @@ services:
       - timescaledb_data:/var/lib/postgresql/data
       - ../migrations:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cryptobot -d cryptobot"]
+      test: ["CMD-SHELL", "pg_isready -U kestrel -d kestrel"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -30,7 +30,7 @@ services:
   # Redis for caching and message bus
   redis:
     image: redis:7-alpine
-    container_name: cryptobot-redis
+    container_name: kestrel-redis
     command: redis-server --maxmemory 512mb --maxmemory-policy allkeys-lru --save ""
     ports:
       - "6379:6379"
@@ -45,7 +45,7 @@ services:
   # Prometheus for metrics collection
   prometheus:
     image: prom/prometheus:v2.52.0
-    container_name: cryptobot-prometheus
+    container_name: kestrel-prometheus
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'
@@ -65,7 +65,7 @@ services:
   # Grafana for visualization
   grafana:
     image: grafana/grafana:10.4.0
-    container_name: cryptobot-grafana
+    container_name: kestrel-grafana
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
@@ -85,15 +85,15 @@ services:
       timeout: 10s
       retries: 3
 
-  # Main cryptobot application
-  cryptobot:
+  # Main kestrel application
+  kestrel:
     build:
       context: ..
       dockerfile: Dockerfile
       target: production
       args:
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-app
+    container_name: kestrel-app
     environment:
       - APP_ENV=production
       - APP_LOG_LEVEL=INFO
@@ -104,9 +104,9 @@ services:
       - MARKET_DATA_REDIS_PORT=6379
       - DB_HOST=timescaledb
       - DB_PORT=5432
-      - DB_NAME=cryptobot
-      - DB_USER=cryptobot
-      - DB_PASSWORD=${DB_PASSWORD:-cryptobot}
+      - DB_NAME=kestrel
+      - DB_USER=kestrel
+      - DB_PASSWORD=${DB_PASSWORD:-kestrel}
       - PROMETHEUS_PORT=9090
     ports:
       - "8080:8080"
@@ -137,7 +137,7 @@ services:
   # Optional: Jaeger for distributed tracing
   jaeger:
     image: jaegertracing/all-in-one:1.53
-    container_name: cryptobot-jaeger
+    container_name: kestrel-jaeger
     ports:
       - "16686:16686"
       - "6831:6831/udp"
@@ -155,4 +155,4 @@ volumes:
 
 networks:
   default:
-    name: cryptobot-network
+    name: kestrel-network

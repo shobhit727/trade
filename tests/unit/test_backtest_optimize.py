@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
-from cryptobot.backtest.optimize import (
+from kestrel.backtest.optimize import (
     DEFAULT_PARAMS,
     OptimizationResult,
     ParamSpec,
     _coarse_grid,
     optimize_strategy,
 )
-from cryptobot.backtest.runner import generate_synthetic_ohlcv
+from kestrel.backtest.runner import generate_synthetic_ohlcv
 
 
 def _bars():

@@ -1,4 +1,4 @@
-"""Prove the vectorised Hull panel reproduces `cryptobot.strategies.indicators.hull`
+"""Prove the vectorised Hull panel reproduces `kestrel.strategies.indicators.hull`
 bar-for-bar, so the backtest runs the catalog indicator and not a lookalike.
 
 The library function is:
@@ -21,7 +21,7 @@ import pandas as pd
 
 sys.path.insert(0, "src")
 
-from cryptobot.strategies.indicators import hull  # noqa: E402
+from kestrel.strategies.indicators import hull  # noqa: E402
 
 
 def wma_panel(x: pd.DataFrame, period: int) -> pd.DataFrame:

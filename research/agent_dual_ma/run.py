@@ -52,7 +52,7 @@ COST = CostModel(segment="delivery", slippage_bps=5)
 
 
 def ema_panel(panel: pd.DataFrame, span: int) -> pd.DataFrame:
-    """Recursive EMA seeded at the first bar -- matches cryptobot's `ema()` exactly."""
+    """Recursive EMA seeded at the first bar -- matches kestrel's `ema()` exactly."""
     return panel.ewm(span=span, adjust=False).mean()
 
 

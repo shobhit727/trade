@@ -45,7 +45,7 @@ pytest>=8.3
 pytest-asyncio>=0.24
 ```
 
-Used by `docker compose --profile test run --rm cryptobot-test`.
+Used by `docker compose --profile test run --rm kestrel-test`.
 
 ## Optional vs required
 

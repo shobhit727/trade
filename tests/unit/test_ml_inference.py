@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from cryptobot.ml.inference import (
+from kestrel.ml.inference import (
     InferenceConfig,
     InferenceMode,
     InferenceRequest,
@@ -115,7 +115,7 @@ def test_model_registry_get_latest():
 def test_cache_key_consistent_and_includes_version():
     import numpy as np
 
-    from cryptobot.ml.inference import InferencePipeline
+    from kestrel.ml.inference import InferencePipeline
 
     req = InferenceRequest(model_type="direction", features=np.zeros((4, 3)))
     k1 = InferencePipeline._cache_key(None, req)
@@ -128,7 +128,7 @@ def test_cache_key_consistent_and_includes_version():
 
 
 def test_cache_key_none_when_features_absent():
-    from cryptobot.ml.inference import InferencePipeline
+    from kestrel.ml.inference import InferencePipeline
 
     req = InferenceRequest(model_type="direction", features=None)
     assert InferencePipeline._cache_key(None, req) is None
@@ -139,7 +139,7 @@ def test_inference_cache_hit_uses_same_key():
 
     import numpy as np
 
-    from cryptobot.ml.inference import (
+    from kestrel.ml.inference import (
         InferenceConfig,
         InferencePipeline,
         InferenceRequest,

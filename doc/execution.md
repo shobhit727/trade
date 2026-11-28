@@ -9,9 +9,9 @@ The execution engine handles order routing, risk management, and venue connectiv
 ### ExecutionEngine
 
 ```python
-from cryptobot.execution.engine import ExecutionEngine, build_venue
-from cryptobot.execution.venue.simulated import SimulatedVenue
-from cryptobot.risk.manager import RiskManager
+from kestrel.execution.engine import ExecutionEngine, build_venue
+from kestrel.execution.venue.simulated import SimulatedVenue
+from kestrel.risk.manager import RiskManager
 
 engine = ExecutionEngine(
     venue=SimulatedVenue(prices={"BTCUSDT": Decimal("50000")}),
@@ -22,7 +22,7 @@ engine = ExecutionEngine(
 ### Submit Order
 
 ```python
-from cryptobot.core.events import OrderEvent, OrderType, OrderSide
+from kestrel.core.events import OrderEvent, OrderType, OrderSide
 from decimal import Decimal
 
 order = OrderEvent(
@@ -64,7 +64,7 @@ submit_order()
 ### SimulatedVenue
 
 ```python
-from cryptobot.execution.venue.simulated import SimulatedVenue
+from kestrel.execution.venue.simulated import SimulatedVenue
 
 venue = SimulatedVenue(
     prices={"BTCUSDT": Decimal("50000")},
@@ -108,7 +108,7 @@ commission = quantity * fill_price * commission_bps / 10000
 ### RealisticVenue
 
 ```python
-from cryptobot.execution.venue.realistic import RealisticVenue
+from kestrel.execution.venue.realistic import RealisticVenue
 
 venue = RealisticVenue(
     prices={"BTCUSDT": Decimal("50000")},
@@ -125,7 +125,7 @@ venue = RealisticVenue(
 ### Transaction Cost Model
 
 ```python
-from cryptobot.execution.costs import CostModel
+from kestrel.execution.costs import CostModel
 
 costs = CostModel(
     spread_bps=Decimal("1"),
@@ -141,7 +141,7 @@ round_trip = costs.round_trip_bps(side=OrderSide.BUY)  # spread + fees + slippag
 ### BinanceVenue (Live/Testnet)
 
 ```python
-from cryptobot.execution.venue.binance import BinanceVenue
+from kestrel.execution.venue.binance import BinanceVenue
 
 venue = BinanceVenue(
     api_key="your_key",
@@ -159,7 +159,7 @@ venue = BinanceVenue(
 ### Venue Interface
 
 ```python
-from cryptobot.execution.venue.base import Venue
+from kestrel.execution.venue.base import Venue
 
 class Venue(ABC):
     @abstractmethod
@@ -183,8 +183,8 @@ class Venue(ABC):
 ## Smart Order Router
 
 ```python
-from cryptobot.execution.router import SmartOrderRouter, RouterConfig
-from cryptobot.execution.venue.base import Venue
+from kestrel.execution.router import SmartOrderRouter, RouterConfig
+from kestrel.execution.venue.base import Venue
 
 router = SmartOrderRouter(
     venues=[venue1, venue2, venue3],
@@ -224,7 +224,7 @@ RouterConfig(
 ### Rankers
 
 ```python
-from cryptobot.execution.router import (
+from kestrel.execution.router import (
     best_price_ranker,
     latency_aware_ranker,
     best_effort_ranker,
@@ -243,7 +243,7 @@ best_effort_ranker(symbol, scores)
 ### Split and Route
 
 ```python
-from cryptobot.execution.router import SmartOrderRouter, RouterConfig
+from kestrel.execution.router import SmartOrderRouter, RouterConfig
 from decimal import Decimal
 
 router = SmartOrderRouter(venues=[v1, v2, v3])
@@ -279,7 +279,7 @@ class RoutedOrder:
 ## Execution Algorithms
 
 ```python
-from cryptobot.execution.algorithms import (
+from kestrel.execution.algorithms import (
     TWAPAlgorithm,
     VWAPAlgorithm,
     POVAlgorithm,
@@ -291,7 +291,7 @@ from cryptobot.execution.algorithms import (
 ### TWAP (Time-Weighted Average Price)
 
 ```python
-from cryptobot.execution.algorithms import TWAPAlgorithm, TWAPConfig
+from kestrel.execution.algorithms import TWAPAlgorithm, TWAPConfig
 
 algo = TWAPAlgorithm(TWAPConfig(
     duration_minutes=60,
@@ -308,7 +308,7 @@ for slice in slices:
 ### VWAP (Volume-Weighted Average Price)
 
 ```python
-from cryptobot.execution.algorithms import VWAPAlgorithm
+from kestrel.execution.algorithms import VWAPAlgorithm
 
 algo = VWAPAlgorithm(VWAPConfig(
     volume_profile=[Decimal("10"), Decimal("20"), Decimal("30"), Decimal("40")],
@@ -319,7 +319,7 @@ algo = VWAPAlgorithm(VWAPConfig(
 ### POV (Percentage of Volume)
 
 ```python
-from cryptobot.execution.algorithms import POVAlgorithm
+from kestrel.execution.algorithms import POVAlgorithm
 
 algo = POVAlgorithm(POVConfig(
     participation_rate=Decimal("0.1"),  # 10% of volume
@@ -331,7 +331,7 @@ algo = POVAlgorithm(POVConfig(
 ### Implementation Shortfall (Perée-Clark)
 
 ```python
-from cryptobot.execution.algorithms import ImplementationShortfallAlgorithm
+from kestrel.execution.algorithms import ImplementationShortfallAlgorithm
 
 algo = ImplementationShortfallAlgorithm(ISConfig(
     risk_aversion=Decimal("1.0"),
@@ -343,7 +343,7 @@ algo = ImplementationShortfallAlgorithm(ISConfig(
 ### Iceberg
 
 ```python
-from cryptobot.execution.algorithms import IcebergAlgorithm, IcebergConfig
+from kestrel.execution.algorithms import IcebergAlgorithm, IcebergConfig
 
 algo = IcebergAlgorithm(IcebergConfig(
     display_quantity=Decimal("1"),    # Visible qty
@@ -354,7 +354,7 @@ algo = IcebergAlgorithm(IcebergConfig(
 ### Liquidity Seek
 
 ```python
-from cryptobot.execution.algorithms import liquidity_seek_slices
+from kestrel.execution.algorithms import liquidity_seek_slices
 
 slices = liquidity_seek_slices(
     total_qty=Decimal("10"),
@@ -370,7 +370,7 @@ slices = liquidity_seek_slices(
 ### Arrival Price Benchmark
 
 ```python
-from cryptobot.execution.algorithms import arrival_price_benchmark
+from kestrel.execution.algorithms import arrival_price_benchmark
 
 benchmark = arrival_price_benchmark(
     arrival_price=Decimal("100"),
@@ -382,7 +382,7 @@ benchmark = arrival_price_benchmark(
 ### Slicer Factory
 
 ```python
-from cryptobot.execution.algorithms import slicer_for
+from kestrel.execution.algorithms import slicer_for
 
 slicer = slicer_for("twap")
 slices = await slicer.generate_slices(total_qty=Decimal("10"), ...)
@@ -391,7 +391,7 @@ slices = await slicer.generate_slices(total_qty=Decimal("10"), ...)
 ## Adverse Selection Guard
 
 ```python
-from cryptobot.execution.adverse_selection import (
+from kestrel.execution.adverse_selection import (
     AdverseSelectionGuard,
     TopOfBook,
 )
@@ -422,8 +422,8 @@ if should_cancel:
 ## Custom Venue
 
 ```python
-from cryptobot.execution.venue.base import Venue
-from cryptobot.core.events import OrderEvent, OrderStatus
+from kestrel.execution.venue.base import Venue
+from kestrel.core.events import OrderEvent, OrderStatus
 
 class CustomVenue(Venue):
     def __init__(self, api_client):
@@ -483,7 +483,7 @@ export EXECUTION_MAX_LATENCY_MS=250
 ## Monitoring Execution
 
 ```python
-from cryptobot.monitoring.metrics import (
+from kestrel.monitoring.metrics import (
     record_routing_decision,
     record_execution_latency,
     record_fill,
@@ -538,7 +538,7 @@ except Exception as exc:
 ## Testing
 
 ```python
-from cryptobot.execution.venue.simulated import SimulatedVenue
+from kestrel.execution.venue.simulated import SimulatedVenue
 
 # Unit test
 venue = SimulatedVenue(prices={"BTCUSDT": Decimal("50000")}, slippage_bps=0)
@@ -549,12 +549,12 @@ assert filled.avg_fill_price == Decimal("50000")
 
 ## Files
 
-- `src/cryptobot/execution/engine.py` - ExecutionEngine
-- `src/cryptobot/execution/router.py` - SmartOrderRouter
-- `src/cryptobot/execution/venue/base.py` - Venue ABC
-- `src/cryptobot/execution/venue/simulated.py` - SimulatedVenue
-- `src/cryptobot/execution/venue/realistic.py` - RealisticVenue (seeded book, partial fills, adverse selection)
-- `src/cryptobot/execution/venue/binance.py` - BinanceVenue
-- `src/cryptobot/execution/costs.py` - Transaction cost model (spread/fees/slippage/funding/rebates)
-- `src/cryptobot/execution/algorithms.py` - Execution algorithms
-- `src/cryptobot/execution/adverse_selection.py` - AdverseSelectionGuard
+- `src/kestrel/execution/engine.py` - ExecutionEngine
+- `src/kestrel/execution/router.py` - SmartOrderRouter
+- `src/kestrel/execution/venue/base.py` - Venue ABC
+- `src/kestrel/execution/venue/simulated.py` - SimulatedVenue
+- `src/kestrel/execution/venue/realistic.py` - RealisticVenue (seeded book, partial fills, adverse selection)
+- `src/kestrel/execution/venue/binance.py` - BinanceVenue
+- `src/kestrel/execution/costs.py` - Transaction cost model (spread/fees/slippage/funding/rebates)
+- `src/kestrel/execution/algorithms.py` - Execution algorithms
+- `src/kestrel/execution/adverse_selection.py` - AdverseSelectionGuard

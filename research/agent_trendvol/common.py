@@ -1,7 +1,7 @@
 """Shared helpers for the `trend_volume_strategy` NSE study.
 
 Signal is a faithful vectorised port of
-`src/cryptobot/strategies/catalog/trend_volume_strategy.py`:
+`src/kestrel/strategies/catalog/trend_volume_strategy.py`:
 
     sma_c = indicators.sma(closes, period)          -> rolling mean, trailing `period`
     avg_v = mean(volumes[-period:])                  -> rolling mean of VOLUME

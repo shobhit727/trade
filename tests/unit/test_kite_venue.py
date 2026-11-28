@@ -11,8 +11,8 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
-from cryptobot.execution.venue.kite_venue import KiteSession, KiteVenue
+from kestrel.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
+from kestrel.execution.venue.kite_venue import KiteSession, KiteVenue
 
 
 def _order(side=OrderSide.BUY, otype=OrderType.MARKET, qty="10", price=None):

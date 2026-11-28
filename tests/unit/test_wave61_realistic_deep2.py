@@ -2,7 +2,7 @@
 from pathlib import Path
 def test_realistic_deep2(tmp_path: Path):
     try:
-        from cryptobot.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
+        from kestrel.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
         cfg = RealisticVenueConfig()
         v = RealisticVenue(cfg)
         assert v is not None

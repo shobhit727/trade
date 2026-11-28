@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from decimal import Decimal
-from cryptobot.execution.costs import TransactionCostModel, TransactionCostConfig, SlippageConfig, SlippageModel
+from kestrel.execution.costs import TransactionCostModel, TransactionCostConfig, SlippageConfig, SlippageModel
 
 def test_costs_bounds_min_max(tmp_path: Path):
     # min_cost_bps scaling

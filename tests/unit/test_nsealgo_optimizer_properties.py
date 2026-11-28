@@ -52,7 +52,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from cryptobot.strategies import indicators as IND
+from kestrel.strategies import indicators as IND
 from research.optimize import catalog as CAT
 from research.optimize import config as C
 from research.optimize import fastpath as FP
@@ -1180,7 +1180,7 @@ class TestConfigSpaceFuzz:
         subclassing ``SignalStrategy`` -- the base returns 0 from ``signal()``
         unconditionally, so resolving to it silently trades nothing.
         """
-        from cryptobot.strategies.signal_base import SignalStrategy
+        from kestrel.strategies.signal_base import SignalStrategy
 
         assert len(specs) == 84, f"expected 84 strategies, catalog has {len(specs)}"
         for s in specs:

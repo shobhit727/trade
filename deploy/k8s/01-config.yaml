@@ -1,10 +1,10 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: cryptobot-config
-  namespace: cryptobot
+  name: kestrel-config
+  namespace: kestrel
   labels:
-    app.kubernetes.io/name: cryptobot
+    app.kubernetes.io/name: kestrel
     app.kubernetes.io/component: config
 data:
   APP_ENV: "production"
@@ -25,8 +25,8 @@ data:
   MONITORING_HEALTH_CHECK_INTERVAL: "30"
   DB_HOST: "timescaledb"
   DB_PORT: "5432"
-  DB_NAME: "cryptobot"
-  DB_USER: "cryptobot"
+  DB_NAME: "kestrel"
+  DB_USER: "kestrel"
   REDIS_HOST: "redis"
   REDIS_PORT: "6379"
   MARKET_DATA_REDIS_HOST: "redis"

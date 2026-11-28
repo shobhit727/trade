@@ -15,7 +15,7 @@
 | `data/ingestion.py` | ✅ | OHLCV/Tick/TradeData dataclasses, BinanceDataIngestion, DataIngestionManager. |
 | `data/storage.py` | ✅ | TimescaleDBStorage, ParquetStorage, HybridStorage. `timedelta` import fixed. |
 | `data/cleaning.py` | ✅ | DataCleaner, validate_ohlcv, detect_outliers_zscore, fill_missing_bars. None/empty guards fixed. |
-| `data/features.py` | ✅ | Re-export of `cryptobot.ml.features` (B056). |
+| `data/features.py` | ✅ | Re-export of `kestrel.ml.features` (B056). |
 | `backtest/engine.py` | ✅⚠️ | BacktestEngine complete, but equity curve uses wall-clock stamps (#20), no per-bar mark-to-market on run_bars (#32), funding settlement grid gaps (#30). |
 | `backtest/metrics.py` | ✅⚠️ | Metrics implemented; Sortino uses losses-only std — inflated (#39). |
 | `backtest/simulator.py` | ✅ | FillSimulator + factory. |
@@ -72,13 +72,13 @@
 | `.github/workflows/ci.yml` | ✅ | Concurrency (`cancel-in-progress`), per-job `timeout-minutes`, `permissions: contents: read`, lint (unpinned ruff+pyflakes), cargo-lint/cargo-test with `Swatinem/rust-cache@v2`, unit (coverage artifact), docker-test (PYTHON_TAG threaded), buildx matrix (**PRs amd64 only, pushes amd64+arm64** via `fromJSON`), manifest, compose-validate. |
 | `.github/workflows/release.yml` | ✅ | Tag-driven multi-arch publish with **SBOM + provenance merged into the build-push step** + concurrency group. |
 | `scripts/build_multiarch.sh` | ✅ | Local multi-arch build via buildx + QEMU. |
-| Rust workspace (`crates/cryptobot-{core,features,risk,stats,orderbook,backtest,py}/`) | ✅ | 7 crates + root workspace manifest. `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` (all green on stable Rust 1.97+). PyO3 0.29; `cryptobot_py` extension registers `features`, `risk`, `orderbook`, `backtest` submodules. `.cargo/config.toml` has no `target-cpu=native` (breaks cached CI builds). |
+| Rust workspace (`crates/kestrel-{core,features,risk,stats,orderbook,backtest,py}/`) | ✅ | 7 crates + root workspace manifest. `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` (all green on stable Rust 1.97+). PyO3 0.29; `kestrel_py` extension registers `features`, `risk`, `orderbook`, `backtest` submodules. `.cargo/config.toml` has no `target-cpu=native` (breaks cached CI builds). |
 | `core/fund.py` | ✅ | Seed Phase: global-fund ledger (10% skim/8h, guarded draws, kill-switch freeze) wired into LiveTrader. |
 | `core/allocator.py` | ✅ | Equity-tiered strategy activation (seed/growth/scale), YAML-configurable. |
-| `core/tax.py` | ✅ | India VDA engine: FIFO, §115BBH no-loss-offset, TDS credits, Schedule-VDA CSV; `cryptobot tax` CLI. |
+| `core/tax.py` | ✅ | India VDA engine: FIFO, §115BBH no-loss-offset, TDS credits, Schedule-VDA CSV; `kestrel tax` CLI. |
 | `core/gate.py` | ✅ | 60-day paper gate w/ auto-extend; live mode refused until pass; wired into bot + /health. |
 | `core/profiles.py` | ✅ | realistic/aggressive presets; vol-targeted leverage 0–3x with ≥25% liq-distance clamp. |
-| `core/breaker.py` | ✅ | −25%-from-peak breaker; profit-first close; `cryptobot breaker-reset` (audited). |
+| `core/breaker.py` | ✅ | −25%-from-peak breaker; profit-first close; `kestrel breaker-reset` (audited). |
 | `live/multi_trader.py` | ✅ | MultiAlgoTrader: N strategies per symbol with equity-slice weights, per-algo attribution; `bot --algos-json` / BOT_ALGOS env. |
 | `live/trader.py` | ✅ | Full trading loop: WS klines → strategy → risk-checked execution; harvest loop, tax recording, gate snapshots, protective stops, breaker checks. |
 | `monitoring/monthly_report.py` | ✅ | Family PDF (fpdf2): stats + equity curve + safety systems + tax estimate. |
@@ -92,7 +92,7 @@
 | `backtest/carry.py` | ✅ | Two-leg funding-carry driver `run_carry()`: long spot/short perp pairs through ExecEngine/RiskManager in the real engine, funding settled at 8h boundaries. |
 | `strategies/funding_arb.py` | ✅ | Stateful (`in_position`) funding-carry strategy; emits (perp, spot) leg pairs; accepts `FundingArbState` or `(ts, spot, perp, rate)` feeds; backtest & live harness compatible. |
 | `ml/optimizer.py` | ✅ | Phase 3 walk-forward optimizer with regime-aware parameter search (Optuna). |
-| `pyproject.toml` | ✅ | setuptools build + `cryptobot` CLI entry point. |
+| `pyproject.toml` | ✅ | setuptools build + `kestrel` CLI entry point. |
 | `migrations/*.sql` | ✅ | `001_extension.sql`, `002_hypertables.sql`. |
 | `docker-compose.yml` | ✅ | Test + default profiles valid (monitoring dirs scaffolded: `monitoring/{loki,promtail,nginx}`). |
 
@@ -126,11 +126,11 @@
 - `test_smart_order_router.py`: `split_and_route` now raises ValueError for empty ratio
 - `test_strategies_ml.py`: fixed MarketMakingStrategy `_step` call signature, StatArb lookback logic, FundingArb basis entry threshold
 - `test_risk_manager_str.py`: fixed portfolio setup with equity to avoid kill switch
-- `src/cryptobot/execution/router.py`: `split_and_route` raises on empty ratio
-- `src/cryptobot/monitoring/health.py`: case-insensitive ComponentType conversion, added `is_healthy()`
-- `src/cryptobot/monitoring/alerting.py`: fingerprint includes severity
-- `src/cryptobot/backtest/validation.py`: `np.math.erf` → `math.erf`
-- `src/cryptobot/strategies/market_making.py`: fixed `_step` signature
+- `src/kestrel/execution/router.py`: `split_and_route` raises on empty ratio
+- `src/kestrel/monitoring/health.py`: case-insensitive ComponentType conversion, added `is_healthy()`
+- `src/kestrel/monitoring/alerting.py`: fingerprint includes severity
+- `src/kestrel/backtest/validation.py`: `np.math.erf` → `math.erf`
+- `src/kestrel/strategies/market_making.py`: fixed `_step` signature
 - CI: pytest-timeout=60s prevents hangs
 - Python 3.13 in CI (ruff target py313)
 - Docker multi-arch tags fixed (sanitized platform strings)
@@ -144,7 +144,7 @@
 - `core/bus.py` (B045) — `publish_batch` dispatches atomically under single lock.
 - `monitoring/alerting.py` (B031/B041) — `init_alerting()` only starts background task when channels configured; `stop()` is idempotent.
 - `core/state.py` (B024) — emits `logging.warning` when `sqlite3` unavailable.
-- `tests/unit/test_cli.py` — fixed `from cryptobot.cli import main` shadowing; now imports `_run` directly.
+- `tests/unit/test_cli.py` — fixed `from kestrel.cli import main` shadowing; now imports `_run` directly.
 - `utils/decorators.py` — `retry` jitter clamped to ≥0 via `max(0.0, sleep_time)`. `circuit_breaker` sync wrapper raises `RuntimeError` in running loop instead of `run_until_complete`.
 - `monitoring/metrics.py` — `total_pnl` is `Gauge` (not `Counter`), supports negative PnL.
 - `strategies/base.py` — removed `print()` in `StrategyRegistry.__new__`.

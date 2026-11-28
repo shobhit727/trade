@@ -2,7 +2,7 @@
 
 **Agent:** `gaussian` · **Status:** COMPLETE — negative finding, fully evidenced
 **Brief:** `research/AGENT_BRIEF.md`
-**Source file:** `src/cryptobot/strategies/catalog/gaussian_strategy.py`
+**Source file:** `src/kestrel/strategies/catalog/gaussian_strategy.py`
 
 > **Verdict (one line): NO — `gaussian_strategy` does not make money on NSE.**
 > TEST 2024-01-01 → 2026-10-01, net of 21.92 bps: **5.56% CAGR, Sharpe −0.04,

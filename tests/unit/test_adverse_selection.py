@@ -4,8 +4,8 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import OrderEvent, OrderSide, OrderType
-from cryptobot.execution.adverse_selection import (
+from kestrel.core.events import OrderEvent, OrderSide, OrderType
+from kestrel.execution.adverse_selection import (
     AdverseAction,
     AdverseSelectionConfig,
     AdverseSelectionGuard,

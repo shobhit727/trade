@@ -1,7 +1,7 @@
 """Shared harness for the `regime_switch` NSE agent run.
 
 Signal definition comes verbatim from the catalog strategy
-`src/cryptobot/strategies/catalog/regime_switch_strategy.py`:
+`src/kestrel/strategies/catalog/regime_switch_strategy.py`:
 
     t = sma(closes, period)
     b = atr(highs, lows, closes, adx_p)      # <-- dead code, NaN guard only
@@ -12,7 +12,7 @@ Signal definition comes verbatim from the catalog strategy
 
 Two facts about the host engine that fix the translation:
 
-* `cryptobot.strategies.signal_base.SignalStrategy.feed` treats `0` as **go flat**
+* `kestrel.strategies.signal_base.SignalStrategy.feed` treats `0` as **go flat**
   (it emits a reduce-only close), not as "hold". So the state is instantaneous, and
   the faithful NSE reading is: sample the state on the rebalance date; names that are
   not in state `+1` on that date are simply not held. The `-1` leg maps to cash.
@@ -117,7 +117,7 @@ def tradable_panel(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def sma_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
-    """`cryptobot.strategies.indicators.sma` == rolling mean of the last `period` closes."""
+    """`kestrel.strategies.indicators.sma` == rolling mean of the last `period` closes."""
     return tradable_panel(panel).rolling(period).mean()
 
 

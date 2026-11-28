@@ -1,6 +1,6 @@
 # RSI Strategy on NSE NIFTY-50 — Validation Report
 
-**Strategy file:** `src/cryptobot/strategies/catalog/rsi_strategy.py`
+**Strategy file:** `src/kestrel/strategies/catalog/rsi_strategy.py`
 **Class:** `RsiStrategy` / `RsiConfig(period=14, lower=30.0, upper=70.0)`
 **Assigned agent:** `agent_rsi`
 **Protocol:** `research/AGENT_BRIEF.md` (read in full). TRAIN 2016-01-01→2023-12-31,
@@ -139,7 +139,7 @@ TEST 684 bars, 48 symbols each.
 21.92 bps** unless explicitly labelled gross.
 
 **Indicator equivalence.** The vectorised `rsi_panel` was checked against the catalog's
-streaming `cryptobot.strategies.indicators.rsi` on 235 random (symbol, bar) probes at
+streaming `kestrel.strategies.indicators.rsi` on 235 random (symbol, bar) probes at
 periods 6 / 14 / 21:
 
 | period | max abs error vs catalog | identical |
@@ -557,8 +557,8 @@ Artefacts: `S1_DATA_CHECK.json`, `selected_variant.json`, `PRIMARY_TEST_RESULT.t
 `S3_TEST_RESULT.json`. Nothing in `src/`, `tests/`, `GOAL.md` or `reports/` was modified.
 No commits made.
 
-**One stray side-effect file:** `research/agent_rsi/cryptobot.db` is created on disk
-whenever `cryptobot.strategies.indicators` is imported (the package opens its SQLite
+**One stray side-effect file:** `research/agent_rsi/kestrel.db` is created on disk
+whenever `kestrel.strategies.indicators` is imported (the package opens its SQLite
 store relative to the CWD). `validate_rsi_matches_catalog` needs that import, so the
 file appears on the first fidelity check. It is inert and lives inside this scratch
 directory; sibling agents (`agent_cci`, `agent_fisher`) have the same artefact. Every

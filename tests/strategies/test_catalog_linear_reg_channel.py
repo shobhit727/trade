@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import random
 
-from cryptobot.strategies.catalog.linear_regression_channel import LinearRegChannelStrategy
+from kestrel.strategies.catalog.linear_regression_channel import LinearRegChannelStrategy
 
 
 def _series(up: bool, seed: int = 1):

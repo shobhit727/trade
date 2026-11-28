@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from cryptobot.strategies.registry import (
+from kestrel.strategies.registry import (
     _STRATEGY_REGISTRY_MAP,
     _instantiate_config,
     load_strategies_from_config,
@@ -17,7 +17,7 @@ def test_strategy_registry_map_contains_all_strategies():
 
 
 def test_instantiate_config_filters_unknown_keys():
-    from cryptobot.strategies.mean_reversion import MeanReversionConfig
+    from kestrel.strategies.mean_reversion import MeanReversionConfig
 
     cfg = _instantiate_config(
         MeanReversionConfig,
@@ -29,7 +29,7 @@ def test_instantiate_config_filters_unknown_keys():
 
 
 def test_instantiate_config_none():
-    from cryptobot.strategies.mean_reversion import MeanReversionConfig
+    from kestrel.strategies.mean_reversion import MeanReversionConfig
 
     cfg = _instantiate_config(MeanReversionConfig, None)
     assert isinstance(cfg, MeanReversionConfig)

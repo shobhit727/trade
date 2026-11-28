@@ -1,6 +1,6 @@
 # `kama_strategy` on NSE NIFTY-50 — **NEGATIVE RESULT**
 
-Source: `src/cryptobot/strategies/catalog/kama_strategy.py`
+Source: `src/kestrel/strategies/catalog/kama_strategy.py`
 Signal: `close > KAMA(period)` → +1 else −1. Catalog default `period=20`, with
 `fast=2, slow=30` hard-coded by the library.
 Scratch: `research/agent_kama/` — `run.py` (protocol), `verify_kama.py` (indicator
@@ -41,7 +41,7 @@ and is labelled as such. Not mixed anywhere.
 ## 2. Declared parameter budget — declared before any run, honoured
 
 `period` is the only strategy parameter (`fast`/`slow` are hard-coded inside
-`cryptobot.strategies.indicators.kama` and are not exposed by `KamaConfig`). Rebalance
+`kestrel.strategies.indicators.kama` and are not exposed by `KamaConfig`). Rebalance
 frequency (monthly) and the 126-day momentum lookback are fixed harness settings, not
 strategy variants.
 
@@ -81,7 +81,7 @@ before the TEST block executed. Two diagnostics (ablation, turnover sweep) were 
 ## 4. Indicator fidelity
 
 `research/agent_kama/verify_kama.py` compares my vectorised `kama_panel` against the real
-`cryptobot.strategies.indicators.kama`, bar for bar, on a 900-bar synthetic panel with
+`kestrel.strategies.indicators.kama`, bar for bar, on a 900-bar synthetic panel with
 regime flips, a constant series (to exercise the `vol == 0` branch) and injected NaNs,
 for all five declared periods:
 

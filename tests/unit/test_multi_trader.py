@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import OrderStatus
-from cryptobot.live.multi_trader import MultiAlgoConfig, MultiAlgoTrader
+from kestrel.core.events import OrderStatus
+from kestrel.live.multi_trader import MultiAlgoConfig, MultiAlgoTrader
 
 
 def make_trader(algos=None) -> MultiAlgoTrader:
@@ -64,7 +64,7 @@ def test_feed_collects_orders_from_both_algos():
 def test_rescale_uses_algo_weight_slice():
     tr = make_trader()
     tr._portfolio._state.total_equity = Decimal("10000")
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
 
     o = OrderEvent(symbol="BTCUSDT", side=OrderSide.BUY, type=OrderType.MARKET,
                    quantity=Decimal(1), strategy="dual_moving_average")
@@ -77,7 +77,7 @@ def test_reduce_only_closes_algo_leg():
     tr = make_trader()
     slot = tr.slots[0]
     slot.net_qty = Decimal("3")
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
 
     o = OrderEvent(symbol="BTCUSDT", side=OrderSide.SELL, type=OrderType.MARKET,
                    quantity=Decimal(99), reduce_only=True, strategy="dual_moving_average")
@@ -99,7 +99,7 @@ def test_per_algo_net_tracking_via_fills():
         def __init__(self, side):
             self.side = side
 
-    from cryptobot.core.events import OrderSide
+    from kestrel.core.events import OrderSide
 
     trader_fill = F(OrderSide.BUY)
     trader_fill.strategy = "time_series_strategy"

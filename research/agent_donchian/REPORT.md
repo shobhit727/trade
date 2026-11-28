@@ -1,6 +1,6 @@
 # `donchian_channel` → NSE NIFTY-50 — validated TEST result
 
-**Agent:** donchian · **Source:** `src/cryptobot/strategies/catalog/donchian_channel.py`
+**Agent:** donchian · **Source:** `src/kestrel/strategies/catalog/donchian_channel.py`
 **Date:** 2026-10-07 · **Data:** `data/nse` daily, 48 symbols, 2008-01-01 → 2026-10-01
 **Scratch:** `research/agent_donchian/` · nothing committed · `src/`, `tests/`, `GOAL.md`, `reports/` untouched
 
@@ -18,7 +18,7 @@ fraction on every seed.
 
 ## 1. The signal, and a bug in it that has to be reported first
 
-`cryptobot.strategies.indicators.donchian_high(highs, p)` returns `max(highs[-p:])` — the
+`kestrel.strategies.indicators.donchian_high(highs, p)` returns `max(highs[-p:])` — the
 channel window **includes today**. Since `close <= high` always holds,
 
 ```

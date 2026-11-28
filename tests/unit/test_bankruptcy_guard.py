@@ -12,13 +12,13 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.backtest.engine import BacktestEngine
-from cryptobot.backtest.runner import OhlcvBar, make_strategy
-from cryptobot.core.events import OrderEvent, OrderSide, OrderType
-from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
-from cryptobot.execution.engine import ExecutionEngine
-from cryptobot.execution.venue.simulated import SimulatedVenue
-from cryptobot.risk.manager import RiskManager
+from kestrel.backtest.engine import BacktestEngine
+from kestrel.backtest.runner import OhlcvBar, make_strategy
+from kestrel.core.events import OrderEvent, OrderSide, OrderType
+from kestrel.core.portfolio import PortfolioManager, PortfolioMode
+from kestrel.execution.engine import ExecutionEngine
+from kestrel.execution.venue.simulated import SimulatedVenue
+from kestrel.risk.manager import RiskManager
 
 
 class _AlwaysShort:

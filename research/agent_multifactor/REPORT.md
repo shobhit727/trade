@@ -6,7 +6,7 @@
 | Field | Value |
 |---|---|
 | **Assigned strategy** | `multi_factor_strategy` |
-| **Source** | `src/cryptobot/strategies/catalog/multi_factor_strategy.py` |
+| **Source** | `src/kestrel/strategies/catalog/multi_factor_strategy.py` |
 | **Class** | `MultiFactorStrategy` (`name = "multi_factor"`), a `SignalStrategy` |
 | **Data** | `data/nse/<sym>_1d.csv` via `load_universe("data/nse")` — **48** names, 2008-01-01 → 2026-10-01 |
 | **Timeframe** | 1d only |

@@ -4,8 +4,8 @@ from decimal import Decimal
 import asyncio
 
 def test_realistic_breach2(tmp_path: Path):
-    from cryptobot.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
     tem = tmp_path / "tem" / "realistic_breach2.txt"
     tem.parent.mkdir(parents=True, exist_ok=True)
     cfg = RealisticVenueConfig()

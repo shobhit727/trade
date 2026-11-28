@@ -5,7 +5,7 @@ bound, and no function in this module selects parameters.
 
 Verified in `10_verify_panels.py`:
   * OHLCV panels rebuild bit-for-bit from `data/nse` via `nsealgo.data.loader`
-  * CMF matches `cryptobot.strategies.indicators.chaikin_mf` to < 1e-14
+  * CMF matches `kestrel.strategies.indicators.chaikin_mf` to < 1e-14
 """
 
 from __future__ import annotations

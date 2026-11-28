@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 def test_wave_cleaning(tmp_path: Path):
     import pandas as pd
     from datetime import datetime, timezone
-    from cryptobot.data.cleaning import clean_klines, clean_trades, validate_ohlcv
+    from kestrel.data.cleaning import clean_klines, clean_trades, validate_ohlcv
     df = pd.DataFrame({
         "open_time": [datetime.now(timezone.utc)]*2,
         "open": [100, 101],

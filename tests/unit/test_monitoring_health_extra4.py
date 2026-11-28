@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import asyncio
-from cryptobot.monitoring.health import HealthMonitor, HealthCheck, ComponentType, HealthStatus
+from kestrel.monitoring.health import HealthMonitor, HealthCheck, ComponentType, HealthStatus
 
 def test_health_monitor_full(tmp_path: Path):
     hm = HealthMonitor()

@@ -1,6 +1,6 @@
 """Harness for `multi_factor_strategy` on NSE NIFTY-50.
 
-Nothing here modifies `src/nsealgo/**` or `src/cryptobot/**`. Read-only use.
+Nothing here modifies `src/nsealgo/**` or `src/kestrel/**`. Read-only use.
 
 The strategy is a two-vote confluence filter:
     vote_trend = +1 if close > SMA(period) else -1
@@ -81,7 +81,7 @@ def verify_against_catalog(n_checks: int = 300, seed: int = 0) -> tuple[int, int
     This is the faithfulness check: if the vectorised version drifts from the
     catalog implementation, every number below is measuring the wrong strategy.
     """
-    from cryptobot.strategies.catalog.multi_factor_strategy import (
+    from kestrel.strategies.catalog.multi_factor_strategy import (
         MultiFactorConfig,
         MultiFactorStrategy,
     )

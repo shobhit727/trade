@@ -3,9 +3,9 @@ from __future__ import annotations
 import asyncio
 from decimal import Decimal
 
-from cryptobot.core.events import OrderEvent, OrderSide
-from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
-from cryptobot.risk.manager import RiskCheckResult, RiskManager
+from kestrel.core.events import OrderEvent, OrderSide
+from kestrel.core.portfolio import PortfolioManager, PortfolioMode
+from kestrel.risk.manager import RiskCheckResult, RiskManager
 
 
 def test_risk_check_result_to_event_preserves_decimal_via_str():

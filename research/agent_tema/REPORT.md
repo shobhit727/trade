@@ -41,13 +41,13 @@ otherwise.
 
 | Field | Value |
 |-------|-------|
-| Strategy | `TemaStrategy` (`src/cryptobot/strategies/catalog/tema_strategy.py`) |
+| Strategy | `TemaStrategy` (`src/kestrel/strategies/catalog/tema_strategy.py`) |
 | Class / `name` | `TemaStrategy` / `"tema"` |
 | Signal | `+1 if close[-1] > TEMA(close, period) else -1`; `0` while `tema` is NaN (warmup) |
 | Free parameters | **one**: `TemaConfig.period` (default 20). `quantity` is unused by the signal. |
 | Crypto-specific? | **No.** A triple-exponential moving average is a plain price-trend filter with direct meaning on NSE daily bars. The brief's §9 "no NSE meaning → stop" clause does **not** apply. Proceeding. |
 
-Indicator definition (replicated from `cryptobot.strategies.indicators.tema`, to be
+Indicator definition (replicated from `kestrel.strategies.indicators.tema`, to be
 verified mechanically in step 1, not trusted to code reading):
 
 ```
@@ -111,7 +111,7 @@ here rather than hidden.
 `step0_audit.py` / `audit.json`.
 
 **Indicator replication is exact.** My vectorised TEMA equals
-`cryptobot.strategies.indicators.tema` to **max |Δ| = 0.000e+00** at periods 20/50/100,
+`kestrel.strategies.indicators.tema` to **max |Δ| = 0.000e+00** at periods 20/50/100,
 across 8 randomly chosen symbols at 7 different bar indices each (including prefixes,
 which also proves the recursion is prefix-stable). This was a real check: my first
 version compared `mine[-200]` against the prefix ending at index 299 — an off-by-one

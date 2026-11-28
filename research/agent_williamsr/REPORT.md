@@ -18,12 +18,12 @@ Cost basis, verified by `.venv/bin/python -m nsealgo.cli costs` semantics and di
 
 ## 1. Assignment and signal
 
-- **Strategy:** `src/cryptobot/strategies/catalog/williams_r_strategy.py` (`WilliamsRStrategy`)
+- **Strategy:** `src/kestrel/strategies/catalog/williams_r_strategy.py` (`WilliamsRStrategy`)
 - **Signal:** Williams %R = `(HH - C) / (HH - LL) * -100` over `period` bars.
   `+1` when `%R <= lower`, `-1` when `%R >= upper`, else `0`. Defaults: `period=14, lower=-80, upper=-20`.
 - **Crypto-specificity:** none. Pure price oscillator, no funding/peg/IV/basis. It has NSE meaning, so I ran it.
 - **Implementation fidelity:** my vectorised %R was checked bar-for-bar against the real
-  `cryptobot.strategies.indicators.williams_r` over 4 symbols x 3 periods.
+  `kestrel.strategies.indicators.williams_r` over 4 symbols x 3 periods.
   Value match to 1.4e-14 and the **flagged set is identical** (`s0_indicator_check.py`).
 
 ### Declared parameter budget (5 variants, written before any backtest ran)

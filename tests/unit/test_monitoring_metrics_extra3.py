@@ -3,7 +3,7 @@
 from pathlib import Path
 
 def test_metrics_extra3(tmp_path: Path):
-    from cryptobot.monitoring.metrics import MetricsCollector
+    from kestrel.monitoring.metrics import MetricsCollector
     c = MetricsCollector()
     # counter with labels
     ctr = c.counter("extra_counter", labelnames=("symbol","side"))

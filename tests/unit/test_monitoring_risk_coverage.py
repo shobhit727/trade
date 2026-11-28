@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 def test_health_monitor_register_and_check():
     try:
-        from cryptobot.monitoring.health import HealthMonitor, HealthCheck, ComponentType
+        from kestrel.monitoring.health import HealthMonitor, HealthCheck, ComponentType
         hm = HealthMonitor()
         hm.register_check(HealthCheck(name="always_ok", component=ComponentType.CACHE, check_fn=lambda: True, interval_seconds=0.01))
         # run_all_checks vs run_checks - try both
@@ -25,7 +25,7 @@ def test_health_monitor_register_and_check():
 
 def test_metrics_collector_and_text(tmp_path: Path):
     try:
-        from cryptobot.monitoring.metrics import MetricsCollector, get_metrics_text
+        from kestrel.monitoring.metrics import MetricsCollector, get_metrics_text
         c = MetricsCollector()
         ctr = c.counter("test_counter_total", labelnames=("symbol",))
         ctr.inc(5, symbol="BTCUSDT")
@@ -47,9 +47,9 @@ def test_metrics_collector_and_text(tmp_path: Path):
 
 def test_risk_manager_kill_switch_and_limits(tmp_path: Path):
     try:
-        from cryptobot.risk.manager import RiskManager
-        from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
-        from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+        from kestrel.risk.manager import RiskManager
+        from kestrel.core.portfolio import PortfolioManager, PortfolioMode
+        from kestrel.core.events import OrderEvent, OrderSide, OrderType
         pm = PortfolioManager(PortfolioMode.BACKTEST)
         import asyncio
         async def _setup():

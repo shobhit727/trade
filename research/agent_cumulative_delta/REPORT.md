@@ -9,8 +9,8 @@
 | | |
 |---|---|
 | Strategy | `cumulative_delta` |
-| Source | `src/cryptobot/strategies/catalog/cumulative_delta_strategy.py` |
-| Indicator | `cumulative_delta` — `src/cryptobot/strategies/indicators.py:375` |
+| Source | `src/kestrel/strategies/catalog/cumulative_delta_strategy.py` |
+| Indicator | `cumulative_delta` — `src/kestrel/strategies/indicators.py:375` |
 | Crypto-specific? | **No.** Uses only close + volume. No funding, liquidations, peg, IV, basis. Daily-bar cousin of Chaikin Money Flow / OBV slope. Legitimate for NSE. |
 
 ### What the signal actually is
@@ -471,7 +471,7 @@ this run's 5-variant budget is spent and TEST is no longer clean for me.
 
 - **Nothing committed or pushed.** `HEAD` unchanged at `6a7ce6e`. All work is untracked under
   `research/agent_cumulative_delta/`.
-- **No file modified outside my scratch directory.** `src/nsealgo/**`, `src/cryptobot/**`,
+- **No file modified outside my scratch directory.** `src/nsealgo/**`, `src/kestrel/**`,
   `tests/**`, `GOAL.md`, `reports/**` all untouched by this run.
 - **Parameter budget: 5 declared, 5 tested, 0 exceeded.** Variants V1–V5 declared in §3 before
   any run; V3 selected on TRAIN in §8 before TEST was read. The two extra scripts

@@ -1,7 +1,7 @@
 import asyncio
 import pytest
 
-from cryptobot.utils.decorators import CircuitBreaker, CircuitBreakerOpenError, circuit_breaker, retry, timeout_decorator
+from kestrel.utils.decorators import CircuitBreaker, CircuitBreakerOpenError, circuit_breaker, retry, timeout_decorator
 
 
 @pytest.mark.asyncio

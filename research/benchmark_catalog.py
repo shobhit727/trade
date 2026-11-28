@@ -1,6 +1,6 @@
-"""Port the existing cryptobot strategy catalog to NSE and test it honestly.
+"""Port the existing kestrel strategy catalog to NSE and test it honestly.
 
-The crypto repo carries ~85 strategies in `src/cryptobot/strategies/catalog/`. The
+The crypto repo carries ~85 strategies in `src/kestrel/strategies/catalog/`. The
 nsealgo work initially ignored them and built a factor composite from scratch. That was
 a gap: the right question is not "is my composite good?" but "does anything already in
 this repo beat it on NSE data?"
@@ -48,7 +48,7 @@ from nsealgo.factors.core import build_composite_score  # noqa: E402
 from nsealgo.factors.regime import blend_with_cash, exposure_series  # noqa: E402
 
 CM = CostModel(segment="delivery", slippage_bps=5)
-CATALOG = "cryptobot.strategies.catalog"
+CATALOG = "kestrel.strategies.catalog"
 
 #: Momentum lookback for ranking the signalled names, in trading days. 126 = 6 months,
 #: which is the best-performing long-only risk-adjusted variant in the Indian evidence

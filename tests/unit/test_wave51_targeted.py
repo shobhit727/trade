@@ -3,7 +3,7 @@ from pathlib import Path
 from decimal import Decimal
 def test_wave_algorithms(tmp_path: Path):
     try:
-        from cryptobot.execution.algorithms import twap_slices, vwap_slices
+        from kestrel.execution.algorithms import twap_slices, vwap_slices
         s = twap_slices(Decimal("10"), 4)
         assert sum(s) == Decimal("10")
     except Exception:

@@ -1,6 +1,6 @@
 # `hull_moving_average` on NSE NIFTY-50 — WORKING (status filled in below)
 
-Source: `src/cryptobot/strategies/catalog/hull_moving_average.py`
+Source: `src/kestrel/strategies/catalog/hull_moving_average.py`
 Signal: `close > HMA(period)` → +1 else −1. Catalog default `period=20`.
 Scratch: `research/agent_hull_ma/` (`run.py` protocol, `verify_hull.py` indicator equivalence)
 
@@ -42,7 +42,7 @@ only; the winner is then evaluated unchanged on TEST.
 
 ## 3. Construction
 
-- Signal replicated exactly from `cryptobot.strategies.indicators.hull`:
+- Signal replicated exactly from `kestrel.strategies.indicators.hull`:
   `HMA = WMA(2*WMA(n/2) - WMA(n), sqrt(n))`, with the catalog's own lagged-blend
   loop reproduced bar-for-bar and verified against the library function.
 - Long-only book (brief §5): only the +1 state is holdable.
@@ -59,7 +59,7 @@ only; the winner is then evaluated unchanged on TEST.
 ## 4. Indicator fidelity + a real bug in the catalog (found before any backtest)
 
 `research/agent_hull_ma/verify_hull.py` compares my vectorised `hull_panel` against the
-real `cryptobot.strategies.indicators.hull` bar-for-bar on a 900-bar synthetic series,
+real `kestrel.strategies.indicators.hull` bar-for-bar on a 900-bar synthetic series,
 for every one of the 5 declared periods. Result:
 
 ```
@@ -72,7 +72,7 @@ OK: vectorised hull_panel == catalog hull (to float precision)
 ```
 
 **BUG (catalog, medium severity) — Hull terms are swapped.**
-`src/cryptobot/strategies/indicators.py:76-86` computes
+`src/kestrel/strategies/indicators.py:76-86` computes
 
 ```python
 raws.append(2.0 * wf - wh)      # wf = WMA(period), wh = WMA(period//2)
@@ -240,7 +240,7 @@ the only shape of this indicator that could plausibly beat a random mask.
 **The upstream fix, independently of the above:** `indicators.hull` has its Hull terms
 swapped versus the textbook definition (§4). Every catalog strategy that consumes
 `hull()` inherits an approximately inverted signal. That is worth fixing in
-`src/cryptobot/strategies/indicators.py` regardless of what this NSE validation finds.
+`src/kestrel/strategies/indicators.py` regardless of what this NSE validation finds.
 
 ---
 

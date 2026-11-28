@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 
 def test_health_checker_risk_and_strategy(tmp_path: Path):
     try:
-        from cryptobot.monitoring.health import RiskEngineHealthChecker, StrategyEngineHealthChecker
-        from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
+        from kestrel.monitoring.health import RiskEngineHealthChecker, StrategyEngineHealthChecker
+        from kestrel.core.portfolio import PortfolioManager, PortfolioMode
         import asyncio
         pm = PortfolioManager(PortfolioMode.BACKTEST)
         async def _setup():

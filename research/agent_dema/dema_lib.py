@@ -2,7 +2,7 @@
 
 Contains:
   * `dema_panel`    — point-in-time DEMA for every symbol, replicating
-                      `cryptobot.strategies.indicators.dema` exactly.
+                      `kestrel.strategies.indicators.dema` exactly.
   * `dema_signal`   — the strategy's own +1/-1 signal as a panel.
   * `score_from_gate` / `score_pure_dema` — the two cross-sectional score forms.
   * `benchmarks`    — buy-and-hold, random-signal control, nsealgo composite.
@@ -48,7 +48,7 @@ CFG = PortfolioConfig(n_positions=22)
 
 
 def _ema_series(a: np.ndarray, period: int) -> np.ndarray:
-    """Same recursion as `cryptobot.strategies.indicators._ema_series`, NaN-aware.
+    """Same recursion as `kestrel.strategies.indicators._ema_series`, NaN-aware.
 
     One deviation, forced by the panel: the reference seeds at ``a[0]``. The panel is
     NaN before a symbol lists (eternal, maxhealth, hdfclife, sbilife, indigo,

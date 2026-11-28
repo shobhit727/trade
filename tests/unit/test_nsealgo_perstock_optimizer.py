@@ -374,7 +374,7 @@ class TestFastPath:
         fastpath.install()
         fastpath.verify(trials=40)
 
-        from cryptobot.strategies import indicators as I
+        from kestrel.strategies import indicators as I
 
         rng = np.random.default_rng(3)
         px = np.cumprod(1 + rng.normal(0, 0.01, 250)) * 100
@@ -391,7 +391,7 @@ class TestFastPath:
         from research.optimize import fastpath
 
         fastpath.install()
-        from cryptobot.strategies import indicators as I
+        from kestrel.strategies import indicators as I
 
         for name in ("ema", "zscore", "kama"):
             assert not hasattr(getattr(I, name), "__wrapped__"), f"{name} must stay unpatched"

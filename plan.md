@@ -1,4 +1,4 @@
-# Cryptobot - Elite Quantitative Trading System
+# Kestrel - Elite Quantitative Trading System
 ## Master Plan & Architecture Document
 
 > **Status**: Active development | **Last Updated**: 2026-08-22 (full audit: 34 bugs filed as GitHub #20–#53 — 9 critical, 16 high. Headline: production image can't start (#22), backtest Sharpe/drawdown unreliable (#20/#32/#39/#40), catalog effectively long-only (#25), ML labels leak (#21), optimizer non-functional (#27). 769 pytest + 63 Rust tests still green — tests pass but don't catch these.)
@@ -85,67 +85,67 @@ Constraints & honesty notes:
 
 | Module | File | Status |
 |--------|------|--------|
-| Configuration System | `src/cryptobot/config.py` | ✅ Pydantic v2 + YAML + env. **Note**: `configs/base.yaml` keys do not match `Settings` field names; `extra="ignore"` swallows the mismatch. See `PROJECT_MEMORY/08_Config_Reference.md`. |
-| Event System | `src/cryptobot/core/events.py` | ✅ 40+ event types (market, signals, orders, positions, P&L, risk, system). |
-| Event Bus | `src/cryptobot/core/bus.py` | ✅ Pub/sub + history + replay. Async + sync callbacks, wildcard, filter. |
-| Clock | `src/cryptobot/core/clock.py` | ✅ `RealtimeClock`, `SimulatedClock`, `AcceleratedClock`, factory. |
-| State Management | `src/cryptobot/core/state.py` | ✅ SQLite persistence. Graceful fallback if `_sqlite3` missing. |
-| Portfolio | `src/cryptobot/core/portfolio.py` | ✅ Multi-strategy portfolio, kill-switch wiring. |
-| Market Data | `src/cryptobot/market_data/manager.py` | ✅ Binance WS client, REST helpers, Redis cache. |
-| Data Ingestion | `src/cryptobot/data/ingestion.py` | ✅ OHLCV/Tick/TradeData, BinanceDataIngestion. |
-| Data Storage | `src/cryptobot/data/storage.py` | ✅ TimescaleDBStorage, ParquetStorage, HybridStorage. |
-| Data Cleaning | `src/cryptobot/data/cleaning.py` | ✅ DataCleaner + helpers. |
-| Backtest Engine | `src/cryptobot/backtest/engine.py` | ✅ Event-driven, fills, equity curve. |
-| Backtest Metrics | `src/cryptobot/backtest/metrics.py` | ✅ Sharpe, Sortino, drawdown, profit factor. |
-| Backtest Simulator | `src/cryptobot/backtest/simulator.py` | ✅ FillSimulator + factory. |
-| Backtest Validation | `src/cryptobot/backtest/validation.py` | ✅ Real walk-forward (rolling + embargo) + Monte Carlo block-permutation + deflated Sharpe. |
-| Strategy Base | `src/cryptobot/strategies/base.py` | ✅ BaseStrategy, registry, MeanReversionStrategy placeholder. |
-| Risk Manager | `src/cryptobot/risk/manager.py` | ✅ Pre-trade checks (kill switch, notional, exposure). |
-| Risk Limits | `src/cryptobot/risk/limits.py` | ✅ |
-| Risk Sizing | `src/cryptobot/risk/sizing.py` | ✅ Fixed-fraction, volatility-target, Kelly. |
-| Risk Kill Switch | `src/cryptobot/risk/kill_switch.py` | ✅ |
-| Risk Correlation | `src/cryptobot/risk/correlation.py` | ✅ Helper. |
-| Execution Engine | `src/cryptobot/execution/engine.py` | ✅ Order lifecycle + risk gate. |
-| Execution Algorithms | `src/cryptobot/execution/algorithms.py` | ✅ TWAP/VWAP/POV. |
-| Execution Venue Base | `src/cryptobot/execution/venue/base.py` | ✅ Abstract. |
-| Execution Simulated | `src/cryptobot/execution/venue/simulated.py` | ✅ In-memory. |
-| Execution Binance | `src/cryptobot/execution/venue/binance.py` | ✅ Live/testnet via ccxt.async_support. |
-| Monitoring Metrics | `src/cryptobot/monitoring/metrics.py` | ✅ Prometheus metrics. |
-| Monitoring Alerting | `src/cryptobot/monitoring/alerting.py` | ✅ Telegram/Discord/Email/PagerDuty. |
-| Monitoring Health | `src/cryptobot/monitoring/health.py` | ✅ HealthMonitor + checkers. |
-| Monitoring Dashboard | `src/cryptobot/monitoring/dashboard.py` | ✅ Grafana JSON builders. |
-| CLI Main | `src/cryptobot/cli/main.py` | ✅ argparse: backtest, mm, ml, serve, bot, validate, paper, paper-funder. |
-| Utils Logging | `src/cryptobot/utils/logging.py` | ✅ structlog wrapper. |
-| Utils Decorators | `src/cryptobot/utils/decorators.py` | ✅ retry (clamped jitter), timeout_decorator, circuit_breaker (raises in running loop). |
-| Utils Types | `src/cryptobot/utils/types.py` | ✅ Candle, OrderBook, Trade, etc. |
-| Utils Health Server | `src/cryptobot/utils/health_server.py` | ✅ stdlib ThreadingHTTPServer `/health` + `/metrics`. |
+| Configuration System | `src/kestrel/config.py` | ✅ Pydantic v2 + YAML + env. **Note**: `configs/base.yaml` keys do not match `Settings` field names; `extra="ignore"` swallows the mismatch. See `PROJECT_MEMORY/08_Config_Reference.md`. |
+| Event System | `src/kestrel/core/events.py` | ✅ 40+ event types (market, signals, orders, positions, P&L, risk, system). |
+| Event Bus | `src/kestrel/core/bus.py` | ✅ Pub/sub + history + replay. Async + sync callbacks, wildcard, filter. |
+| Clock | `src/kestrel/core/clock.py` | ✅ `RealtimeClock`, `SimulatedClock`, `AcceleratedClock`, factory. |
+| State Management | `src/kestrel/core/state.py` | ✅ SQLite persistence. Graceful fallback if `_sqlite3` missing. |
+| Portfolio | `src/kestrel/core/portfolio.py` | ✅ Multi-strategy portfolio, kill-switch wiring. |
+| Market Data | `src/kestrel/market_data/manager.py` | ✅ Binance WS client, REST helpers, Redis cache. |
+| Data Ingestion | `src/kestrel/data/ingestion.py` | ✅ OHLCV/Tick/TradeData, BinanceDataIngestion. |
+| Data Storage | `src/kestrel/data/storage.py` | ✅ TimescaleDBStorage, ParquetStorage, HybridStorage. |
+| Data Cleaning | `src/kestrel/data/cleaning.py` | ✅ DataCleaner + helpers. |
+| Backtest Engine | `src/kestrel/backtest/engine.py` | ✅ Event-driven, fills, equity curve. |
+| Backtest Metrics | `src/kestrel/backtest/metrics.py` | ✅ Sharpe, Sortino, drawdown, profit factor. |
+| Backtest Simulator | `src/kestrel/backtest/simulator.py` | ✅ FillSimulator + factory. |
+| Backtest Validation | `src/kestrel/backtest/validation.py` | ✅ Real walk-forward (rolling + embargo) + Monte Carlo block-permutation + deflated Sharpe. |
+| Strategy Base | `src/kestrel/strategies/base.py` | ✅ BaseStrategy, registry, MeanReversionStrategy placeholder. |
+| Risk Manager | `src/kestrel/risk/manager.py` | ✅ Pre-trade checks (kill switch, notional, exposure). |
+| Risk Limits | `src/kestrel/risk/limits.py` | ✅ |
+| Risk Sizing | `src/kestrel/risk/sizing.py` | ✅ Fixed-fraction, volatility-target, Kelly. |
+| Risk Kill Switch | `src/kestrel/risk/kill_switch.py` | ✅ |
+| Risk Correlation | `src/kestrel/risk/correlation.py` | ✅ Helper. |
+| Execution Engine | `src/kestrel/execution/engine.py` | ✅ Order lifecycle + risk gate. |
+| Execution Algorithms | `src/kestrel/execution/algorithms.py` | ✅ TWAP/VWAP/POV. |
+| Execution Venue Base | `src/kestrel/execution/venue/base.py` | ✅ Abstract. |
+| Execution Simulated | `src/kestrel/execution/venue/simulated.py` | ✅ In-memory. |
+| Execution Binance | `src/kestrel/execution/venue/binance.py` | ✅ Live/testnet via ccxt.async_support. |
+| Monitoring Metrics | `src/kestrel/monitoring/metrics.py` | ✅ Prometheus metrics. |
+| Monitoring Alerting | `src/kestrel/monitoring/alerting.py` | ✅ Telegram/Discord/Email/PagerDuty. |
+| Monitoring Health | `src/kestrel/monitoring/health.py` | ✅ HealthMonitor + checkers. |
+| Monitoring Dashboard | `src/kestrel/monitoring/dashboard.py` | ✅ Grafana JSON builders. |
+| CLI Main | `src/kestrel/cli/main.py` | ✅ argparse: backtest, mm, ml, serve, bot, validate, paper, paper-funder. |
+| Utils Logging | `src/kestrel/utils/logging.py` | ✅ structlog wrapper. |
+| Utils Decorators | `src/kestrel/utils/decorators.py` | ✅ retry (clamped jitter), timeout_decorator, circuit_breaker (raises in running loop). |
+| Utils Types | `src/kestrel/utils/types.py` | ✅ Candle, OrderBook, Trade, etc. |
+| Utils Health Server | `src/kestrel/utils/health_server.py` | ✅ stdlib ThreadingHTTPServer `/health` + `/metrics`. |
 | Tests | `tests/unit/` (51 files) + `tests/strategies/` (84 catalog per-strategy) + `tests/integration/` | ✅ **769 passed / 18 skipped** (Docker, Py3.14); hypothesis property tests (risk/sizing/metrics domains); backtest regression suite; funding plumbing + carry driver tests; 84 catalog strategy tests; integration tests behind `integration` marker. CI: pytest 3.13 + ruff + pyflakes + cargo lint/test + docker-test + compose-validate. pytest-timeout=60s. |
 | Dockerfile | `Dockerfile` | ✅ Multi-stage (`base`/`production`/`test`), `python:3.14-slim`. |
 | Compose | `docker-compose.yml` | ✅ Test + default profiles valid (monitoring dirs scaffolded). |
 | `.dockerignore` | `.dockerignore` | ✅ Minimal context. |
 | `.gitignore` | `.gitignore` | ✅ Includes `__pycache__/`. |
-| Cargo workspace | `Cargo.toml` + 7 crates | ✅ Workspace: `crates/cryptobot-{core,features,risk,stats,orderbook,backtest,py}` all with manifests + source. `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` green (rustup stable 1.97+). `.cargo/config.toml` deliberately does NOT set `target-cpu=native` (breaks cached CI builds across runner CPUs — proc-macro SIGILL); opt in locally via `CARGO_RUSTFLAGS="-C target-cpu=native"`. |
+| Cargo workspace | `Cargo.toml` + 7 crates | ✅ Workspace: `crates/kestrel-{core,features,risk,stats,orderbook,backtest,py}` all with manifests + source. `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` green (rustup stable 1.97+). `.cargo/config.toml` deliberately does NOT set `target-cpu=native` (breaks cached CI builds across runner CPUs — proc-macro SIGILL); opt in locally via `CARGO_RUSTFLAGS="-C target-cpu=native"`. |
 | `pyproject.toml` | `pyproject.toml` | ✅ setuptools build + CLI entry. |
 | Migrations SQL | `migrations/001_extension.sql`, `002_hypertables.sql` | ✅ TimescaleDB schema. |
-| ML Features | `src/cryptobot/ml/features.py` | ✅ 8 features (returns, RSI, MACD, ATR ratio, BB pos+width, log volume). |
-| ML Models | `src/cryptobot/ml/models/direction.py` | ✅ sklearn logreg + numpy fallback. |
-| ML Online | `src/cryptobot/ml/online.py` | ✅ `WalkForwardTrainer` (purged CV) + `DriftDetector`. |
-| ML Strategy | `src/cryptobot/strategies/ml_strategy.py` | ✅ `MLStrategy` + `MLStrategyConfig` (B054). |
-| Backtest Runner | `src/cryptobot/backtest/runner.py` | ✅ OHLCV → strategy → exec → venue end-to-end. |
-| Backtest Data | `src/cryptobot/backtest/data.py` | ✅ CSV / Parquet / TimescaleDB / synthetic. |
-| Backtest Reporting | `src/cryptobot/backtest/reporting.py` | ✅ HTML tearsheet. |
-| Smart Order Router | `src/cryptobot/execution/router.py` | ✅ Best-price + latency rankers, fallback, split. |
-| Adverse Selection | `src/cryptobot/execution/adverse_selection.py` | ✅ Mid-move / spread-widening / toxicity-spike cancel logic; ⚠️ `attach_to_engine` is a no-op wrapper — cancel wiring not installed (#45). |
-| Execution Costs | `src/cryptobot/execution/costs.py` | ✅ Phase 4 transaction cost model (spread/fees/slippage/funding). |
-| Realistic Venue | `src/cryptobot/execution/venue/realistic.py` | ✅ Seeded book + QueuePositions, partial fills, adverse selection. |
-| Live Paper Harness | `src/cryptobot/live/paper_harness.py` | ✅ `FundingPaperHarness` — spot bookTicker WS + fapi premiumIndex REST-poll, carry accumulation (Phase 3). |
-| Backtest Funding Sim | `src/cryptobot/backtest/funding_sim.py` | ✅ Funding rate simulator (Phase 2 edge research). |
-| Backtest Funding | `src/cryptobot/backtest/funding.py` | ✅ `FundingProvider` (fixed / CSV no-lookahead) + 8h settlement `funding_cashflow`; wired into `BacktestEngine` (settles open positions per 8h block). |
-| Backtest Carry | `src/cryptobot/backtest/carry.py` | ✅ Two-leg funding-carry driver `run_carry()` — long spot/short perp legs through ExecEngine/RiskManager; real funding history via CSV provider (Phase 2E). |
-| Backtest Parallel | `src/cryptobot/backtest/parallel.py` | ✅ Parallel algorithm sweeps (multi-core). |
-| Risk Rate Limit | `src/cryptobot/risk/rate_limit.py` | ✅ Rate-limit tracking. |
-| Risk Strategy Tracker | `src/cryptobot/risk/strategy_tracker.py` | ✅ Strategy state tracking. |
-| Risk Manager | `src/cryptobot/risk/manager.py` | ✅ Pre-trade (kill switch, notional, exposure); notional skipped when no price. |
+| ML Features | `src/kestrel/ml/features.py` | ✅ 8 features (returns, RSI, MACD, ATR ratio, BB pos+width, log volume). |
+| ML Models | `src/kestrel/ml/models/direction.py` | ✅ sklearn logreg + numpy fallback. |
+| ML Online | `src/kestrel/ml/online.py` | ✅ `WalkForwardTrainer` (purged CV) + `DriftDetector`. |
+| ML Strategy | `src/kestrel/strategies/ml_strategy.py` | ✅ `MLStrategy` + `MLStrategyConfig` (B054). |
+| Backtest Runner | `src/kestrel/backtest/runner.py` | ✅ OHLCV → strategy → exec → venue end-to-end. |
+| Backtest Data | `src/kestrel/backtest/data.py` | ✅ CSV / Parquet / TimescaleDB / synthetic. |
+| Backtest Reporting | `src/kestrel/backtest/reporting.py` | ✅ HTML tearsheet. |
+| Smart Order Router | `src/kestrel/execution/router.py` | ✅ Best-price + latency rankers, fallback, split. |
+| Adverse Selection | `src/kestrel/execution/adverse_selection.py` | ✅ Mid-move / spread-widening / toxicity-spike cancel logic; ⚠️ `attach_to_engine` is a no-op wrapper — cancel wiring not installed (#45). |
+| Execution Costs | `src/kestrel/execution/costs.py` | ✅ Phase 4 transaction cost model (spread/fees/slippage/funding). |
+| Realistic Venue | `src/kestrel/execution/venue/realistic.py` | ✅ Seeded book + QueuePositions, partial fills, adverse selection. |
+| Live Paper Harness | `src/kestrel/live/paper_harness.py` | ✅ `FundingPaperHarness` — spot bookTicker WS + fapi premiumIndex REST-poll, carry accumulation (Phase 3). |
+| Backtest Funding Sim | `src/kestrel/backtest/funding_sim.py` | ✅ Funding rate simulator (Phase 2 edge research). |
+| Backtest Funding | `src/kestrel/backtest/funding.py` | ✅ `FundingProvider` (fixed / CSV no-lookahead) + 8h settlement `funding_cashflow`; wired into `BacktestEngine` (settles open positions per 8h block). |
+| Backtest Carry | `src/kestrel/backtest/carry.py` | ✅ Two-leg funding-carry driver `run_carry()` — long spot/short perp legs through ExecEngine/RiskManager; real funding history via CSV provider (Phase 2E). |
+| Backtest Parallel | `src/kestrel/backtest/parallel.py` | ✅ Parallel algorithm sweeps (multi-core). |
+| Risk Rate Limit | `src/kestrel/risk/rate_limit.py` | ✅ Rate-limit tracking. |
+| Risk Strategy Tracker | `src/kestrel/risk/strategy_tracker.py` | ✅ Strategy state tracking. |
+| Risk Manager | `src/kestrel/risk/manager.py` | ✅ Pre-trade (kill switch, notional, exposure); notional skipped when no price. |
 | K8s | `deploy/k8s/` | ✅ Namespace, ConfigMap, Secret, PVC, Deployment, **Service (ClusterIP)**, **HPA (CPU+memory v2)**, kustomization (B053). |
 
 ---
@@ -153,7 +153,7 @@ Constraints & honesty notes:
 ## 3. Current Architecture (Verified)
 
 ```
-src/cryptobot/
+src/kestrel/
 ├── config.py                 # ✅ Pydantic v2 Settings + YAML + env
 ├── core/
 │   ├── events.py             # ✅ 40+ event types
@@ -322,12 +322,12 @@ src/cryptobot/
 ### Phase 8: Live Trading & Monitoring (Week 10-12) — ✅ loop implemented (paper default; live gated)
 - [x] Compose stack (`docker-compose.yml`: Timescale, Redis, Prometheus, Grafana, Alertmanager, Loki, Promtail, Nginx)
 - [x] Default profile valid (monitoring dirs scaffolded)
-- [x] Paper trading profile (`cryptobot-paper` service, `EXECUTION_MODE=paper` env)
+- [x] Paper trading profile (`kestrel-paper` service, `EXECUTION_MODE=paper` env)
 - [x] Live trading profile fully wired (BinanceVenue, build_venue factory)
 - [x] Grafana dashboards (JSON under `monitoring/grafana/` and `docker/grafana/`)
 - [x] Alerting channels (Telegram/Discord/Email/PagerDuty stubs)
 - [x] Health checks (`monitoring/health.py`)
-- [x] `cryptobot` HTTP `/health` endpoint — stdlib ThreadingHTTPServer in `utils/health_server.py`, exposed via `cli serve` / `cli bot`. Dockerfile HEALTHCHECK passes against it.
+- [x] `kestrel` HTTP `/health` endpoint — stdlib ThreadingHTTPServer in `utils/health_server.py`, exposed via `cli serve` / `cli bot`. Dockerfile HEALTHCHECK passes against it.
 - [x] Docker base `python:3.14-slim`
 - [x] Kubernetes manifests (`deploy/k8s/`) — namespace, ConfigMap, Secret, PVC, Deployment, **Service (ClusterIP)**, **HPA (v2 CPU/memory)**, kustomization (B053).
 - [x] Multi-arch Docker images (`scripts/build_multiarch.sh`, `.github/workflows/release.yml`)
@@ -340,7 +340,7 @@ src/cryptobot/
 | Decision | Choice | Rationale |
 |----------|--------|-----------|
 | **Primary Language** | Python 3.14 | ML ecosystem, rapid iteration. `Dockerfile` uses `python:3.14-slim`. |
-| **Performance-Critical** | **Rust (via PyO3/maturin)** — ✅ 7-crate workspace | Backtest engine, fill simulator, feature computation, order book math. Workspace: `crates/cryptobot-{core,features,risk,stats,orderbook,backtest,py}` with PyO3 0.29 bindings; `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` all green. CI runs cargo-lint + cargo-test with `Swatinem/rust-cache`. `.cargo/config.toml` has no `target-cpu=native` (breaks cached builds across runner CPUs); opt in locally via `CARGO_RUSTFLAGS`. |
+| **Performance-Critical** | **Rust (via PyO3/maturin)** — ✅ 7-crate workspace | Backtest engine, fill simulator, feature computation, order book math. Workspace: `crates/kestrel-{core,features,risk,stats,orderbook,backtest,py}` with PyO3 0.29 bindings; `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` all green. CI runs cargo-lint + cargo-test with `Swatinem/rust-cache`. `.cargo/config.toml` has no `target-cpu=native` (breaks cached builds across runner CPUs); opt in locally via `CARGO_RUSTFLAGS`. |
 | **Async Framework** | asyncio + aiohttp | Native, high-performance, WebSocket support |
 | **Database** | TimescaleDB + SQLite | Time-series optimized, local dev friendly |
 | **Message Bus** | Redis Streams + local asyncio | Pub/sub, replay, persistence |
@@ -380,13 +380,13 @@ src/cryptobot/
 ### Rust Crate Structure (`crates/`)
 ```
 crates/
-├── cryptobot-core/          # Shared types, events, math  ✅ implemented
-├── cryptobot-backtest/      # Event-driven backtester, fill simulator  ✅ (engine metrics computed: sharpe, max drawdown)
-├── cryptobot-features/      # Feature computation (trend, volatility, volume, microstructure...)  ✅
-├── cryptobot-risk/          # Risk math: Kelly, CVaR, HRP, correlation  ✅ (+ limits, kill switch, portfolio optimization)
-├── cryptobot-stats/         # Statistical validation: PBO, Monte Carlo, deflated Sharpe  ✅ (+ sensitivity, walk-forward)
-├── cryptobot-orderbook/     # Order book operations, VPIN, microstructure  ✅
-└── cryptobot-py/            # PyO3 bindings for Python integration  ✅ (submodules wired)
+├── kestrel-core/          # Shared types, events, math  ✅ implemented
+├── kestrel-backtest/      # Event-driven backtester, fill simulator  ✅ (engine metrics computed: sharpe, max drawdown)
+├── kestrel-features/      # Feature computation (trend, volatility, volume, microstructure...)  ✅
+├── kestrel-risk/          # Risk math: Kelly, CVaR, HRP, correlation  ✅ (+ limits, kill switch, portfolio optimization)
+├── kestrel-stats/         # Statistical validation: PBO, Monte Carlo, deflated Sharpe  ✅ (+ sensitivity, walk-forward)
+├── kestrel-orderbook/     # Order book operations, VPIN, microstructure  ✅
+└── kestrel-py/            # PyO3 bindings for Python integration  ✅ (submodules wired)
 ```
 
 **Current state** (2026-08-06): workspace has 7 real crates with PyO3 0.29 bindings. Stats crate `deflated_sharpe` / `monte_carlo` / `pbo` / `sensitivity` / `walk_forward` and risk `limits` / `kill_switch` / `portfolio_optimization` submodules implemented (63 workspace tests, up from 31). Backtest engine now computes Sharpe + max drawdown from the equity curve. `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace` all green (rustup stable 1.97+). CI runs cargo-lint + cargo-test jobs with `Swatinem/rust-cache@v2`. `.cargo/config.toml` deliberately has NO `target-cpu=native` rustflags — cached artifacts built on one runner CPU would SIGILL on another; opt in locally via `CARGO_RUSTFLAGS="-C target-cpu=native"`.
@@ -464,7 +464,7 @@ crates/
 
 ### Step 1: Create Project Structure & Core Infrastructure
 ```bash
-mkdir -p src/cryptobot/{core,strategies,ml,execution,risk,backtest,monitoring,cli,utils,data}
+mkdir -p src/kestrel/{core,strategies,ml,execution,risk,backtest,monitoring,cli,utils,data}
 mkdir -p tests/{unit,integration,fixtures}
 mkdir -p docker seccomp compose scripts migrations
 ```
@@ -528,17 +528,17 @@ mkdir -p docker seccomp compose scripts migrations
 - [x] `plan.md` (this file)
 
 ### To Create Next
-- [x] ✅ `src/cryptobot/strategies/ml_strategy.py` — done (B054)
-- [x] ✅ `src/cryptobot/data/features.py` — done as re-export (B056)
-- [x] ✅ `src/cryptobot/ml/models/volatility.py` — EWMA, GARCH, realized, quantile
-- [x] ✅ `src/cryptobot/ml/models/regime.py` — HMM, k-means, GMM, threshold
-- [x] ✅ `src/cryptobot/ml/models/ensemble.py` — weighted voting
-- [x] ✅ `src/cryptobot/ml/online.py` — WalkForwardTrainer (purged) + DriftDetector
-- [x] ✅ `src/cryptobot/ml/optimizer.py` — Phase 3 walk-forward optimizer with regime-aware parameter search (Optuna)
+- [x] ✅ `src/kestrel/strategies/ml_strategy.py` — done (B054)
+- [x] ✅ `src/kestrel/data/features.py` — done as re-export (B056)
+- [x] ✅ `src/kestrel/ml/models/volatility.py` — EWMA, GARCH, realized, quantile
+- [x] ✅ `src/kestrel/ml/models/regime.py` — HMM, k-means, GMM, threshold
+- [x] ✅ `src/kestrel/ml/models/ensemble.py` — weighted voting
+- [x] ✅ `src/kestrel/ml/online.py` — WalkForwardTrainer (purged) + DriftDetector
+- [x] ✅ `src/kestrel/ml/optimizer.py` — Phase 3 walk-forward optimizer with regime-aware parameter search (Optuna)
 - [x] ✅ **Rust workspace** — 7 crates (`core`, `features`, `risk`, `stats`, `orderbook`, `backtest`, `py`) with PyO3 0.29; fmt/clippy/test all green in CI. `.cargo/config.toml` intentionally has no `target-cpu=native` (breaks cached builds across runner CPUs; opt in via `CARGO_RUSTFLAGS`).
 - [x] ✅ **B051 (monitoring optional-deps)** — `metrics.py` no-op `_NoOpMetric`; `alerting.py` lazy `aiohttp`; `monitoring/__init__.py` lazy via `__getattr__`; `tests/unit/test_monitoring_lazy_imports.py`.
 - [x] ✅ **BinanceWSClient fallback warning** — logs warning when `symbols` or `timeframes` missing.
-- [ ] **Remove dead dirs** under `src/cryptobot/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/` (already gone from repo; keep listed for history)
+- [ ] **Remove dead dirs** under `src/kestrel/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/` (already gone from repo; keep listed for history)
 
 ---
 
@@ -548,7 +548,7 @@ mkdir -p docker seccomp compose scripts migrations
 
 ### Key References
 - Existing config: `configs/base.yaml`
-- Existing code: `src/cryptobot/`
+- Existing code: `src/kestrel/`
 - Requirements: `requirements/prod.txt`
 
 ### Current Phase
@@ -600,7 +600,7 @@ mkdir -p docker seccomp compose scripts migrations
 ---
 
 ### Prior phase (crypto, archived)
-**Phase 3/4/5/6/8 complete + catalog delivered**: Core infrastructure ✅, Backtester ✅, **Strategy Framework ✅ (PositionManager + Optuna strategy optimizer + grid fallback + 84 catalog signal strategies in src/cryptobot/strategies/catalog/)**, Strategies 6/6 ✅ (ml_strategy.py created), ML core ✅ (features, direction/volatility/regime/ensemble, training/inference/auto_retrain, walk-forward optimizer), Execution ✅ (incl. realistic venue + transaction cost model), **Risk ✅ (incl. HRP/CVaR portfolio optimizer + live risk-metric wiring)**, Monitoring ✅, Live/Compose ✅ (incl. Phase 3 funding-carry paper harness), K8s ✅, **CI/CD green ✅ (public repo, 769 pytest + 63 Rust tests, ruff + clippy -D warnings + fmt clean)**, **Rust workspace fleshed out (stats + risk submodules, backtest metrics)**, **Release v0.1.0 published ✅**, **WalkForwardOptimizer functional (#27 fixed)**, **live trading loop wired (`cryptobot bot`, paper default)**.
+**Phase 3/4/5/6/8 complete + catalog delivered**: Core infrastructure ✅, Backtester ✅, **Strategy Framework ✅ (PositionManager + Optuna strategy optimizer + grid fallback + 84 catalog signal strategies in src/kestrel/strategies/catalog/)**, Strategies 6/6 ✅ (ml_strategy.py created), ML core ✅ (features, direction/volatility/regime/ensemble, training/inference/auto_retrain, walk-forward optimizer), Execution ✅ (incl. realistic venue + transaction cost model), **Risk ✅ (incl. HRP/CVaR portfolio optimizer + live risk-metric wiring)**, Monitoring ✅, Live/Compose ✅ (incl. Phase 3 funding-carry paper harness), K8s ✅, **CI/CD green ✅ (public repo, 769 pytest + 63 Rust tests, ruff + clippy -D warnings + fmt clean)**, **Rust workspace fleshed out (stats + risk submodules, backtest metrics)**, **Release v0.1.0 published ✅**, **WalkForwardOptimizer functional (#27 fixed)**, **live trading loop wired (`kestrel bot`, paper default)**.
 
 > ⚠️ **2026-08-22 audit caveat**: "✅" above means *implemented and tested*, not *correct*. The
 > 2026-08-22 audit found 34 verified bugs (#20–#53) across exactly these areas — including the
@@ -610,9 +610,9 @@ mkdir -p docker seccomp compose scripts migrations
 > issues. Next: re-run catalog + carry validation after fixes; feature store; paper→live cutover.
 
 ### Blockers
-- ~~Rust workspace non-buildable — `Cargo.toml [workspace] members` declared 7, only `cryptobot-core` had a manifest~~ → **resolved 2026-08-04** (all 7 crates fleshed out with PyO3 0.29; fmt/clippy/test green)
+- ~~Rust workspace non-buildable — `Cargo.toml [workspace] members` declared 7, only `kestrel-core` had a manifest~~ → **resolved 2026-08-04** (all 7 crates fleshed out with PyO3 0.29; fmt/clippy/test green)
 - ~~ML volatility / regime / ensemble models not implemented~~ → **resolved** (all three exist; volatility/regime enabled=false in YAML until validated)
-- ~~Dead empty dirs under `src/cryptobot/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/` (delete or document)~~ → **resolved 2026-07-31** (dirs already removed)
+- ~~Dead empty dirs under `src/kestrel/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/` (delete or document)~~ → **resolved 2026-07-31** (dirs already removed)
 - ~~`monitoring/__init__.py` eager-imports `metrics` (B051) — breaks import in no-Prometheus envs~~ → **resolved 2026-07-31** (no-op `_NoOpMetric` stubs in `metrics.py`; `alerting.py` defers `aiohttp` import; `monitoring/__init__.py` lazy via `__getattr__`; `tests/unit/test_monitoring_lazy_imports.py` covers the no-op fallback)
 - ~~`BinanceWSClient` silent fallback to default symbol/timeframes~~ → **resolved 2026-07-31** (warning logged when fallback fires)
 - Need TimescaleDB running for integration tests (docker-compose)
@@ -1042,8 +1042,8 @@ This section documents ALL algorithmic trading strategies that the system must s
 - [x] Add `.dockerignore`, `.gitignore`
 - [x] Add `pyproject.toml` + `pytest.ini` + `Settings.from_yaml_safe` (configs/settings mismatch fixed 2026-07-29)
 - [x] Set up Rust workspace — 7 real crates with PyO3 0.29; fmt/clippy/test green (resolved 2026-08-04)
-- [x] Implement core Rust types (`cryptobot-core`)
-- [x] Implement feature engine in Rust (`cryptobot-features`)
+- [x] Implement core Rust types (`kestrel-core`)
+- [x] Implement feature engine in Rust (`kestrel-features`)
 
 ### Phase 2: Backtesting Engine
 - [x] Event-driven backtester core (`backtest/engine.py`)
@@ -1105,12 +1105,12 @@ This section documents ALL algorithmic trading strategies that the system must s
       `VWAPSchedule` with horizon-minute lookup, `slicer_for(name)` dispatcher
 
 ### Phase 8: Live Trading & Monitoring
-- [x] `cryptobot-test` Compose service (profile `test`)
-- [x] `cryptobot-paper` Compose profile
+- [x] `kestrel-test` Compose service (profile `test`)
+- [x] `kestrel-paper` Compose profile
 - [x] Grafana dashboards JSON (`docker/grafana/`, `monitoring/grafana/`)
 - [x] Alerting channels (`monitoring/alerting.py`)
 - [x] Health checks (`monitoring/health.py`)
-- [x] `cryptobot` HTTP `/health` endpoint (`utils/health_server.py` ThreadingHTTPServer)
+- [x] `kestrel` HTTP `/health` endpoint (`utils/health_server.py` ThreadingHTTPServer)
 - [x] Real walk-forward / Monte Carlo in `backtest/validation.py`
 - [x] Live trading profile wired (Binance adapter done; `EXECUTION_MODE=binance|testnet|live`)
 - [x] Kubernetes manifests (`deploy/k8s/*.yaml`) — namespace, configmap, secret, pvc, deployment, service, hpa; kustomization overlay

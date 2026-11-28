@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.volume_spike_strategy import VolumeSpikeStrategy
+from kestrel.strategies.catalog.volume_spike_strategy import VolumeSpikeStrategy
 
 
 def test_volume_spike_expansion_follows_spike():

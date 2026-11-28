@@ -6,7 +6,7 @@ from decimal import Decimal
 
 def test_optimizer_search_spaces(tmp_path: Path):
     try:
-        from cryptobot.ml.optimizer import DEFAULT_SEARCH_SPACES, ParameterSpace, ModelSearchSpace
+        from kestrel.ml.optimizer import DEFAULT_SEARCH_SPACES, ParameterSpace, ModelSearchSpace
         assert "direction" in DEFAULT_SEARCH_SPACES
         ps = ParameterSpace("threshold", "float", low=0.5, high=0.7)
         assert ps.name == "threshold"
@@ -21,8 +21,8 @@ def test_optimizer_search_spaces(tmp_path: Path):
 
 def test_inference_config_and_models(tmp_path: Path):
     try:
-        from cryptobot.ml.models.ensemble import EnsembleModel, EnsembleConfig
-        from cryptobot.ml.models.volatility import VolatilityModel
+        from kestrel.ml.models.ensemble import EnsembleModel, EnsembleConfig
+        from kestrel.ml.models.volatility import VolatilityModel
         vm = VolatilityModel()
         rets = np.random.randn(50) * 0.01
         vm.fit(rets)

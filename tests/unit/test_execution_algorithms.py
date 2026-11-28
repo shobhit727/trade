@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.execution.algorithms import (
+from kestrel.execution.algorithms import (
     IcebergConfig,
     arrival_price_benchmark,
     build_pov_schedule,

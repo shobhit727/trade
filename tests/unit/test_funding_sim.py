@@ -4,8 +4,8 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from cryptobot.backtest.funding_sim import _price_at, run_funding_backtest
-from cryptobot.strategies.funding_arb import FundingArbConfig
+from kestrel.backtest.funding_sim import _price_at, run_funding_backtest
+from kestrel.strategies.funding_arb import FundingArbConfig
 
 
 def _make_data():
@@ -85,5 +85,5 @@ def test_funding_settled_when_price_grid_has_gap_at_boundary():
 
 
 def FundingArbStrategy(config=None):
-    from cryptobot.strategies.funding_arb import FundingArbStrategy as _F
+    from kestrel.strategies.funding_arb import FundingArbStrategy as _F
     return _F(config or FundingArbConfig(basis_entry_bps=5.0, basis_exit_bps=1.5))

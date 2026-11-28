@@ -1,4 +1,4 @@
-# Cryptobot — Command Cheat Sheet
+# Kestrel — Command Cheat Sheet
 
 ## Setup / Install
 
@@ -19,17 +19,17 @@ python -m pytest ...
 
 ```bash
 # Basic (default: 200 synthetic bars)
-python -m cryptobot.cli.main backtest --strategy trend_following
+python -m kestrel.cli.main backtest --strategy trend_following
 
 # More bars, JSON output
-python -m cryptobot.cli.main backtest --strategy mean_reversion --bars 500 --json
+python -m kestrel.cli.main backtest --strategy mean_reversion --bars 500 --json
 
 # Print every closed trade (entry/exit, prices, pnl) — human readable
-python -m cryptobot.cli.main backtest --strategy trend_following --bars 500 --show-trades
+python -m kestrel.cli.main backtest --strategy trend_following --bars 500 --show-trades
 
 # JSON mode also emits a `trades` array when --show-trades is set
 # (logs go to stderr; stdout carries only the JSON result)
-python -m cryptobot.cli.main backtest --strategy trend_following --bars 500 --json --show-trades \
+python -m kestrel.cli.main backtest --strategy trend_following --bars 500 --json --show-trades \
   > result.json 2> logs.txt
 
 # Sweep many strategies/parameter sets in parallel across CPU cores
@@ -39,7 +39,7 @@ cat > jobs.json <<'EOF'
  {"strategy": "mean_reversion", "params": {"rsi_period": 7}},
  {"strategy": "mean_reversion", "params": {"rsi_period": 14}}]
 EOF
-python -m cryptobot.cli.main backtest --algorithms jobs.json --workers 4 --json
+python -m kestrel.cli.main backtest --algorithms jobs.json --workers 4 --json
 # add "show_trades": true to a job to get its per-trade list back
 
 # Programmatic (2000 bars, custom size)
@@ -47,8 +47,8 @@ python - <<'EOF'
 import asyncio
 from datetime import datetime, timezone
 from decimal import Decimal
-from cryptobot.backtest.runner import generate_synthetic_ohlcv, run_backtest
-from cryptobot.strategies.trend_following import TrendFollowingConfig, TrendFollowingStrategy
+from kestrel.backtest.runner import generate_synthetic_ohlcv, run_backtest
+from kestrel.strategies.trend_following import TrendFollowingConfig, TrendFollowingStrategy
 
 async def main():
     bars = generate_synthetic_ohlcv(
@@ -94,10 +94,10 @@ EOF
 ### Run with CSV / Parquet
 
 ```bash
-python -m cryptobot.cli.main backtest --strategy trend_following \
+python -m kestrel.cli.main backtest --strategy trend_following \
   --source csv --path data/btcusdt_1h.csv
 
-python -m cryptobot.cli.main backtest --strategy mean_reversion \
+python -m kestrel.cli.main backtest --strategy mean_reversion \
   --source parquet --path data/btcusdt.parquet --json
 ```
 
@@ -108,11 +108,11 @@ python -m cryptobot.cli.main backtest --strategy mean_reversion \
 
 ```bash
 # Build + run (starts timescaledb + redis)
-docker compose --profile backtest run --rm cryptobot-backtest \
-  python -m cryptobot.cli.main backtest --strategy trend_following --bars 500
+docker compose --profile backtest run --rm kestrel-backtest \
+  python -m kestrel.cli.main backtest --strategy trend_following --bars 500
 
 # Docker build (targets)
-docker build --target test --build-arg REQUIREMENTS=requirements/test.txt -t cryptobot:test .
+docker build --target test --build-arg REQUIREMENTS=requirements/test.txt -t kestrel:test .
 docker build --target production -t ghcr.io/shobhit727/trade:latest .
 
 # Multi-arch
@@ -144,12 +144,12 @@ make lint
 ## Other CLI Subcommands
 
 ```bash
-python -m cryptobot.cli.main mm            # market making simulation
-python -m cryptobot.cli.main ml            # ML predict
-python -m cryptobot.cli.main serve         # run bot server
-python -m cryptobot.cli.main bot           # run bot
-python -m cryptobot.cli.main validate      # walk-forward validation
-python -m cryptobot.cli.main paper         # paper trading
+python -m kestrel.cli.main mm            # market making simulation
+python -m kestrel.cli.main ml            # ML predict
+python -m kestrel.cli.main serve         # run bot server
+python -m kestrel.cli.main bot           # run bot
+python -m kestrel.cli.main validate      # walk-forward validation
+python -m kestrel.cli.main paper         # paper trading
 ```
 
 ## Git
@@ -159,14 +159,14 @@ git status                      # what changed
 git diff                        # review changes
 git log --oneline -5            # recent commits
 
-git add <files>                 # stage (exclude runtime state like cryptobot.db)
+git add <files>                 # stage (exclude runtime state like kestrel.db)
 git commit -m "message"
 git push origin main            # push
 
-git checkout -- cryptobot.db    # discard runtime DB changes
+git checkout -- kestrel.db    # discard runtime DB changes
 ```
 
-> Don't commit `cryptobot.db` — it's local runtime state.
+> Don't commit `kestrel.db` — it's local runtime state.
 
 ## Useful Files
 

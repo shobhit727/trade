@@ -3,7 +3,7 @@
 **Verdict: NO. This strategy does not make money on NSE.** It loses out-of-sample
 to buy-and-hold, to the existing nsealgo composite, and to its own momentum ablation.
 
-Source: `src/cryptobot/strategies/catalog/adx_trend.py`
+Source: `src/kestrel/strategies/catalog/adx_trend.py`
 Scripts: `research/agent_adx_trend/` (`step0_audit`, `step1_train`, `step2_test`,
 `step3_ablations`, `harness.py`)
 Data: `load_universe("data/nse")` — 48 symbols, 4,629 daily bars, 2008-01-01 → 2026-10-01

@@ -6,7 +6,7 @@ import pandas as pd
 
 def test_hybrid_storage_extra(tmp_path: Path):
     try:
-        from cryptobot.data.storage import HybridStorage, StorageConfig, ParquetStorage, TimescaleDBStorage
+        from kestrel.data.storage import HybridStorage, StorageConfig, ParquetStorage, TimescaleDBStorage
         cfg = StorageConfig(parquet_path=str(tmp_path / "tem" / "hybrid"))
         hybrid = HybridStorage(cfg)
         assert hybrid is not None

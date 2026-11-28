@@ -1,7 +1,7 @@
 # Agent Report — `dispersion_strategy` on NSE NIFTY-50
 
 **Status:** IN PROGRESS (header + declared budget committed before any run in this session)
-**Assigned strategy:** `src/cryptobot/strategies/catalog/dispersion_strategy.py`
+**Assigned strategy:** `src/kestrel/strategies/catalog/dispersion_strategy.py`
 **Scratch dir:** `research/agent_dispersion/`
 **No commit made.**
 
@@ -212,7 +212,7 @@ Random-control CAGRs across two independent samplings: 4.35% (step2, 3 seeds) an
 ## 8. Bugs found and fixed
 
 **All three are in my own scratch scripts. `src/nsealgo/**` and
-`src/cryptobot/**` are clean — I found no engine bug and changed no source file.**
+`src/kestrel/**` are clean — I found no engine bug and changed no source file.**
 
 | # | file | bug | impact |
 |---|------|-----|--------|

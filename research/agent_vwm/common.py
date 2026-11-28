@@ -106,7 +106,7 @@ def vwm_signal(
     """Faithful port of `VwMomentumStrategy.signal`.
 
     The catalog computes, per bar, from a **streaming per-symbol deque** of real
-    bars (see `cryptobot/strategies/signal_base.py`):
+    bars (see `kestrel/strategies/signal_base.py`):
 
         m   = roc(closes, period)
         avg = mean(volumes[-period:])

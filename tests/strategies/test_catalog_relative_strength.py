@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.relative_strength_strategy import RelativeStrengthStrategy
+from kestrel.strategies.catalog.relative_strength_strategy import RelativeStrengthStrategy
 
 
 def _series(up: bool):

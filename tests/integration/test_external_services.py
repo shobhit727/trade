@@ -40,7 +40,7 @@ def _redis_available() -> bool:
     try:
         import redis
 
-        client = redis.Redis(host="cryptobot-redis", port=6379, db=0, socket_connect_timeout=1)
+        client = redis.Redis(host="kestrel-redis", port=6379, db=0, socket_connect_timeout=1)
         return client.ping()
     except Exception:
         return False
@@ -52,7 +52,7 @@ needs_timescale = pytest.mark.skipif(
 )
 needs_redis = pytest.mark.skipif(
     not _redis_available(),
-    reason="Redis not reachable at cryptobot-redis:6379 (start compose stack)",
+    reason="Redis not reachable at kestrel-redis:6379 (start compose stack)",
 )
 
 
@@ -64,7 +64,7 @@ needs_redis = pytest.mark.skipif(
 @needs_timescale
 @pytest.mark.asyncio
 async def test_timescale_write_read_klines_roundtrip():
-    from cryptobot.data.storage import StorageConfig, TimescaleDBStorage
+    from kestrel.data.storage import StorageConfig, TimescaleDBStorage
 
     cfg = StorageConfig()
     storage = TimescaleDBStorage(cfg)
@@ -109,7 +109,7 @@ async def test_timescale_write_read_klines_roundtrip():
 @needs_redis
 @pytest.mark.asyncio
 async def test_redis_market_data_cache_roundtrip():
-    from cryptobot.market_data.manager import MarketDataCache
+    from kestrel.market_data.manager import MarketDataCache
 
     cache = MarketDataCache(redis_host="localhost", redis_port=6379, db=0)
     await cache.start()
@@ -137,9 +137,9 @@ def test_redis_state_manager_roundtrip():
     import redis
 
     client = redis.Redis(host="localhost", port=6379, db=0, socket_connect_timeout=1)
-    client.set("cryptobot:test:k", "v1")
-    assert client.get("cryptobot:test:k") == b"v1"
-    client.delete("cryptobot:test:k")
+    client.set("kestrel:test:k", "v1")
+    assert client.get("kestrel:test:k") == b"v1"
+    client.delete("kestrel:test:k")
 
 
 # ---------------------------------------------------------------------------
@@ -151,15 +151,15 @@ def test_prometheus_metrics_export_text():
     from prometheus_client import CollectorRegistry, Counter, generate_latest
 
     registry = CollectorRegistry()
-    counter = Counter("cryptobot_orders_total", "count", registry=registry)
+    counter = Counter("kestrel_orders_total", "count", registry=registry)
     counter.inc(3)
     out = generate_latest(registry).decode()
-    assert "cryptobot_orders_total 3.0" in out
+    assert "kestrel_orders_total 3.0" in out
 
 
 def test_monitoring_record_functions_persist():
     """record_order/record_pnl call real prometheus when available."""
-    from cryptobot.monitoring import metrics
+    from kestrel.monitoring import metrics
 
     assert metrics.PROMETHEUS_AVAILABLE is True
     # Exercise the record path — must not raise and must route through the
@@ -184,10 +184,10 @@ def test_sqlite_state_manager_roundtrip(tmp_path):
     if sqlite3 is None:  # pragma: no cover - graceful fallback path
         pytest.skip("sqlite3 unavailable in this interpreter")
 
-    from cryptobot.core.events import OrderSide, OrderStatus, OrderType
-    from cryptobot.core.state import Order, StateManager
+    from kestrel.core.events import OrderSide, OrderStatus, OrderType
+    from kestrel.core.state import Order, StateManager
 
-    db_file = tmp_path / "cryptobot.db"
+    db_file = tmp_path / "kestrel.db"
     mgr = StateManager()
     mgr._db_path = str(db_file)
     mgr._init_db()

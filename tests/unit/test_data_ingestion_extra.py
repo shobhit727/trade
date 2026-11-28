@@ -5,7 +5,7 @@ import asyncio
 
 def test_ingestion_extra(tmp_path: Path):
     try:
-        from cryptobot.data.ingestion import BinanceDataIngestion, IngestionConfig
+        from kestrel.data.ingestion import BinanceDataIngestion, IngestionConfig
         cfg = IngestionConfig(symbols=["BTCUSDT"], timeframes=["1m"])
         ing = BinanceDataIngestion(cfg)
         assert ing is not None
@@ -26,7 +26,7 @@ def test_ingestion_extra(tmp_path: Path):
 
 def test_storage_parquet_extra(tmp_path: Path):
     try:
-        from cryptobot.data.storage import StorageConfig, ParquetStorage
+        from kestrel.data.storage import StorageConfig, ParquetStorage
         cfg = StorageConfig(parquet_path=str(tmp_path / "tem" / "parquet2"))
         ps = ParquetStorage(cfg)
         assert ps is not None

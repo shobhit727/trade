@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import literal_signal  # noqa: E402
 
-from cryptobot.strategies.catalog.flag_pattern import FlagConfig, FlagStrategy  # noqa: E402
+from kestrel.strategies.catalog.flag_pattern import FlagConfig, FlagStrategy  # noqa: E402
 
 strategy = FlagStrategy(FlagConfig())
 print(f"loaded catalog strategy: name={strategy.name!r} "

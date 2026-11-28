@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS (resumed run — see §0)
 **Assigned strategy:** `bollinger_bands`
-**Source:** `src/cryptobot/strategies/catalog/bollinger_bands.py`
+**Source:** `src/kestrel/strategies/catalog/bollinger_bands.py`
 
 ---
 
@@ -10,7 +10,7 @@
 
 This directory was left by an **interrupted prior run**. Nothing was thrown away; every
 scratch file was re-read and re-verified against `src/nsealgo/**` and
-`src/cryptobot/**` before being trusted. Verification outcomes are recorded in §7.
+`src/kestrel/**` before being trusted. Verification outcomes are recorded in §7.
 
 The prior run had already executed `03_test_eval.py`, i.e. TEST had been looked at
 once. The protocol permits TEST to be touched exactly once, and the structure of the
@@ -31,9 +31,9 @@ verbatim is a reproduction, not a re-selection.
 
 ## 1. The strategy
 
-Catalog implementation (`src/cryptobot/strategies/catalog/bollinger_bands.py`) delegates
-to `cryptobot.strategies.indicators.bollinger_position`
-(`src/cryptobot/strategies/indicators.py:216`):
+Catalog implementation (`src/kestrel/strategies/catalog/bollinger_bands.py`) delegates
+to `kestrel.strategies.indicators.bollinger_position`
+(`src/kestrel/strategies/indicators.py:216`):
 
 ```
 a     = closes[-period:]
@@ -451,5 +451,5 @@ byte-identically, confirming the selection is deterministic and not hand-picked.
 `02b_signal_diagnostics.py` `03_test_eval.py` `04_significance.py` `05_diagnosis.py`
 `common.py` `DECLARED_BUDGET.md` `selected_variant.json` `panel.pkl` `symbols.txt`
 
-No file under `src/nsealgo/**`, `src/cryptobot/**`, `GOAL.md`, `reports/` or any test was
+No file under `src/nsealgo/**`, `src/kestrel/**`, `GOAL.md`, `reports/` or any test was
 modified. Nothing was committed.

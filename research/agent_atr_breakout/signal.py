@@ -1,6 +1,6 @@
 """Vectorised ATR-breakout signal — faithful to the catalog implementation.
 
-Catalog (`src/cryptobot/strategies/catalog/atr_breakout_strategy.py`):
+Catalog (`src/kestrel/strategies/catalog/atr_breakout_strategy.py`):
 
     b = atr(highs, lows, closes, period)        # mean of last `period` true ranges
     m = sma(closes, period)                     # simple moving average

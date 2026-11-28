@@ -2,7 +2,7 @@
 from pathlib import Path
 def test_trader_deep2(tmp_path: Path):
     try:
-        from cryptobot.live.trader import LiveTrader, LiveTraderConfig
+        from kestrel.live.trader import LiveTrader, LiveTraderConfig
         cfg = LiveTraderConfig(symbol="BTCUSDT", timeframe="1m", mode="paper")
         trader = LiveTrader(cfg)
         assert trader is not None

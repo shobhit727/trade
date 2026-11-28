@@ -55,7 +55,7 @@ def get_panel() -> tuple[pd.DataFrame, list[str]]:
 
 
 def roc_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
-    """Vectorised equivalent of `cryptobot.strategies.indicators.roc`.
+    """Vectorised equivalent of `kestrel.strategies.indicators.roc`.
 
     `roc(closes, period)` on a trailing window of length >= period+1 returns
     `(close[-1] - close[-period-1]) / close[-period-1]`, and NaN when

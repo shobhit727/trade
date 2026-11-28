@@ -1,7 +1,7 @@
 """Env vars must override YAML config values (12-factor contract)."""
 
 
-from cryptobot.config import Settings
+from kestrel.config import Settings
 
 
 def test_env_overrides_yaml_risk_limits(tmp_path, monkeypatch):

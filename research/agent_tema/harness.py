@@ -4,7 +4,7 @@ What the source strategy is
 ---------------------------
 `TemaStrategy.signal` = `+1 if close[-1] > TEMA(close, period) else -1`, i.e. a
 price-vs-triple-EMA trend filter. `TemaConfig.period` is the only live parameter.
-Verified numerically equal to `cryptobot.strategies.indicators.tema` in step0.
+Verified numerically equal to `kestrel.strategies.indicators.tema` in step0.
 
 Construction into the NSE book
 -----------------------------

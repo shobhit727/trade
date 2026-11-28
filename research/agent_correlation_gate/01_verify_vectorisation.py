@@ -11,7 +11,7 @@ from decimal import Decimal
 import numpy as np
 from common import load, signal_panel
 
-from cryptobot.strategies.catalog.correlation_gate import CorrGateConfig, CorrGateStrategy
+from kestrel.strategies.catalog.correlation_gate import CorrGateConfig, CorrGateStrategy
 
 panel, symbols, _ = load()
 period, thr = 20, 0.01

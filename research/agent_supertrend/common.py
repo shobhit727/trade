@@ -2,7 +2,7 @@
 
 Strategy under test
 -------------------
-Two readings of `src/cryptobot/strategies/catalog/supertrend_strategy.py`, both ported
+Two readings of `src/kestrel/strategies/catalog/supertrend_strategy.py`, both ported
 here. See REPORT.md §0.2 for why the file as shipped is not Supertrend.
 
 **V0 `as_shipped`** — the literal shipped signal, verbatim::
@@ -19,7 +19,7 @@ zero-parameter. On the daily panel it reduces to `sign(close[t] - close[t-1])`.
 config knobs (`period`, `multiplier`). Recursion is causal: band and direction at bar
 `t` depend only on bars <= t. No look-ahead.
 
-ATR follows the repo's own `cryptobot.strategies.indicators.atr`: the plain mean of the
+ATR follows the repo's own `kestrel.strategies.indicators.atr`: the plain mean of the
 last `period` true ranges (SMA of TR, *not* Wilder's RMA). Matching the crypto reference
 keeps the port honest rather than silently "improving" it.
 
@@ -68,7 +68,7 @@ CACHE = Path(__file__).resolve().parent / "_ohlc_supertrend.pkl"
 #: only thing that varies between runs is the strategy's own (period, multiplier).
 MOM_DAYS = 126
 
-#: True-range series; identical definition to `cryptobot.strategies.indicators.atr`'s
+#: True-range series; identical definition to `kestrel.strategies.indicators.atr`'s
 #: internal `max(hi-lo, |hi-pc|, |lo-pc|)`.
 def true_range(close, high, low):
     prev = close.shift(1)
@@ -151,7 +151,7 @@ def supertrend_signal(
         up   flips false when close[t] <= fl[t], true when close[t] >= fu[t]
 
     The ATR is the plain mean of the last `period` true ranges, matching
-    `cryptobot.strategies.indicators.atr` (this repo's own reference implementation).
+    `kestrel.strategies.indicators.atr` (this repo's own reference implementation).
 
     Bars before the ATR is defined (and the very first ATR bar, which has no previous
     band to compare against) return NaN = "no signal", not a confident flat.

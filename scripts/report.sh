@@ -23,7 +23,7 @@ echo "  Output: $OUTPUT_HTML"
 
 python3 -c "
 import json
-from cryptobot.backtest.reporting import generate_html_tearsheet
+from kestrel.backtest.reporting import generate_html_tearsheet
 
 with open('$INPUT_JSON') as f:
     data = json.load(f)

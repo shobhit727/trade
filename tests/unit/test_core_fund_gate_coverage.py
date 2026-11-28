@@ -4,13 +4,13 @@ from pathlib import Path
 from decimal import Decimal
 from datetime import datetime, timezone, timedelta
 
-from cryptobot.core.fund import FundConfig, GlobalFundLedger
-from cryptobot.core.gate import GateConfig, PaperGateTracker
-from cryptobot.core.allocator import CapitalAllocator, default_tiers
-from cryptobot.core.breaker import BreakerConfig, CircuitBreaker
-from cryptobot.core.profiles import get_profile
-from cryptobot.core.tax import TaxEngine
-from cryptobot.core.tax_equity import TaxLedger
+from kestrel.core.fund import FundConfig, GlobalFundLedger
+from kestrel.core.gate import GateConfig, PaperGateTracker
+from kestrel.core.allocator import CapitalAllocator, default_tiers
+from kestrel.core.breaker import BreakerConfig, CircuitBreaker
+from kestrel.core.profiles import get_profile
+from kestrel.core.tax import TaxEngine
+from kestrel.core.tax_equity import TaxLedger
 
 
 def test_fund_ledger_skim_and_freeze(tmp_path: Path):

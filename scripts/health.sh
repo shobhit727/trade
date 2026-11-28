@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check health of cryptobot service
+# Check health of kestrel service
 # Usage: ./scripts/health.sh [host] [port]
 
 set -euo pipefail

@@ -15,22 +15,22 @@ from dataclasses import replace
 
 import pytest
 
-from cryptobot.strategies.catalog.linear_regression_channel import (
+from kestrel.strategies.catalog.linear_regression_channel import (
     LinearRegChannelConfig,
     LinearRegChannelStrategy,
 )
-from cryptobot.strategies.catalog.regression_strategy import RegressionConfig, RegressionStrategy
-from cryptobot.strategies.catalog.spot_futures_arbitrage import SpotFuturesConfig, SpotFuturesStrategy
-from cryptobot.strategies.catalog.stablecoin_peg_strategy import (
+from kestrel.strategies.catalog.regression_strategy import RegressionConfig, RegressionStrategy
+from kestrel.strategies.catalog.spot_futures_arbitrage import SpotFuturesConfig, SpotFuturesStrategy
+from kestrel.strategies.catalog.stablecoin_peg_strategy import (
     StablecoinPegConfig,
     StablecoinPegStrategy,
 )
-from cryptobot.strategies.catalog.supertrend_strategy import SupertrendConfig, SupertrendStrategy
-from cryptobot.strategies.catalog.trend_mean_reversion import (
+from kestrel.strategies.catalog.supertrend_strategy import SupertrendConfig, SupertrendStrategy
+from kestrel.strategies.catalog.trend_mean_reversion import (
     TrendContinuationConfig,
     TrendContinuationStrategy,
 )
-from cryptobot.strategies.catalog.volume_weighted_momentum import VwMomentumConfig, VwMomentumStrategy
+from kestrel.strategies.catalog.volume_weighted_momentum import VwMomentumConfig, VwMomentumStrategy
 
 BARS = 900
 
@@ -159,8 +159,8 @@ def test_vw_momentum_threshold_is_live():
 
 def test_vw_momentum_differs_from_plain_roc():
     """The signal must not be the plain close-to-close ROC it replaced."""
-    from cryptobot.strategies.catalog.volume_weighted_momentum import _vw_roc
-    from cryptobot.strategies.indicators import roc
+    from kestrel.strategies.catalog.volume_weighted_momentum import _vw_roc
+    from kestrel.strategies.indicators import roc
 
     vw = [_vw_roc(CLOSES[: i + 1], VOLUMES, 20) for i in range(100, len(CLOSES))]
     plain = [roc(CLOSES[: i + 1], 20) for i in range(100, len(CLOSES))]
@@ -200,10 +200,10 @@ def test_spot_futures_period_is_live():
 
 def test_spot_futures_zscore_window_follows_period():
     """The zscore must be computed over `period` bars, not the whole buffer."""
-    from cryptobot.strategies.catalog.spot_futures_arbitrage import _zscore
+    from kestrel.strategies.catalog.spot_futures_arbitrage import _zscore
 
     windowed = _zscore(CLOSES, 30)
-    from cryptobot.strategies.indicators import zscore as buffer_zscore
+    from kestrel.strategies.indicators import zscore as buffer_zscore
 
     assert windowed != pytest.approx(buffer_zscore(CLOSES))
     manual_mean = sum(CLOSES[-30:]) / 30
@@ -224,7 +224,7 @@ def test_regression_period_is_live():
 
 def test_regression_is_not_a_plain_sma_comparison():
     """The old rule was `close > sma(period)`; the new one must differ from it."""
-    from cryptobot.strategies.indicators import sma
+    from kestrel.strategies.indicators import sma
 
     new = _signal_series(RegressionStrategy, RegressionConfig(period=20))
     old = []
@@ -274,7 +274,7 @@ def test_trend_continuation_period_is_live():
 
 
 def test_trend_continuation_zscore_window_follows_period():
-    from cryptobot.strategies.catalog.trend_mean_reversion import _zscore
+    from kestrel.strategies.catalog.trend_mean_reversion import _zscore
 
     assert _zscore(CLOSES, 20) != pytest.approx(_zscore(CLOSES, 100))
 
@@ -289,7 +289,7 @@ def test_trend_continuation_keeps_its_original_signal_direction():
 
 
 def test_trend_continuation_backwards_compatible_aliases():
-    from cryptobot.strategies.catalog.trend_mean_reversion import (
+    from kestrel.strategies.catalog.trend_mean_reversion import (
         TrendMrConfig,
         TrendMrStrategy,
     )
@@ -299,7 +299,7 @@ def test_trend_continuation_backwards_compatible_aliases():
 
 
 def test_trend_continuation_registry_has_both_keys():
-    from cryptobot.strategies.catalog import _REGISTRY
+    from kestrel.strategies.catalog import _REGISTRY
 
     assert _REGISTRY["trend_continuation"] == _REGISTRY["trend_mean_reversion"]
     assert _REGISTRY["trend_continuation"][0] is TrendContinuationStrategy
@@ -337,7 +337,7 @@ def test_linear_reg_channel_multiplier_is_live():
 
 def test_linear_reg_channel_is_not_a_plain_sma_comparison():
     """The old rule was `close > sma(period)`; the new one must differ from it."""
-    from cryptobot.strategies.indicators import sma
+    from kestrel.strategies.indicators import sma
 
     new = _signal_series(LinearRegChannelStrategy, LinearRegChannelConfig(period=20))
     old = []
@@ -353,7 +353,7 @@ def test_linear_reg_channel_fit_is_a_real_ols():
     y = 3 + 2i over i = 0..4: slope 2, fitted value at the newest bar 3 + 2*4
     = 11, and zero residual scatter because the fit is exact.
     """
-    from cryptobot.strategies.catalog.linear_regression_channel import _channel
+    from kestrel.strategies.catalog.linear_regression_channel import _channel
 
     slope, level, half = _channel([3.0 + 2.0 * i for i in range(5)], 5, 2.0)
     assert slope == pytest.approx(2.0)
@@ -368,8 +368,8 @@ def test_linear_reg_channel_slope_gate_vetoes_the_old_buy_high_rule():
     close is above the fitted level *and* above the upper band, so only the
     negative slope can keep the position flat.
     """
-    from cryptobot.strategies.catalog.linear_regression_channel import _channel
-    from cryptobot.strategies.indicators import sma
+    from kestrel.strategies.catalog.linear_regression_channel import _channel
+    from kestrel.strategies.indicators import sma
 
     bars = list(_SLOPE_VETO)
     slope, level, half = _channel(bars, 20, 2.0)
@@ -384,7 +384,7 @@ def test_linear_reg_channel_slope_gate_vetoes_the_old_buy_high_rule():
 
 def test_linear_reg_channel_opens_on_an_upper_channel_break():
     """Same break, but with the slope agreeing -> long."""
-    from cryptobot.strategies.catalog.linear_regression_channel import _channel
+    from kestrel.strategies.catalog.linear_regression_channel import _channel
 
     bars = [100.0 + 0.5 * i for i in range(19)] + [140.0]
     slope, level, half = _channel(bars, 20, 2.0)
@@ -396,7 +396,7 @@ def test_linear_reg_channel_opens_on_an_upper_channel_break():
 
 def test_linear_reg_channel_is_flat_inside_the_channel():
     """Inside the band is the exit: a well-behaved trend that never breaks out."""
-    from cryptobot.strategies.catalog.linear_regression_channel import _channel
+    from kestrel.strategies.catalog.linear_regression_channel import _channel
 
     bars = [100.0 + 0.5 * i + 0.3 * ((i % 3) - 1) for i in range(20)]
     slope, level, half = _channel(bars, 20, 2.0)

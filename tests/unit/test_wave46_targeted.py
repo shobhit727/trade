@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 def test_wave_regime(tmp_path: Path):
     import numpy as np
-    from cryptobot.ml.models.regime import RegimeDetector
+    from kestrel.ml.models.regime import RegimeDetector
     det = RegimeDetector()
     feats = np.random.randn(40, 3)
     det.fit(feats)

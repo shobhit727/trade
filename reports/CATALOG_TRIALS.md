@@ -261,7 +261,7 @@ equal should be asserted, not eyeballed.
 
 ### In the crypto catalog — 8 strategies and 1 shared indicator fixed
 
-`src/cryptobot/strategies/catalog/` was outside the agents' write scope; the fixes below were
+`src/kestrel/strategies/catalog/` was outside the agents' write scope; the fixes below were
 made afterwards by the orchestrator. These are **crypto** code and have no bearing on the
 nsealgo result.
 

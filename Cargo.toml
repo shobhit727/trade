@@ -1,20 +1,20 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/cryptobot-core",
-    "crates/cryptobot-backtest",
-    "crates/cryptobot-features",
-    "crates/cryptobot-risk",
-    "crates/cryptobot-stats",
-    "crates/cryptobot-orderbook",
-    "crates/cryptobot-py",
+    "crates/kestrel-core",
+    "crates/kestrel-backtest",
+    "crates/kestrel-features",
+    "crates/kestrel-risk",
+    "crates/kestrel-stats",
+    "crates/kestrel-orderbook",
+    "crates/kestrel-py",
 ]
 
 [workspace.package]
 version = "0.2.0"
 edition = "2021"
 license = "MIT"
-authors = ["cryptobot team"]
+authors = ["kestrel team"]
 rust-version = "1.75"
 
 [workspace.dependencies]

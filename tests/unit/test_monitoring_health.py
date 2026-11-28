@@ -1,4 +1,4 @@
-"""Tests for cryptobot.monitoring.health"""
+"""Tests for kestrel.monitoring.health"""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from cryptobot.monitoring.health import (
+from kestrel.monitoring.health import (
     CacheHealthChecker,
     ComponentHealth,
     ComponentType,

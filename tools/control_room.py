@@ -112,7 +112,7 @@ def render() -> str:
         research += f"<section><h2>{p.name}</h2>{''.join(out)}</section>"
 
     return f"""<!doctype html><html><head><meta charset=utf-8>
-<title>cryptobot — live control room</title>
+<title>kestrel — live control room</title>
 <meta http-equiv=refresh content="5">
 <style>
 body{{background:#0d1117;color:#e6edf3;font-family:ui-monospace,monospace;margin:20px}}
@@ -126,7 +126,7 @@ td,th{{border-bottom:1px solid #21262d;padding:3px 6px;text-align:left}}
 th{{color:#8b949e}}
 section{{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;margin:16px 0;max-height:420px;overflow:auto}}
 </style></head><body>
-<h1>◉ cryptobot control room <small style=color:#8b949e>auto-refresh 5s</small></h1>
+<h1>◉ kestrel control room <small style=color:#8b949e>auto-refresh 5s</small></h1>
 {''.join(cards)}
 {research}
 </body></html>"""

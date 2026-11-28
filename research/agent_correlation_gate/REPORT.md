@@ -9,7 +9,7 @@
 | Item | Value |
 |------|-------|
 | Assigned strategy | `correlation_gate` |
-| Source | `src/cryptobot/strategies/catalog/correlation_gate.py` |
+| Source | `src/kestrel/strategies/catalog/correlation_gate.py` |
 | Data used | `data/nse/*_1d.csv` (daily), via `nsealgo.data.loader.load_universe` |
 | TRAIN | 2016-01-01 → 2023-12-31 |
 | TEST | 2024-01-01 → 2026-10-01 |

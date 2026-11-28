@@ -5,14 +5,14 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.backtest.runner import (
+from kestrel.backtest.runner import (
     OhlcvBar,
     generate_synthetic_ohlcv,
     make_strategy,
     run_backtest,
 )
-from cryptobot.execution.engine import ExecutionEngine
-from cryptobot.execution.venue.simulated import SimulatedVenue
+from kestrel.execution.engine import ExecutionEngine
+from kestrel.execution.venue.simulated import SimulatedVenue
 
 
 def _build_bars(n: int = 120, start_price: float = 100.0, vol: float = 0.005):
@@ -84,7 +84,7 @@ async def test_run_backtest_trend_following_with_passed_engine():
 @pytest.mark.asyncio
 @pytest.mark.parametrize("strategy_name", ["one_shot", "trend_following"])
 async def test_close_signal_executes_at_next_bar_open(strategy_name):
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
 
     class RecordingVenue(SimulatedVenue):
         def __init__(self):
@@ -155,7 +155,7 @@ async def test_run_backtest_total_return_equals_pct_change():
 
 
 def test_run_parallel_spreads_jobs_across_workers():
-    from cryptobot.backtest.parallel import run_parallel
+    from kestrel.backtest.parallel import run_parallel
 
     jobs = [
         {"strategy": "trend_following", "params": {"fast": 5, "slow": 12}, "bars": 200},
@@ -171,6 +171,6 @@ def test_run_parallel_spreads_jobs_across_workers():
 
 
 def test_run_parallel_empty_jobs_returns_empty():
-    from cryptobot.backtest.parallel import run_parallel
+    from kestrel.backtest.parallel import run_parallel
 
     assert run_parallel([], workers=2) == []

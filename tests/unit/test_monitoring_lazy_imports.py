@@ -1,6 +1,6 @@
 """Regression test for B051.
 
-`cryptobot.monitoring` and its submodules must import without optional
+`kestrel.monitoring` and its submodules must import without optional
 dependencies (prometheus_client, aiohttp). When those packages are
 absent or broken, the package falls back to no-op stubs that keep the
 call sites working.
@@ -31,13 +31,13 @@ def _load(name: str) -> Any:
 
 
 def test_package_facade_imports_without_prometheus():
-    import cryptobot.monitoring
+    import kestrel.monitoring
 
-    assert len(cryptobot.monitoring.__all__) >= 100
+    assert len(kestrel.monitoring.__all__) >= 100
 
 
 def test_alerting_module_imports_without_aiohttp():
-    a = _load("cryptobot.monitoring.alerting")
+    a = _load("kestrel.monitoring.alerting")
 
     assert hasattr(a, "AlertManager")
     assert hasattr(a, "TelegramChannel")
@@ -51,7 +51,7 @@ def test_alerting_does_not_import_aiohttp_at_module_level():
     import ast
     import pathlib
 
-    src = pathlib.Path("src/cryptobot/monitoring/alerting.py").read_text()
+    src = pathlib.Path("src/kestrel/monitoring/alerting.py").read_text()
     tree = ast.parse(src)
     module_level = [n for n in tree.body if isinstance(n, ast.Import | ast.ImportFrom)]
     for node in module_level:
@@ -67,14 +67,14 @@ def test_alerting_does_not_import_aiohttp_at_module_level():
 
 def test_monitoring_package_facade_resolves_health_dashboard_eagerly():
     """health and dashboard have no optional deps and import cleanly."""
-    from cryptobot.monitoring import dashboard, health
+    from kestrel.monitoring import dashboard, health
 
     assert hasattr(health, "HealthMonitor")
     assert hasattr(dashboard, "create_pnl_dashboard")
 
 
 def test_metrics_module_imports_when_prometheus_missing():
-    m = _load("cryptobot.monitoring.metrics")
+    m = _load("kestrel.monitoring.metrics")
 
     if _optional_usable("prometheus_client"):
         pytest.skip("prometheus_client fully usable in this env; no-op not exercised")
@@ -90,7 +90,7 @@ def test_metrics_module_imports_when_prometheus_missing():
 def test_metric_noop_calls_dont_raise_when_prometheus_missing():
     if _optional_usable("prometheus_client"):
         pytest.skip("prometheus_client fully usable; no-op not exercised")
-    m = _load("cryptobot.monitoring.metrics")
+    m = _load("kestrel.monitoring.metrics")
 
     m.orders_total.labels(
         strategy="s", symbol="BTCUSDT", side="BUY", type="MARKET", status="OK"
@@ -128,7 +128,7 @@ def test_noop_fallback_classes_work_standalone():
         sys.modules['prometheus_client.metrics'] = _Broken()
         sys.modules['prometheus_client.registry'] = _Broken()
 
-        import cryptobot.monitoring.metrics as m
+        import kestrel.monitoring.metrics as m
 
         assert m.PROMETHEUS_AVAILABLE is False, "fallback did not engage"
 
@@ -158,7 +158,7 @@ def test_noop_fallback_classes_work_standalone():
         m.record_pnl(strategy='s', daily=0.1, total=0.5, equity=1000, available=800, margin=200)
         m.record_backtest_run(strategy='s', status='ok', duration=1.0, trades=10, winning=6, losing=4)
 
-        from cryptobot.monitoring.alerting import TelegramChannel
+        from kestrel.monitoring.alerting import TelegramChannel
         # Just construct — the HTTP call would need aiohttp, but construction is fine.
         ch = TelegramChannel(bot_token='t', chat_id='c')
         assert ch.chat_id == 'c'

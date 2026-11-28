@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from cryptobot.backtest.data import (
+from kestrel.backtest.data import (
     OhlcvDataset,
     _freq_to_minutes,
     _freq_to_seconds,

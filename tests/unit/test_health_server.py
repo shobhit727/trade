@@ -6,7 +6,7 @@ import urllib.request
 
 import pytest
 
-from cryptobot.utils.health_server import (
+from kestrel.utils.health_server import (
     HEALTH_PATH,
     METRICS_PATH,
     HealthServer,
@@ -30,7 +30,7 @@ async def test_serve_health_returns_static_snapshot():
             assert r.status == 200
             body = json.loads(r.read())
         assert body["status"] == "ok"
-        assert body["service"] == "cryptobot"
+        assert body["service"] == "kestrel"
         assert "uptime_seconds" in body
     finally:
         server.stop()

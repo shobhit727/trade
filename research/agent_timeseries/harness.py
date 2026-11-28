@@ -52,7 +52,7 @@ def load_panel() -> tuple[pd.DataFrame, list[str]]:
 
 
 def roc_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
-    """Vectorised equivalent of `cryptobot.strategies.indicators.roc`.
+    """Vectorised equivalent of `kestrel.strategies.indicators.roc`.
 
     `roc(closes, p) = (closes[-1] - closes[-p-1]) / closes[-p-1]`, i.e. the return
     from `period` bars ago to the current bar. The rolling-window `maxlen`

@@ -8,8 +8,8 @@ Uses tem/ relative path for any artifact (per user request: tem/ not /tem).
 
 import pytest
 
-from cryptobot.backtest.runner import generate_synthetic_ohlcv, make_strategy, run_backtest
-from cryptobot.strategies.registry import _STRATEGY_REGISTRY_MAP
+from kestrel.backtest.runner import generate_synthetic_ohlcv, make_strategy, run_backtest
+from kestrel.strategies.registry import _STRATEGY_REGISTRY_MAP
 
 # Skip two-leg/order-book that need bespoke feed signatures; they have dedicated tests
 SKIP_BACKTEST = {"market_making", "funding_arbitrage", "statistical_arbitrage"}

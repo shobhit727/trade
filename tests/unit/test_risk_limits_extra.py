@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from decimal import Decimal
-from cryptobot.risk.limits import RiskLimits
+from kestrel.risk.limits import RiskLimits
 
 def test_risk_limits_comprehensive(tmp_path: Path):
     try:

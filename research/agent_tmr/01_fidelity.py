@@ -24,7 +24,7 @@ from common import (
     z300,
 )
 
-from cryptobot.strategies.catalog.trend_mean_reversion import (
+from kestrel.strategies.catalog.trend_mean_reversion import (
     TrendMrConfig,
     TrendMrStrategy,
 )

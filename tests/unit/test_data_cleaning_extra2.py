@@ -7,7 +7,7 @@ import numpy as np
 
 def test_validate_ohlcv_extra(tmp_path: Path):
     try:
-        from cryptobot.data.cleaning import validate_ohlcv, QualityReport
+        from kestrel.data.cleaning import validate_ohlcv, QualityReport
         # valid df
         df = pd.DataFrame({
             "open_time": [datetime.now(timezone.utc)]*2,

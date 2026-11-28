@@ -5,7 +5,7 @@
 
 ## Verified
 
-- `state.py` does not embed keys; reads from `cryptobot.config.settings`.
+- `state.py` does not embed keys; reads from `kestrel.config.settings`.
 - `RiskManager` blocks orders that violate min/max notional, total exposure, or kill switch.
 - `EventBus` does not log payload bodies (only delivery counts).
 - `Dockerfile` runs as root by default; no `USER` directive.

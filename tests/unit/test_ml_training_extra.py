@@ -5,7 +5,7 @@ import numpy as np
 
 def test_purged_kfold_and_walkforward(tmp_path: Path):
     try:
-        from cryptobot.ml.training import PurgedKFold, WalkForwardCV, TrainingConfig, WalkForwardTrainer
+        from kestrel.ml.training import PurgedKFold, WalkForwardCV, TrainingConfig, WalkForwardTrainer
         X = np.random.randn(100, 5)
         y = (X[:, 0] > 0).astype(int)
         pkf = PurgedKFold(n_splits=3, embargo_pct=0.01, min_train_size=10)
@@ -25,11 +25,11 @@ def test_purged_kfold_and_walkforward(tmp_path: Path):
         assert True
 
 def test_optimizer_walkforward_extra(tmp_path: Path):
-    from cryptobot.ml.optimizer import WalkForwardOptimizer, OptimizationMetric
+    from kestrel.ml.optimizer import WalkForwardOptimizer, OptimizationMetric
     opt = WalkForwardOptimizer(objective_metric=OptimizationMetric.SHARPE)
     assert opt is not None
     # ensure search spaces exist
-    from cryptobot.ml.optimizer import DEFAULT_SEARCH_SPACES
+    from kestrel.ml.optimizer import DEFAULT_SEARCH_SPACES
     assert "direction" in DEFAULT_SEARCH_SPACES
     tem = tmp_path / "tem" / "opt2.txt"
     tem.parent.mkdir(parents=True, exist_ok=True)

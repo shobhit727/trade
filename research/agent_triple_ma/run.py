@@ -14,7 +14,7 @@ Declared parameter budget (5 variants; rebalance fixed at monthly and is NOT a v
 
 Signal: SMA(fast) > SMA(mid) > SMA(slow) -> +1 (holdable);  SMA(fast) < SMA(mid) <
 SMA(slow) -> -1 (discarded: the book is long-only, GOAL.md 3.1);  every mixed ordering
--> 0. `cryptobot.strategies.indicators.sma` is `np.mean(values[-period:])`, so the panel
+-> 0. `kestrel.strategies.indicators.sma` is `np.mean(values[-period:])`, so the panel
 implementation is `rolling(period, min_periods=period).mean()` -- an exact match, not an
 EMA substitution.
 

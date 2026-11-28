@@ -2,7 +2,7 @@
 
 This repo has two real execution layers, and the docs should reflect both of them:
 
-- the generic `cryptobot` CLI for the trading framework
+- the generic `kestrel` CLI for the trading framework
 - the active `nsealgo` NSE research workflow
 
 ## 1. Set up the environment
@@ -27,7 +27,7 @@ make install-test
 ## 3. Shared framework command
 
 ```bash
-python -m cryptobot.cli.main backtest --strategy trend_following --source synthetic --bars 200 --json
+python -m kestrel.cli.main backtest --strategy trend_following --source synthetic --bars 200 --json
 ```
 
 ## 4. NSE validation flow
@@ -53,7 +53,7 @@ docker compose -f docker-compose.nse.yml run --rm nsealgo paper --duration 1w
 
 - `GOAL.md` — hard constraints and current validation rules
 - `AGENTS.md` — repo operating standards
-- `src/cryptobot/cli/main.py` — generic CLI implementation
+- `src/kestrel/cli/main.py` — generic CLI implementation
 - `src/nsealgo/cli.py` — NSE CLI implementation
 - `reports/VALIDATION_v1.md` — current validation evidence and caveats
 

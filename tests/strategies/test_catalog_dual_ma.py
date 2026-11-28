@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.dual_moving_average import DualMovingAverageStrategy
+from kestrel.strategies.catalog.dual_moving_average import DualMovingAverageStrategy
 
 
 def _series(up: bool):

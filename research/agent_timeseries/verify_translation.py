@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "research" / "agent_timeseries"))
 
 from harness import load_panel, roc_panel, signal_panel  # noqa: E402
 
-from cryptobot.strategies.catalog.time_series_strategy import (  # noqa: E402
+from kestrel.strategies.catalog.time_series_strategy import (  # noqa: E402
     TimeSeriesConfig,
     TimeSeriesStrategy,
 )

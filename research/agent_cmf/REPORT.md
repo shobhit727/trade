@@ -1,7 +1,7 @@
 # CMF Strategy — NSE NIFTY-50 Validation Report
 
 **Agent:** `agent_cmf`
-**Strategy:** `cmf_strategy` — `src/cryptobot/strategies/catalog/cmf_strategy.py`
+**Strategy:** `cmf_strategy` — `src/kestrel/strategies/catalog/cmf_strategy.py`
 **Status:** IN PROGRESS — this file is written incrementally; numbers appear as they are produced.
 
 ---
@@ -462,7 +462,7 @@ cd /home/ph03n1x/trade
 .venv/bin/ruff check research/agent_cmf/cmflib.py research/agent_cmf/1[0-4]_*.py
 ```
 
-No commits made. `src/nsealgo/**`, `src/cryptobot/**`, `GOAL.md` and `reports/` untouched.
+No commits made. `src/nsealgo/**`, `src/kestrel/**`, `GOAL.md` and `reports/` untouched.
 
 ---
 

@@ -5,7 +5,7 @@ from decimal import Decimal
 
 def test_correlation_extra(tmp_path: Path):
     try:
-        from cryptobot.risk.correlation import CorrelationTracker
+        from kestrel.risk.correlation import CorrelationTracker
         ct = CorrelationTracker(window=20)
         for i in range(30):
             ct.update("BTCUSDT", Decimal(str(100+i*0.1)))

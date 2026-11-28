@@ -1,4 +1,4 @@
-"""Verify my vectorised kama_panel() == cryptobot.strategies.indicators.kama(), bar for bar.
+"""Verify my vectorised kama_panel() == kestrel.strategies.indicators.kama(), bar for bar.
 
 Research/agent_kama/ -- no src/ or test/ modification.
 """
@@ -12,7 +12,7 @@ import pandas as pd
 
 sys.path.insert(0, "src")
 
-from cryptobot.strategies.indicators import kama as lib_kama  # noqa: E402
+from kestrel.strategies.indicators import kama as lib_kama  # noqa: E402
 
 PERIODS = [10, 20, 30, 55, 75]  # the 5 declared variants (V1=20 default)
 

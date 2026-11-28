@@ -1,10 +1,10 @@
-"""Tests for cryptobot.ml.models.regime"""
+"""Tests for kestrel.ml.models.regime"""
 
 from __future__ import annotations
 
 import numpy as np
 
-from cryptobot.ml.models.regime import (
+from kestrel.ml.models.regime import (
     RegimeConfig,
     RegimeDetector,
     rolling_regime_labels,

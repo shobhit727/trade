@@ -24,7 +24,7 @@ from common import (  # noqa: E402
     signal_panel,
 )
 
-from cryptobot.strategies.catalog.cumulative_delta_strategy import (  # noqa: E402
+from kestrel.strategies.catalog.cumulative_delta_strategy import (  # noqa: E402
     CumulativeDeltaConfig,
     CumulativeDeltaStrategy,
 )

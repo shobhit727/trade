@@ -283,7 +283,7 @@ def audit_d_vwap() -> None:
 
     # The catalog's `vwap` helper is a simple rolling volume-weighted mean; confirm the
     # panel version reproduces it column-by-column on one symbol.
-    from cryptobot.strategies.indicators import vwap as cat_vwap
+    from kestrel.strategies.indicators import vwap as cat_vwap
 
     s = "reliance"
     got = vw[s].dropna()

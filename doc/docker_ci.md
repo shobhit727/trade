@@ -32,7 +32,7 @@ USER 1000:1000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3).read()" || exit 1
 ENTRYPOINT ["/usr/bin/tini", "--"]
-CMD ["python", "-m", "cryptobot.cli.main", "bot", "--host=0.0.0.0", "--port=8080"]
+CMD ["python", "-m", "kestrel.cli.main", "bot", "--host=0.0.0.0", "--port=8080"]
 
 # Test
 FROM base AS test
@@ -44,7 +44,7 @@ CMD ["pytest", "-q", "tests"]
 
 ```bash
 # Build test image
-docker build --target test -t cryptobot:test .
+docker build --target test -t kestrel:test .
 
 # Build production image
 docker build --target production -t ghcr.io/shobhit727/trade:latest .
@@ -54,7 +54,7 @@ docker build --target production -t ghcr.io/shobhit727/trade:latest .
 
 ```bash
 # Create builder
-docker buildx create --name cryptobot --use
+docker buildx create --name kestrel --use
 
 # Build multi-arch
 docker buildx build \
@@ -77,9 +77,9 @@ services:
   timescaledb:
     image: timescale/timescaledb:latest-pg15
     environment:
-      POSTGRES_DB: cryptobot
-      POSTGRES_USER: cryptobot
-      POSTGRES_PASSWORD: cryptobot
+      POSTGRES_DB: kestrel
+      POSTGRES_USER: kestrel
+      POSTGRES_PASSWORD: kestrel
     volumes:
       - timescaledb_data:/var/lib/postgresql/data
     ports:
@@ -115,7 +115,7 @@ services:
       - ./logs:/var/log
       - ./monitoring/promtail/config.yml:/etc/promtail/config.yml
 
-  cryptobot:
+  kestrel:
     build:
       context: .
       target: production
@@ -129,7 +129,7 @@ services:
     ports:
       - "8080:8080"
 
-  cryptobot-paper:
+  kestrel-paper:
     build:
       context: .
       target: production
@@ -141,7 +141,7 @@ services:
       - timescaledb
       - redis
 
-  cryptobot-backtest:
+  kestrel-backtest:
     build:
       context: .
       target: test
@@ -151,9 +151,9 @@ services:
 
 profiles:
   paper:
-    - cryptobot-paper
+    - kestrel-paper
   backtest:
-    - cryptobot-backtest
+    - kestrel-backtest
 
 volumes:
   timescaledb_data:
@@ -169,10 +169,10 @@ docker compose up -d
 docker compose --profile paper up -d
 
 # Backtest
-docker compose --profile backtest run --rm cryptobot-backtest
+docker compose --profile backtest run --rm kestrel-backtest
 
 # Test only
-docker compose run --rm cryptobot-test
+docker compose run --rm kestrel-test
 ```
 
 ## GitHub Actions CI
@@ -255,7 +255,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements/test.txt
           pip install -e .
-      - run: pytest -q --tb=short --cov=cryptobot --cov-report=term-missing --timeout=60
+      - run: pytest -q --tb=short --cov=kestrel --cov-report=term-missing --timeout=60
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -275,8 +275,8 @@ jobs:
             --target test \
             --build-arg PYTHON_TAG=${{ env.PYTHON_TAG }} \
             --build-arg REQUIREMENTS=requirements/test.txt \
-            -t cryptobot:test .
-      - run: docker run --rm cryptobot:test
+            -t kestrel:test .
+      - run: docker run --rm kestrel:test
 
   docker-build:
     name: Docker buildx (amd64 + arm64)
@@ -469,7 +469,7 @@ uv pip install -e .
 
 ```bash
 # All tests
-pytest -q --tb=short --cov=cryptobot --cov-report=term-missing
+pytest -q --tb=short --cov=kestrel --cov-report=term-missing
 
 # Specific test
 pytest tests/unit/test_strategies_ml.py -v
@@ -535,7 +535,7 @@ pre-commit run --all-files
       "name": "Python: Backtest",
       "type": "python",
       "request": "launch",
-      "module": "cryptobot.cli.main",
+      "module": "kestrel.cli.main",
       "args": ["backtest", "--strategy", "trend_following", "--bars", "500"],
       "console": "integratedTerminal",
       "justMyCode": true
@@ -587,13 +587,13 @@ RISK_MAX_POSITION_USD=50000
 | `MARKET_DATA_TIMEFRAMES` | ["1m"] | Timeframes |
 | `MONITORING_PROMETHEUS_PORT` | 9090 | Prometheus port |
 | `DB_HOST` | timescaledb | DB host |
-| `DB_PASSWORD` | cryptobot | DB password |
+| `DB_PASSWORD` | kestrel | DB password |
 
 ## Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| `ModuleNotFoundError: cryptobot` | Run `pip install -e .` |
+| `ModuleNotFoundError: kestrel` | Run `pip install -e .` |
 | `sqlite3` missing | Install `sqlite3` package |
 | `ccxt` not installed | `pip install ccxt` |
 | `prometheus_client` missing | `pip install prometheus-client` |

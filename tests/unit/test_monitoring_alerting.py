@@ -1,4 +1,4 @@
-"""Tests for cryptobot.monitoring.alerting
+"""Tests for kestrel.monitoring.alerting
 
 Focuses on AlertManager routing, dedup, and severity gating without
 requiring real Telegram/Discord/Email channels.
@@ -11,7 +11,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from cryptobot.monitoring.alerting import (
+from kestrel.monitoring.alerting import (
     Alert,
     AlertCategory,
     AlertManager,
@@ -202,7 +202,7 @@ def test_notification_channel_abstract():
 
 
 def test_get_alert_manager_returns_singleton():
-    from cryptobot.monitoring.alerting import AlertManager, get_alert_manager
+    from kestrel.monitoring.alerting import AlertManager, get_alert_manager
 
     m1 = get_alert_manager()
     m2 = get_alert_manager()

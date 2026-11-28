@@ -24,7 +24,7 @@ from nsealgo.provenance import provenance; provenance()
 
 ## 1. Assignment
 
-**Strategy:** `src/cryptobot/strategies/catalog/volume_weighted_momentum.py` →
+**Strategy:** `src/kestrel/strategies/catalog/volume_weighted_momentum.py` →
 `VwMomentumStrategy` (name `vw_momentum`), config `VwMomentumConfig(period=20, threshold=0.01)`.
 
 **What it actually computes** (read from source, not assumed):
@@ -170,7 +170,7 @@ i.e. plain time-series price momentum. Anything this strategy earns, momentum ea
 
 ### 5.3 BUG FOUND (harness, not `src/`): wide-panel NaN padding silently corrupts a streaming strategy
 
-`cryptobot/strategies/signal_base.py:99` feeds `VwMomentumStrategy` a **per-symbol
+`kestrel/strategies/signal_base.py:99` feeds `VwMomentumStrategy` a **per-symbol
 `deque` of real bars** (`float(volume if volume is not None else 0.0)`). A missing
 vendor day produces no `feed()` call at all, so the `period`-bar window simply spans
 the `period` most recent *actual* bars.
@@ -361,7 +361,7 @@ than left to flatter the conclusion. All numbers from §8 onward are corrected.
 
 ### 7.1 Second harness bug: wide-panel NaN padding corrupts streaming strategies
 
-`cryptobot/strategies/signal_base.py:99` feeds `VwMomentumStrategy` a **per-symbol
+`kestrel/strategies/signal_base.py:99` feeds `VwMomentumStrategy` a **per-symbol
 `deque` of real bars** (`float(volume if volume is not None else 0.0)`). A missing
 vendor day produces no `feed()` call at all, so the `period`-bar window simply spans
 the `period` most recent *actual* bars.

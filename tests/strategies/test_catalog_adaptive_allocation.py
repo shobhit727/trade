@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.adaptive_allocation import AdaptiveAllocationStrategy
+from kestrel.strategies.catalog.adaptive_allocation import AdaptiveAllocationStrategy
 
 
 def _series(up: bool):

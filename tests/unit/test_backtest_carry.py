@@ -6,14 +6,14 @@ import asyncio
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
-from cryptobot.backtest.carry import (
+from kestrel.backtest.carry import (
     align_spot_to_perp,
     make_funding_provider,
     run_carry,
 )
-from cryptobot.backtest.runner import OhlcvBar, generate_synthetic_ohlcv
-from cryptobot.core.events import OrderSide
-from cryptobot.strategies.funding_arb import FundingArbConfig, FundingArbStrategy
+from kestrel.backtest.runner import OhlcvBar, generate_synthetic_ohlcv
+from kestrel.core.events import OrderSide
+from kestrel.strategies.funding_arb import FundingArbConfig, FundingArbStrategy
 
 
 def _bars(seed: int = 5):

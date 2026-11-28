@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.ema_cross_strategy import EmaCrossStrategy
+from kestrel.strategies.catalog.ema_cross_strategy import EmaCrossStrategy
 
 
 def _series(up: bool):

@@ -2,20 +2,20 @@
 
 ## Overview
 
-The Cryptobot CLI provides commands for backtesting, market-making, ML inference, paper trading, live paper-funding monitoring, and system health checks.
+The Kestrel CLI provides commands for backtesting, market-making, ML inference, paper trading, live paper-funding monitoring, and system health checks.
 
 ## Installation
 
 ```bash
 pip install -e .
 # or
-pip install cryptobot
+pip install kestrel
 ```
 
 ## Commands
 
 ```bash
-python -m cryptobot.cli.main --help     # or `cryptobot` if pip-installed
+python -m kestrel.cli.main --help     # or `kestrel` if pip-installed
 ```
 
 ### Global Options
@@ -35,7 +35,7 @@ python -m cryptobot.cli.main --help     # or `cryptobot` if pip-installed
 Run a backtest simulation.
 
 ```bash
-cryptobot backtest [OPTIONS]
+kestrel backtest [OPTIONS]
 ```
 
 #### Options
@@ -65,19 +65,19 @@ cryptobot backtest [OPTIONS]
 
 ```bash
 # Basic backtest
-cryptobot backtest --strategy trend_following --bars 500
+kestrel backtest --strategy trend_following --bars 500
 
 # With CSV data
-cryptobot backtest --strategy trend_following --source csv --path data/btc.csv
+kestrel backtest --strategy trend_following --source csv --path data/btc.csv
 
 # JSON + every trade
-cryptobot backtest --strategy trend_following --bars 5000 --json --show-trades
+kestrel backtest --strategy trend_following --bars 5000 --json --show-trades
 
 # Parallel sweep across CPU cores
-cryptobot backtest --algorithms jobs.json --workers 8 --json
+kestrel backtest --algorithms jobs.json --workers 8 --json
 
 # Custom parameters
-cryptobot backtest \
+kestrel backtest \
   --strategy trend_following \
   --bars 1000 \
   --capital 50000 \
@@ -90,7 +90,7 @@ cryptobot backtest \
 Run paper trading dry-run (synthetic bars → market orders through SimulatedVenue).
 
 ```bash
-cryptobot paper [OPTIONS]
+kestrel paper [OPTIONS]
 ```
 
 #### Options
@@ -105,7 +105,7 @@ cryptobot paper [OPTIONS]
 #### Example
 
 ```bash
-python -m cryptobot.cli.main paper --symbol ETHUSDT --bars 500
+python -m kestrel.cli.main paper --symbol ETHUSDT --bars 500
 ```
 
 > `paper` is a synthetic dry-run that exits when the bars run out — it does not bind a port and
@@ -118,7 +118,7 @@ Run the live/paper trading loop: Binance WS klines -> strategy -> risk-checked
 execution, alongside the health/metrics server.
 
 ```bash
-cryptobot bot [OPTIONS]
+kestrel bot [OPTIONS]
 ```
 
 #### Options
@@ -139,7 +139,7 @@ cryptobot bot [OPTIONS]
 Run health/metrics server.
 
 ```bash
-cryptobot serve [OPTIONS]
+kestrel serve [OPTIONS]
 ```
 
 #### Options
@@ -150,7 +150,7 @@ cryptobot serve [OPTIONS]
 | `--port` | 8080 | Port to bind |
 
 ```bash
-cryptobot serve --port 8080
+kestrel serve --port 8080
 ```
 
 ### mm
@@ -158,7 +158,7 @@ cryptobot serve --port 8080
 Run the market-making strategy against order book.
 
 ```bash
-cryptobot mm [OPTIONS]
+kestrel mm [OPTIONS]
 ```
 
 ### ml
@@ -166,7 +166,7 @@ cryptobot mm [OPTIONS]
 Train a direction classifier and emit predictions.
 
 ```bash
-cryptobot ml [OPTIONS]
+kestrel ml [OPTIONS]
 ```
 
 ### validate
@@ -174,7 +174,7 @@ cryptobot ml [OPTIONS]
 Validate backtest statistical significance.
 
 ```bash
-cryptobot validate [OPTIONS]
+kestrel validate [OPTIONS]
 ```
 
 ### paper-funder
@@ -182,7 +182,7 @@ cryptobot validate [OPTIONS]
 Live paper monitor for the funding-carry edge (public WS, no API keys).
 
 ```bash
-cryptobot paper-funder [OPTIONS]
+kestrel paper-funder [OPTIONS]
 ```
 
 #### Options
@@ -197,7 +197,7 @@ cryptobot paper-funder [OPTIONS]
 | `--json` | false | JSON output |
 
 ```bash
-cryptobot paper-funder --symbols BTC,ETH --hours 6 --poll-fapi --json
+kestrel paper-funder --symbols BTC,ETH --hours 6 --poll-fapi --json
 ```
 
 ### carry
@@ -205,7 +205,7 @@ cryptobot paper-funder --symbols BTC,ETH --hours 6 --poll-fapi --json
 Two-leg funding-carry backtest (long spot / short perp) with real funding history.
 
 ```bash
-cryptobot carry --spot data/spot.csv --perp data/perp.csv [OPTIONS]
+kestrel carry --spot data/spot.csv --perp data/perp.csv [OPTIONS]
 ```
 
 #### Options
@@ -226,7 +226,7 @@ cryptobot carry --spot data/spot.csv --perp data/perp.csv [OPTIONS]
 | `--json` | false | JSON output |
 
 ```bash
-python -m cryptobot.cli.main carry --spot spot.csv --perp perp.csv \
+python -m kestrel.cli.main carry --spot spot.csv --perp perp.csv \
   --funding funding.csv --risk 0.02 --json
 ```
 
@@ -241,7 +241,7 @@ cat > jobs.json <<'EOF'
 [{"strategy": "trend_following", "params": {"fast": 8, "slow": 21}},
  {"strategy": "mean_reversion",  "params": {"rsi_period": 7}}]
 EOF
-python -m cryptobot.cli.main backtest --algorithms jobs.json --workers 4 --json
+python -m kestrel.cli.main backtest --algorithms jobs.json --workers 4 --json
 ```
 
 `make_strategy(name, **params)` (backtest/runner.py) is the programmatic equivalent.
@@ -267,13 +267,13 @@ that was never implemented). Configuration comes from settings/env prefixes (`AP
 
 ```bash
 # 1. Backtest on synthetic data
-python -m cryptobot.cli.main backtest --strategy trend_following --bars 1000
+python -m kestrel.cli.main backtest --strategy trend_following --bars 1000
 
 # 2. Validate statistical significance of a return series
-python -m cryptobot.cli.main validate --bars 1000 --json
+python -m kestrel.cli.main validate --bars 1000 --json
 
 # 3. Two-leg carry backtest with real funding history
-python -m cryptobot.cli.main carry --spot data/spot.csv --perp data/perp.csv \
+python -m kestrel.cli.main carry --spot data/spot.csv --perp data/perp.csv \
   --funding data/funding.csv --json
 ```
 
@@ -283,7 +283,7 @@ python -m cryptobot.cli.main carry --spot data/spot.csv --perp data/perp.csv \
 # .github/workflows/backtest.yml
 - name: Run backtest
   run: |
-    python -m cryptobot.cli.main backtest \
+    python -m kestrel.cli.main backtest \
       --strategy trend_following \
       --bars 1000 \
       --json > backtest_result.json

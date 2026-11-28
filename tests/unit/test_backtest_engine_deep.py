@@ -7,7 +7,7 @@ import asyncio
 
 def test_engine_run_bars_deep(tmp_path: Path):
     try:
-        from cryptobot.backtest.runner import generate_synthetic_ohlcv, make_strategy, run_backtest
+        from kestrel.backtest.runner import generate_synthetic_ohlcv, make_strategy, run_backtest
         bars = generate_synthetic_ohlcv(start=datetime(2024,1,1, tzinfo=timezone.utc), n_bars=30, freq_minutes=15)
         strat = make_strategy("trend_following")
         async def _run():
@@ -24,8 +24,8 @@ def test_engine_run_bars_deep(tmp_path: Path):
 
 def test_funding_sim_deep(tmp_path: Path):
     try:
-        from cryptobot.backtest.funding_sim import run_funding_backtest
-        from cryptobot.strategies.funding_arb import FundingArbStrategy
+        from kestrel.backtest.funding_sim import run_funding_backtest
+        from kestrel.strategies.funding_arb import FundingArbStrategy
         import datetime
         # minimal synthetic funding run
         strat = FundingArbStrategy()

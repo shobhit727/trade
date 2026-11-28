@@ -1,16 +1,16 @@
-"""Smoke import + basic instantiation for every cryptobot module (tem/ path) — boosts 50%→70%+."""
+"""Smoke import + basic instantiation for every kestrel module (tem/ path) — boosts 50%→70%+."""
 
 import importlib
 import pkgutil
 from pathlib import Path
 import pytest
 
-import cryptobot
+import kestrel
 
-# Collect all submodules under cryptobot
-def _all_cryptobot_modules():
+# Collect all submodules under kestrel
+def _all_kestrel_modules():
     mods = []
-    for _, modname, ispkg in pkgutil.walk_packages(cryptobot.__path__, prefix="cryptobot."):
+    for _, modname, ispkg in pkgutil.walk_packages(kestrel.__path__, prefix="kestrel."):
         # skip __pycache__ etc.
         if "._" in modname or ".tests" in modname:
             continue
@@ -18,7 +18,7 @@ def _all_cryptobot_modules():
     return sorted(set(mods))
 
 
-ALL_MODS = _all_cryptobot_modules()
+ALL_MODS = _all_kestrel_modules()
 
 
 @pytest.mark.parametrize("modname", ALL_MODS)

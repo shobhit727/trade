@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS
 **Assigned strategy:** `keltner_channel`
-**Source:** `src/cryptobot/strategies/catalog/keltner_channel.py`
+**Source:** `src/kestrel/strategies/catalog/keltner_channel.py`
 
 ---
 
@@ -76,7 +76,7 @@ result in this project while `engine_sha` kept reporting `970713f3eecf`.
 
 ## 1. The strategy
 
-Catalog implementation (`src/cryptobot/strategies/catalog/keltner_channel.py`):
+Catalog implementation (`src/kestrel/strategies/catalog/keltner_channel.py`):
 
 ```python
 mid = keltner_mid(closes, period)                       # EMA of closes, period
@@ -90,7 +90,7 @@ Defaults `period=20, multiplier=2.0`. This is a **mean-reversion / volatility-ba
 signal. Not crypto-specific — in scope for NSE.
 
 **Exact semantics of the two primitives** (verified against
-`src/cryptobot/strategies/indicators.py`, not assumed):
+`src/kestrel/strategies/indicators.py`, not assumed):
 
 * `ema(values, period)` — `out[0] = a[0]`, then `out = k*x + (1-k)*out`, `k = 2/(period+1)`.
   It is seeded at **bar 0 of whatever array it is given**, and it is *not* a windowed

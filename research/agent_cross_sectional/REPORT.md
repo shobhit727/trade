@@ -1,7 +1,7 @@
 # `cross_sectional_strategy` on NSE NIFTY-50 — agent report
 
 **Status:** IN PROGRESS (header + declared budget written before any run by me)
-**Assigned strategy:** `src/cryptobot/strategies/catalog/cross_sectional_strategy.py`
+**Assigned strategy:** `src/kestrel/strategies/catalog/cross_sectional_strategy.py`
 (`CrossSectionalStrategy`, name = `cross_sectional`)
 **Agent:** `cross_sectional`
 **Scratch dir:** `research/agent_cross_sectional/`

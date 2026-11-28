@@ -5,7 +5,7 @@ from decimal import Decimal
 
 def test_alerting_channels(tmp_path: Path):
     try:
-        from cryptobot.monitoring.alerting import TelegramChannel, DiscordChannel, PagerDutyChannel, EmailChannel
+        from kestrel.monitoring.alerting import TelegramChannel, DiscordChannel, PagerDutyChannel, EmailChannel
         t = TelegramChannel(bot_token="t", chat_id="c")
         assert "t" in t.api_url or t.bot_token == "t"
         d = DiscordChannel(webhook_url="http://example.com")
@@ -23,12 +23,12 @@ def test_alerting_channels(tmp_path: Path):
 
 def test_risk_extended_extra(tmp_path: Path):
     try:
-        from cryptobot.risk.manager import RiskManager
-        from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
+        from kestrel.risk.manager import RiskManager
+        from kestrel.core.portfolio import PortfolioManager, PortfolioMode
         pm = PortfolioManager(PortfolioMode.BACKTEST)
         rm = RiskManager(portfolio=pm)
         # exercise correlation, limits
-        from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+        from kestrel.core.events import OrderEvent, OrderSide, OrderType
         order = OrderEvent(symbol="BTCUSDT", side=OrderSide.BUY, type=OrderType.MARKET, quantity=Decimal("1"), strategy="test")
         res = rm.check_order(order, price=Decimal("50000"))
         assert res is not None

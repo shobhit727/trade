@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from cryptobot.live.nse_basket import BasketState, NseBasket, trend_signal
+from kestrel.live.nse_basket import BasketState, NseBasket, trend_signal
 
 
 def test_trend_signal_long_only():
@@ -57,7 +57,7 @@ def test_state_roundtrip(tmp_path):
 
 
 def test_run_once_flattens_on_exit_signal(tmp_path, monkeypatch):
-    from cryptobot.live import nse_basket as nb
+    from kestrel.live import nse_basket as nb
 
     def fake_bars(sym):
         base = [100 * (1.01 ** i) for i in range(40)]     # uptrend -> long
@@ -79,7 +79,7 @@ def test_run_once_flattens_on_exit_signal(tmp_path, monkeypatch):
 
 
 def test_breaker_trips_at_25pct_drawdown_and_flattens(tmp_path, monkeypatch):
-    from cryptobot.live import nse_basket as nb
+    from kestrel.live import nse_basket as nb
 
     prices = {"value": 100.0}
 
@@ -107,7 +107,7 @@ def test_breaker_trips_at_25pct_drawdown_and_flattens(tmp_path, monkeypatch):
 
 
 def test_breaker_blocks_reentry_until_reset(tmp_path, monkeypatch):
-    from cryptobot.live import nse_basket as nb
+    from kestrel.live import nse_basket as nb
 
     seq = {"i": 0}
     def fake_bars(sym):
@@ -139,7 +139,7 @@ def test_breaker_blocks_reentry_until_reset(tmp_path, monkeypatch):
 
 def test_holiday_skips_rebalance(tmp_path, monkeypatch):
     """When no bar is dated today (NSE closed), do nothing."""
-    from cryptobot.live import nse_basket as nb
+    from kestrel.live import nse_basket as nb
 
     def fake_bars(sym):
         return [{"ts": i, "date": f"2026-08-{i+1:02d}", "open": 100,
@@ -157,7 +157,7 @@ def test_holiday_skips_rebalance(tmp_path, monkeypatch):
 
 def test_restart_mid_market_does_not_retrade(tmp_path, monkeypatch):
     """--run-now during market hours must warm up, never place orders."""
-    from cryptobot.live import nse_basket as nb
+    from kestrel.live import nse_basket as nb
 
     def fake_bars(sym):
         base = [100 * (1.01 ** i) for i in range(40)]

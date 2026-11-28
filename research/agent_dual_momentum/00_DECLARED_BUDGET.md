@@ -32,4 +32,4 @@ deployable. Whatever wins on TRAIN goes to TEST **unchanged**, once.
 - Not more than these 5. If the code below ever needs a 6th, that is a failed run.
 - Not re-score on TEST.
 - Not swap the score recipe on the basis of any TRAIN or TEST equity curve.
-- Not touch `src/nsealgo/**`, `src/cryptobot/**`, any test, `GOAL.md`, or `reports/`.
+- Not touch `src/nsealgo/**`, `src/kestrel/**`, any test, `GOAL.md`, or `reports/`.

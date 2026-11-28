@@ -17,9 +17,9 @@ import pandas as pd
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from cryptobot.backtest.metrics import PerformanceMetrics
-from cryptobot.risk.correlation import max_abs_correlation
-from cryptobot.risk.sizing import fixed_fraction_size, kelly_size, volatility_target_size
+from kestrel.backtest.metrics import PerformanceMetrics
+from kestrel.risk.correlation import max_abs_correlation
+from kestrel.risk.sizing import fixed_fraction_size, kelly_size, volatility_target_size
 
 decimals_gt0 = st.decimals(min_value="0.00000001", max_value="1e9", allow_nan=False, allow_infinity=False)
 prices = st.decimals(min_value="0.00000001", max_value="1e9", allow_nan=False, allow_infinity=False)

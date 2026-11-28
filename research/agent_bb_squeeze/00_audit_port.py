@@ -5,7 +5,7 @@ port of `BbSqueeze2Strategy`. Claims are not evidence. This runs the ACTUAL cata
 class bar-by-bar against the vectorised panel and compares, cell by cell.
 
 It also re-derives the two load-bearing primitives from their own source
-(`cryptobot.strategies.indicators.sma` / `roc`) rather than assuming the port got them
+(`kestrel.strategies.indicators.sma` / `roc`) rather than assuming the port got them
 right.
 """
 
@@ -22,12 +22,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import DATA, cv_panel, load_universe, roc_panel, squeeze_signal  # noqa: E402
 
-from cryptobot.strategies.catalog.bollinger_band_squeeze import (  # noqa: E402
+from kestrel.strategies.catalog.bollinger_band_squeeze import (  # noqa: E402
     BbSqueeze2Config,
     BbSqueeze2Strategy,
 )
-from cryptobot.strategies.indicators import roc as roc_ind  # noqa: E402
-from cryptobot.strategies.indicators import sma as sma_ind  # noqa: E402
+from kestrel.strategies.indicators import roc as roc_ind  # noqa: E402
+from kestrel.strategies.indicators import sma as sma_ind  # noqa: E402
 
 N_SYM = 6          # catalog class is O(n) per call; 6 names x ~4700 bars is plenty
 BARS = 1500        # slice TRAIN only -- no TEST access in this audit
@@ -48,7 +48,7 @@ def main() -> None:
           f"{sub.index[0].date()} -> {sub.index[-1].date()}  (TRAIN only)")
 
     print("\n" + "=" * 100)
-    print("0b. PRIMITIVES — vectorised vs cryptobot.strategies.indicators")
+    print("0b. PRIMITIVES — vectorised vs kestrel.strategies.indicators")
     print("=" * 100)
     probe = sub.columns[0]
     print(f"\nprobe symbol (panel columns are lowercase): {probe!r}")

@@ -1,6 +1,6 @@
 # `regime_switch` on NSE NIFTY-50 — validation report
 
-**Strategy:** `src/cryptobot/strategies/catalog/regime_switch_strategy.py`
+**Strategy:** `src/kestrel/strategies/catalog/regime_switch_strategy.py`
 **Date of run:** 2026-10-10 · **Data:** `data/nse` via `load_universe` (48 symbols, 4,625 daily bars, 2008-01-01 → 2026-10-01)
 **Costs:** full Indian delivery stack, `CostModel(segment="delivery", slippage_bps=5)` → **21.92 bps all-in round trip** charged by `run_backtest` (11.92 statutory + 10 slippage). Every result below is net of that unless labelled gross.
 
@@ -50,7 +50,7 @@ long-only book — un-flagged names are simply not held, and that *is* the short
 
 ### 1.1 Two facts about the host engine that fix the translation
 
-Verified in `cryptobot/strategies/signal_base.py` before translating:
+Verified in `kestrel/strategies/signal_base.py` before translating:
 
 1. **`signal == 0` means go flat**, not "hold" — `feed()` emits a reduce-only close on
    `target == 0`. So the state is instantaneous, and the faithful reading is to sample
@@ -373,7 +373,7 @@ before believing it.
   weights decided at *t* from *t+1*; forward-fill is from the past only.
 - Translation verified against the actual catalog class on 1,040,435 bar-level
   comparisons before any backtest was run (§1.2).
-- `src/nsealgo/**`, `src/cryptobot/**` and all test files unmodified. Scratch only,
+- `src/nsealgo/**`, `src/kestrel/**` and all test files unmodified. Scratch only,
   under `research/agent_regime_switch/`. Nothing committed or pushed.
 
 ## Files

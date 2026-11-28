@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 def test_powerhour_breach(tmp_path: Path):
-    from cryptobot.live.nse_powerhour import PowerHourTrader
+    from kestrel.live.nse_powerhour import PowerHourTrader
     tem = tmp_path / "tem" / "ph_breach.json"
     tem.parent.mkdir(parents=True, exist_ok=True)
     trader = PowerHourTrader(symbols=["T"], capital=100000, state_file=tem)
@@ -19,7 +19,7 @@ def test_powerhour_breach(tmp_path: Path):
             close = 100 + i*0.2
             bars.append({"ts": int(base.timestamp()*1000)+i*900000, "date": "2024-01-01", "mod": hh*60+mm, "open": close-0.1, "high": close+0.3, "low": close-0.3, "close": close, "volume": 1000+i*10})
         return bars
-    with patch("cryptobot.live.nse_powerhour.fetch_bars", side_effect=fake_bars):
+    with patch("kestrel.live.nse_powerhour.fetch_bars", side_effect=fake_bars):
         res = trader.enter_phase()
         assert isinstance(res, dict)
         # check snapshot

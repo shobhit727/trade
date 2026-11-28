@@ -7,7 +7,7 @@ The validation framework provides statistical rigor for backtest results through
 ## Walk-Forward Analysis
 
 ```python
-from cryptobot.backtest.validation import walk_forward_returns
+from kestrel.backtest.validation import walk_forward_returns
 
 # Rolling window walk-forward
 splits = walk_forward_returns(
@@ -29,7 +29,7 @@ for split in splits:
 ### Configuration
 
 ```python
-from cryptobot.backtest.validation import walk_forward_returns
+from kestrel.backtest.validation import walk_forward_returns
 
 splits = walk_forward_returns(
     returns=returns_series,
@@ -67,7 +67,7 @@ splits = walk_forward_returns(
 ## Monte Carlo Permutation Testing
 
 ```python
-from cryptobot.backtest.validation import monte_carlo_significance
+from kestrel.backtest.validation import monte_carlo_significance
 
 result = monte_carlo_significance(
     returns=returns_series,
@@ -91,7 +91,7 @@ print(f"Passed (p < 0.05): {result['passed']}")
 ### Configuration
 
 ```python
-from cryptobot.backtest.validation import monte_carlo_significance
+from kestrel.backtest.validation import monte_carlo_significance
 
 result = monte_carlo_significance(
     returns=returns_series,
@@ -116,7 +116,7 @@ result = monte_carlo_significance(
 Adjusts Sharpe ratio for multiple testing (selection bias).
 
 ```python
-from cryptobot.backtest.validation import deflated_sharpe
+from kestrel.backtest.validation import deflated_sharpe
 
 result = deflated_sharpe(
     returns=returns_series,
@@ -142,7 +142,7 @@ print(f"Passed (PSR > 0.95): {result['passed']}")
 ### Configuration
 
 ```python
-from cryptobot.backtest.validation import deflated_sharpe
+from kestrel.backtest.validation import deflated_sharpe
 
 result = deflated_sharpe(
     returns=returns_series,
@@ -154,7 +154,7 @@ result = deflated_sharpe(
 ## Full Validation Report
 
 ```python
-from cryptobot.backtest.validation import run_validation
+from kestrel.backtest.validation import run_validation
 
 report = run_validation(
     returns=returns_series,
@@ -205,7 +205,7 @@ print(report)
 
 ```bash
 # Run validation from CLI
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy trend_following \
   --bars 1000 \
   --validate
@@ -232,9 +232,9 @@ Overall: PASSED
 ## Integration with Backtest
 
 ```python
-from cryptobot.backtest.data import load_bars
-from cryptobot.backtest.runner import run_backtest
-from cryptobot.backtest.validation import run_validation
+from kestrel.backtest.data import load_bars
+from kestrel.backtest.runner import run_backtest
+from kestrel.backtest.validation import run_validation
 
 # Run backtest
 ds = load_bars(source="synthetic", symbol="BTCUSDT", timeframe="1h", n_bars=1000)
@@ -260,7 +260,7 @@ else:
 ## Custom Validation
 
 ```python
-from cryptobot.backtest.validation import (
+from kestrel.backtest.validation import (
     walk_forward_returns,
     monte_carlo_significance,
     deflated_sharpe,

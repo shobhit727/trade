@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
-from cryptobot.ml.auto_retrain import (
+from kestrel.ml.auto_retrain import (
     AutoRetrainer,
     RetrainConfig,
     RetrainEvent,

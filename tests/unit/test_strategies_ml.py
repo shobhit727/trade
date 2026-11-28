@@ -4,22 +4,22 @@ from decimal import Decimal
 
 import numpy as np
 
-from cryptobot.backtest.data import load_bars
-from cryptobot.ml.features import build_features, features_and_labels, future_returns
-from cryptobot.ml.models.direction import (
+from kestrel.backtest.data import load_bars
+from kestrel.ml.features import build_features, features_and_labels, future_returns
+from kestrel.ml.models.direction import (
     DirectionClassifier,
 )
-from cryptobot.ml.online import DriftConfig, DriftDetector, WalkForwardTrainer
-from cryptobot.strategies.funding_arb import (
+from kestrel.ml.online import DriftConfig, DriftDetector, WalkForwardTrainer
+from kestrel.strategies.funding_arb import (
     FundingArbConfig,
     FundingArbState,
     FundingArbStrategy,
 )
-from cryptobot.strategies.market_making import (
+from kestrel.strategies.market_making import (
     MarketMakingConfig,
     MarketMakingStrategy,
 )
-from cryptobot.strategies.stat_arb import StatArbConfig, StatArbStrategy
+from kestrel.strategies.stat_arb import StatArbConfig, StatArbStrategy
 
 
 def test_market_making_quote_changes_with_inventory():
@@ -68,7 +68,7 @@ def test_stat_arb_walks_history_and_yields_signal_after_warmup():
 
 
 def test_funding_arb_emits_pair_on_funding_signal():
-    from cryptobot.core.events import OrderSide
+    from kestrel.core.events import OrderSide
 
     strat = FundingArbStrategy()
     state = FundingArbState(
@@ -157,7 +157,7 @@ def test_walk_forward_trainer_splits():
 
 
 def test_featureset_to_array_returns_features():
-    from cryptobot.ml.features import FeatureSet
+    from kestrel.ml.features import FeatureSet
 
     feats = np.arange(12, dtype=float).reshape(4, 3)
     fs = FeatureSet(

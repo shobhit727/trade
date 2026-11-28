@@ -1,4 +1,4 @@
-"""Tests for cryptobot.ml.optimizer (Walk-Forward Optimizer)."""
+"""Tests for kestrel.ml.optimizer (Walk-Forward Optimizer)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from cryptobot.ml.optimizer import (
+from kestrel.ml.optimizer import (
     DEFAULT_SEARCH_SPACES,
     ModelSearchSpace,
     OptimizationMetric,
@@ -16,7 +16,7 @@ from cryptobot.ml.optimizer import (
     WalkForwardOptimizer,
     create_optimizer,
 )
-from cryptobot.ml.training import PurgedKFold, TrainingConfig, WalkForwardCV
+from kestrel.ml.training import PurgedKFold, TrainingConfig, WalkForwardCV
 
 
 def _data(n: int = 600, n_features: int = 6) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -308,7 +308,7 @@ def test_optimize_symbol_unknown_search_space_model():
 
 def test_optimize_symbol_optuna_path(monkeypatch):
     """Exercises the real optuna branch with a fake optuna module."""
-    import cryptobot.ml.optimizer as opt_mod
+    import kestrel.ml.optimizer as opt_mod
 
     fake = _FakeOptuna()
     # The real module only defines these names when optuna is importable, so

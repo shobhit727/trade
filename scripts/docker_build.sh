@@ -5,7 +5,7 @@
 set -euo pipefail
 
 TARGET="${1:-production}"
-TAG="${2:-cryptobot:latest}"
+TAG="${2:-kestrel:latest}"
 
 echo "Building Docker image:"
 echo "  Target: $TARGET"

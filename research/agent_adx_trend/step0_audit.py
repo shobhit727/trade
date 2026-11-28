@@ -12,7 +12,7 @@ import harness as H  # noqa: E402
 def main() -> None:
     panel, symbols = H.load_panel()
     print("=" * 78)
-    print("SOURCE SIGNAL AUDIT  (cryptobot/strategies/catalog/adx_trend.py)")
+    print("SOURCE SIGNAL AUDIT  (kestrel/strategies/catalog/adx_trend.py)")
     print("=" * 78)
     for k, v in H.verify_source_signal().items():
         print(f"  {k:<28}{v}")

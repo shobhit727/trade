@@ -20,7 +20,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from common import strategy_signal  # noqa: E402
 
-from cryptobot.strategies.catalog.cross_sectional_strategy import (  # noqa: E402
+from kestrel.strategies.catalog.cross_sectional_strategy import (  # noqa: E402
     CrossSectionalConfig,
     CrossSectionalStrategy,
 )

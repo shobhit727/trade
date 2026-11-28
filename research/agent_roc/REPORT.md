@@ -1,6 +1,6 @@
 # ROC (Rate of Change) Strategy on NSE NIFTY-50 — Validation Report
 
-**Strategy file:** `src/cryptobot/strategies/catalog/rate_of_change.py`
+**Strategy file:** `src/kestrel/strategies/catalog/rate_of_change.py`
 **Class:** `RocStrategy` / `RocConfig(period=10, threshold=0.01, quantity=1)`
 **Assigned agent:** `agent_roc`
 **Protocol:** `research/AGENT_BRIEF.md` (read in full; TRAIN 2016-01-01→2023-12-31,
@@ -114,7 +114,7 @@ latter — confirmed at runtime from `diag['round_trip_bps']` on every single re
 only in the cost-stress table, labelled statutory-only.
 
 **Library parity — the vectorised ROC *is* the catalog ROC.** `s0_data_check.py`
-compares my `roc_panel` against `cryptobot.strategies.indicators.roc` over 96
+compares my `roc_panel` against `kestrel.strategies.indicators.roc` over 96
 (symbol, period, bar-index) probes at periods 10 and 20:
 **`max_abs_err = 1.110e-16`** — float round-off, nothing else.
 
@@ -420,7 +420,7 @@ result that cost one full TRAIN/TEST cycle to establish.
 
 ## 7. Bugs found
 
-Seven. None in `src/nsealgo`, `src/cryptobot`, `GOAL.md` or `reports/`; all in this
+Seven. None in `src/nsealgo`, `src/kestrel`, `GOAL.md` or `reports/`; all in this
 agent's own harness except **BUG-2**, which is a library-level defect that affects other
 agents' scripts in this repo.
 
@@ -447,7 +447,7 @@ already used across this repo — `research/agent_bollinger_bands/01_diagnostics
 `research/agent_flag_pattern/s2_test.py:126`,
 `research/agent_correlation_gate/v06_rank_mismatch.py:31`,
 `research/agent_macd/run.py:334` and more. **Any of those scripts will fail the moment
-someone runs it under this venv.** `src/nsealgo` and `src/cryptobot` do **not** use the
+someone runs it under this venv.** `src/nsealgo` and `src/kestrel` do **not** use the
 pattern, so production is unaffected.
 
 *Workaround applied here:* stack to `Series` first (`frame.stack()`), then build the

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from cryptobot.strategies.trend_following import (
+from kestrel.strategies.trend_following import (
     TrendFollowingConfig,
     TrendFollowingStrategy,
     _TrendState,

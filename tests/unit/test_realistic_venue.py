@@ -4,8 +4,8 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
-from cryptobot.execution.venue.realistic import (
+from kestrel.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
+from kestrel.execution.venue.realistic import (
     AdverseSelectionConfig,
     OrderBookSide,
     QueueModelConfig,
@@ -51,7 +51,7 @@ async def test_market_order_fills_against_book():
 @pytest.mark.asyncio
 async def test_limit_order_fills_at_limit_price_not_slippage(monkeypatch):
     venue = _venue()
-    monkeypatch.setattr("cryptobot.execution.venue.realistic.random.random", lambda: 0.0)
+    monkeypatch.setattr("kestrel.execution.venue.realistic.random.random", lambda: 0.0)
     mark = venue.book_sim.get_mid_price("BTCUSDT")
     limit_price = mark - Decimal("50")  # well inside the book
     order = _order(type_=OrderType.LIMIT, price=str(limit_price))
@@ -74,7 +74,7 @@ async def test_market_order_fee_uses_taker_rate():
 @pytest.mark.asyncio
 async def test_partial_fill_quantity_is_ratio_based(monkeypatch):
     venue = _venue(queue_model=QueueModelConfig(enabled=True, min_fill_ratio=0.5, max_queue_position=10))
-    monkeypatch.setattr("cryptobot.execution.venue.realistic.random.random", lambda: 0.0)
+    monkeypatch.setattr("kestrel.execution.venue.realistic.random.random", lambda: 0.0)
     order = _order(type_=OrderType.LIMIT, qty="10", price="64000")
     await venue.submit_order(order)
     # With queue position 0 but a ratio model, the filled qty is a fraction of qty

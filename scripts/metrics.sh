@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# View Prometheus metrics from cryptobot
+# View Prometheus metrics from kestrel
 # Usage: ./scripts/metrics.sh [host] [port]
 
 set -euo pipefail

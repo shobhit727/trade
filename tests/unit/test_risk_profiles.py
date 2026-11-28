@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.profiles import (
+from kestrel.core.profiles import (
     AGGRESSIVE,
     REALISTIC,
     get_profile,
@@ -48,7 +48,7 @@ def test_unknown_vol_is_defensive_not_greedy():
 def test_liq_distance_guard_clamps():
     # floor 25% => leverage cap 4x; aggressive max is 3x so untouched,
     # but a hypothetical profile with higher cap must clamp to 4x
-    from cryptobot.core.profiles import RiskProfile
+    from kestrel.core.profiles import RiskProfile
 
     wild = RiskProfile("wild", max_leverage=Decimal("10"), target_annual_vol=5.0,
                        min_vol_for_leverage=0.1, min_liq_distance=0.25,

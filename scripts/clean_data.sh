@@ -9,7 +9,7 @@ OUTPUT="${2:-${INPUT%.csv}_clean.csv}"
 
 echo "Cleaning data: $INPUT -> $OUTPUT"
 python3 -c "
-from cryptobot.data.cleaning import DataCleaner
+from kestrel.data.cleaning import DataCleaner
 import pandas as pd
 
 df = pd.read_csv('$INPUT')

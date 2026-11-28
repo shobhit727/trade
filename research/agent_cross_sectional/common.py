@@ -1,6 +1,6 @@
 """Core library for the `cross_sectional_strategy` agent.
 
-The catalog strategy (src/cryptobot/strategies/catalog/cross_sectional_strategy.py):
+The catalog strategy (src/kestrel/strategies/catalog/cross_sectional_strategy.py):
 
     m = roc(closes, period)                      # = close[t]/close[t-period] - 1
     return 1 if m > thr else (-1 if m < -thr else 0)

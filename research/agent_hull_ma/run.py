@@ -66,7 +66,7 @@ def wma_panel(x: pd.DataFrame, period: int) -> pd.DataFrame:
 
 
 def hull_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
-    """Vectorised exact equivalent of cryptobot.strategies.indicators.hull."""
+    """Vectorised exact equivalent of kestrel.strategies.indicators.hull."""
     half = max(1, period // 2)
     sqrt_p = max(1, int(round(period**0.5)))
     # Library term order: 2*WMA(period) - WMA(half). Textbooks use the reverse.

@@ -6,7 +6,7 @@ import numpy as np
 
 def test_funding_arb_deep(tmp_path: Path):
     try:
-        from cryptobot.strategies.funding_arb import FundingArbStrategy, FundingArbState
+        from kestrel.strategies.funding_arb import FundingArbStrategy, FundingArbState
         strat = FundingArbStrategy()
         # funding high -> should emit pair
         state = FundingArbState(spot_price=Decimal("50000"), perp_price=Decimal("50500"), funding_rate=0.001, next_funding_seconds=100)
@@ -25,7 +25,7 @@ def test_funding_arb_deep(tmp_path: Path):
 
 def test_stat_arb_deep(tmp_path: Path):
     try:
-        from cryptobot.strategies.stat_arb import StatArbStrategy
+        from kestrel.strategies.stat_arb import StatArbStrategy
         strat = StatArbStrategy()
         # feed two symbols with cointegrated prices
         for i in range(100):

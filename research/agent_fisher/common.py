@@ -35,7 +35,7 @@ def load() -> tuple[pd.DataFrame, list[str]]:
 
 
 def fisher_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
-    """Vectorised equivalent of ``cryptobot.strategies.indicators.fisher_transform``.
+    """Vectorised equivalent of ``kestrel.strategies.indicators.fisher_transform``.
 
     Mirrors the scalar implementation exactly, including the ``hi == lo -> 0.0``
     short-circuit and the NaN warm-up (the scalar returns NaN when

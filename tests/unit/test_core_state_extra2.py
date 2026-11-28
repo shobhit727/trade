@@ -5,8 +5,8 @@ from decimal import Decimal
 from datetime import datetime, timezone
 
 def test_state_extra2(tmp_path: Path):
-    from cryptobot.core.state import StateManager, Position, Order
-    from cryptobot.core.events import OrderSide, OrderStatus, OrderType, PositionSide
+    from kestrel.core.state import StateManager, Position, Order
+    from kestrel.core.events import OrderSide, OrderStatus, OrderType, PositionSide
     sm = StateManager()
     sm._positions.clear()
     sm._orders.clear()

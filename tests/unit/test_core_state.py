@@ -3,7 +3,7 @@ from __future__ import annotations
 from decimal import Decimal
 from pathlib import Path
 
-from cryptobot.core.state import AccountState, Position, StateManager
+from kestrel.core.state import AccountState, Position, StateManager
 
 
 def test_state_manager_singleton():
@@ -14,7 +14,7 @@ def test_state_manager_singleton():
 
 
 def test_order_to_dict_contains_canonical_fields():
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
+    from kestrel.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
 
     order = OrderEvent(
         order_id="o1", symbol="BTCUSDT", side=OrderSide.BUY, type=OrderType.LIMIT,
@@ -29,7 +29,7 @@ def test_order_to_dict_contains_canonical_fields():
 
 
 def test_position_to_event_roundtrip():
-    from cryptobot.core.events import PositionSide
+    from kestrel.core.events import PositionSide
 
     pos = Position(symbol="BTCUSDT", side=PositionSide.LONG, quantity=Decimal("0.5"), entry_price=Decimal("100"))
     ev = pos.to_event()
@@ -50,7 +50,7 @@ def test_account_state_to_event_uses_pnl_event():
 
 
 def test_state_manager_methods_safe_when_sqlite_missing(tmp_path: Path, monkeypatch):
-    monkeypatch.setattr("cryptobot.core.state.sqlite3", None)
+    monkeypatch.setattr("kestrel.core.state.sqlite3", None)
     StateManager._instance = None
     sm = StateManager()
     sm.reset_daily_pnl()
@@ -60,11 +60,11 @@ def test_state_manager_methods_safe_when_sqlite_missing(tmp_path: Path, monkeypa
 
 
 def test_save_order_in_memory_path(monkeypatch, tmp_path: Path):
-    monkeypatch.setattr("cryptobot.core.state.sqlite3", None)
+    monkeypatch.setattr("kestrel.core.state.sqlite3", None)
     StateManager._instance = None
     sm = StateManager()
-    from cryptobot.core.events import OrderSide, OrderStatus, OrderType
-    from cryptobot.core.state import Order
+    from kestrel.core.events import OrderSide, OrderStatus, OrderType
+    from kestrel.core.state import Order
 
     order = Order(
         order_id="o2", symbol="BTCUSDT", side=OrderSide.BUY, type=OrderType.LIMIT,
@@ -80,8 +80,8 @@ def test_save_order_persists_to_sqlite(tmp_path: Path):
     ``order.created_at`` and carries the correct number of columns (19)."""
     import sqlite3
 
-    from cryptobot.core.events import OrderSide, OrderStatus, OrderType
-    from cryptobot.core.state import Order
+    from kestrel.core.events import OrderSide, OrderStatus, OrderType
+    from kestrel.core.state import Order
 
     db_file = tmp_path / "state.db"
 
@@ -107,7 +107,7 @@ def test_save_order_persists_to_sqlite(tmp_path: Path):
 
 
 def test_position_serialization():
-    from cryptobot.core.events import PositionSide
+    from kestrel.core.events import PositionSide
 
     pos = Position(symbol="ETHUSDT", side=PositionSide.SHORT, quantity=Decimal("2"), entry_price=Decimal("1500"))
     d = pos.to_dict()

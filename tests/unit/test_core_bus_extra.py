@@ -2,8 +2,8 @@
 
 from pathlib import Path
 import asyncio
-from cryptobot.core.bus import EventBus
-from cryptobot.core.events import Event, EventType
+from kestrel.core.bus import EventBus
+from kestrel.core.events import Event, EventType
 
 def test_bus_extra(tmp_path: Path):
     async def _run():

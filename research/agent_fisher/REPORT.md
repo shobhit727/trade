@@ -1,7 +1,7 @@
 # Agent Report — `fisher_transform`
 
 **Assigned strategy:** `fisher_transform`
-**Source:** `src/cryptobot/strategies/catalog/fisher_transform.py`
+**Source:** `src/kestrel/strategies/catalog/fisher_transform.py`
 **Agent:** `agent_fisher`
 **Status:** IN PROGRESS (this header was written before any backtest was run)
 
@@ -13,7 +13,7 @@
 indicator** that returns `-1 / 0 / +1`. It is *not* crypto-specific: it uses only the
 close series. It has NSE meaning.
 
-Core indicator (`src/cryptobot/strategies/indicators.py:327`):
+Core indicator (`src/kestrel/strategies/indicators.py:327`):
 
 ```python
 def fisher_transform(closes, period=10):
@@ -140,7 +140,7 @@ monthly rebalance. Nothing here was tuned.
 ### 6.0 Harness verification (before any performance claim)
 
 `research/agent_fisher/verify_fisher.py` proves the vectorised Fisher panel is
-**bit-exact** against `cryptobot.strategies.indicators.fisher_transform` over 900 bars
+**bit-exact** against `kestrel.strategies.indicators.fisher_transform` over 900 bars
 for periods 5/10/20, including the flat-window (`hi == lo -> 0.0`) branch and the
 NaN warm-up; and that the derived `+1/-1/0` panel reproduces `FisherStrategy.signal`
 bar-for-bar. Flat stretches are injected to exercise the degenerate branch.
@@ -556,7 +556,7 @@ this indicator whose failure would be genuinely informative rather than obvious.
 
 | requirement | status |
 |---|---|
-| Strategy declared as assigned | ✅ `fisher_transform`, `src/cryptobot/strategies/catalog/fisher_transform.py` |
+| Strategy declared as assigned | ✅ `fisher_transform`, `src/kestrel/strategies/catalog/fisher_transform.py` |
 | Data loaded via `load_universe`, nothing downloaded | ✅ 48 symbols × 4629 bars, 2008-01-01 → 2026-10-01 |
 | Survivorship bias disclosed | ✅ §2 |
 | Costs mandatory, correct number used | ✅ All headline numbers net of **21.92 bps** (the `run_backtest` rate). 11.92 appears only where `CostModel` is called directly and is labelled as such. |
@@ -618,18 +618,18 @@ most, retest it once as a low-turnover market-level exposure throttle.
 
 ## 16. Additional harness observation (not a bug in the results, but worth flagging)
 
-**Importing `cryptobot.strategies.indicators` has a filesystem side effect: it creates a
-40 KB `cryptobot.db` in the current working directory.**
+**Importing `kestrel.strategies.indicators` has a filesystem side effect: it creates a
+40 KB `kestrel.db` in the current working directory.**
 
 Verified in a clean empty directory:
 
 ```bash
-$ cd /tmp/empty && python -c "import cryptobot.strategies.indicators"
+$ cd /tmp/empty && python -c "import kestrel.strategies.indicators"
 $ ls -la
--rw-r--r-- 1 user user 40960 ... cryptobot.db      # created by the import
+-rw-r--r-- 1 user user 40960 ... kestrel.db      # created by the import
 ```
 
-Harmless here (`*.db` is gitignored), but it means any agent that imports a cryptobot
+Harmless here (`*.db` is gitignored), but it means any agent that imports a kestrel
 indicator from a research/working directory will leave a stray SQLite file behind, and
 it makes the working directory non-reproducible-by-inspection. Not investigated further
 — out of scope for this assignment, and I did not modify `src/**` to fix it.

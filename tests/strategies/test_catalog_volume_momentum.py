@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.volume_momentum_strategy import VolumeMomentumStrategy
+from kestrel.strategies.catalog.volume_momentum_strategy import VolumeMomentumStrategy
 
 
 def _series(up: bool):

@@ -21,7 +21,7 @@ Funding-arb round-trip (spot taker + perp maker, 2 opens + 2 closes): **~18.6 bp
 
 - `SimulatedVenue` now supports maker/taker commission split (`maker_commission_bps`):
   LIMIT fills = maker rate + no slippage; MARKET = taker rate + slippage.
-- Funding-arb has a dedicated runner: `src/cryptobot/backtest/funding_sim.py`
+- Funding-arb has a dedicated runner: `src/kestrel/backtest/funding_sim.py`
   (real 8h funding timestamps, two legs, basis entry/exit, 4-fill fees).
   Validated to match the prototype exactly. Unit tests in
   `tests/unit/test_funding_sim.py`.
@@ -96,12 +96,12 @@ noise after real fees on real data.
 
 ## Phase 3 — Paper Harness (LIVE)
 
-`src/cryptobot/live/paper_harness.py` — `FundingPaperHarness` runs on live public data
+`src/kestrel/live/paper_harness.py` — `FundingPaperHarness` runs on live public data
 (no API keys): spot bookTicker WS (combined `/stream`) + perp `premiumIndex`
 (mark + lastFundingRate) via REST-poll fallback (`--poll-fapi`) because the
 futures WS (`wss://fstream.binance.com`) is network-blocked in this environment.
 - Gates on position state; accumulates carry at 8h cadence; appends to CSV log.
-- CLI: `python -m cryptobot.cli.main paper-funder --symbols BTCUSDT,ETHUSDT --hours 6 --poll-fapi`
+- CLI: `python -m kestrel.cli.main paper-funder --symbols BTCUSDT,ETHUSDT --hours 6 --poll-fapi`
 - Unit tests: `tests/unit/test_live_paper_harness.py` (8 tests). Two live bugs
   fixed during smoke: combined-stream messages arrive as aiohttp `WSMessage`
   (must read `.data`); `--symbols` comma-split.
@@ -183,7 +183,7 @@ the standalone and engine paths: **edge concentrates in the bull-regime basis
 and is ~quiet since 2024** (2025 +2.3%/yr on a 10k base, 2026 quiet).
 
 Tooling now available:
-- CLI: `python -m cryptobot.cli.main carry --spot spot_1h.csv --perp perp_8h.csv
+- CLI: `python -m kestrel.cli.main carry --spot spot_1h.csv --perp perp_8h.csv
   --funding funding.csv --json` (auto-aligns spot 1h → perp 8h close instants).
 - Script: `tools/run_carry_real.py` (same pipeline + per-year breakdown;
   defaults to `/tmp/opencode/spot_BTCUSDT_1h.csv`, `perp_BTCUSDT_8h.csv`,
@@ -232,7 +232,7 @@ thin evidence — treat as "promising regime-fit momentum", not proven alpha. Th
 
 **Recommended starting configuration** (paper-trade before capital):
 ```
-python -m cryptobot.cli.main backtest --strategy dual_ma --bars 1000000 --json  # synthetic sanity
+python -m kestrel.cli.main backtest --strategy dual_ma --bars 1000000 --json  # synthetic sanity
 # programmatic: make_strategy("dual_ma", fast=10, slow=50) over 1d CSV via run_backtest(risk_fraction=1.0)
 ```
 

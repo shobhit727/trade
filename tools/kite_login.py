@@ -42,7 +42,7 @@ def main() -> int:
         return 1
 
     sys.path.insert(0, "src")
-    from cryptobot.execution.venue.kite_venue import KiteSession
+    from kestrel.execution.venue.kite_venue import KiteSession
 
     session = KiteSession(api_key=api_key,
                           api_secret=os.environ.get("KITE_API_SECRET", ""))

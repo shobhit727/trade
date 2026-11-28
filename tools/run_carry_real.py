@@ -24,10 +24,10 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 
-from cryptobot.backtest.carry import align_spot_to_perp, run_carry
-from cryptobot.backtest.funding import CsvFundingProvider
-from cryptobot.backtest.runner import OhlcvBar
-from cryptobot.strategies.funding_arb import FundingArbConfig, FundingArbStrategy
+from kestrel.backtest.carry import align_spot_to_perp, run_carry
+from kestrel.backtest.funding import CsvFundingProvider
+from kestrel.backtest.runner import OhlcvBar
+from kestrel.strategies.funding_arb import FundingArbConfig, FundingArbStrategy
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger("run_carry_real")

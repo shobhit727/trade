@@ -5,10 +5,10 @@
 
 ## Configuration
 
-`cryptobot.config.settings` → `cryptobot.config.Settings` (Pydantic v2 BaseSettings).
+`kestrel.config.settings` → `kestrel.config.Settings` (Pydantic v2 BaseSettings).
 
 ```python
-from cryptobot.config import settings, get_settings, Settings
+from kestrel.config import settings, get_settings, Settings
 
 Settings.from_yaml_safe("configs/base.yaml")   # preferred (uses _flatten_yaml)
 Settings.from_yaml("configs/base.yaml")        # legacy direct spread
@@ -30,28 +30,28 @@ Settings.from_yaml("configs/base.yaml")        # legacy direct spread
 
 ## Core
 
-`cryptobot.core.events` re-exports: `Event`, `EventType`, `SignalEvent`, `OrderEvent`, `SignalSide`, `SignalStrength`, `OrderSide`, `OrderType`, `OrderStatus`, `TimeInForce`, `PositionSide`, `TickerEvent`, `OrderBookEvent`, `TradeEvent`, `KlineEvent`, `FundingRateEvent`, `PositionEvent`, `PnLEvent`, `RiskEvent`, `KillSwitchEvent`, `HeartbeatEvent`, `ErrorEvent`, `create_event`.
+`kestrel.core.events` re-exports: `Event`, `EventType`, `SignalEvent`, `OrderEvent`, `SignalSide`, `SignalStrength`, `OrderSide`, `OrderType`, `OrderStatus`, `TimeInForce`, `PositionSide`, `TickerEvent`, `OrderBookEvent`, `TradeEvent`, `KlineEvent`, `FundingRateEvent`, `PositionEvent`, `PnLEvent`, `RiskEvent`, `KillSwitchEvent`, `HeartbeatEvent`, `ErrorEvent`, `create_event`.
 
-`cryptobot.core.state`: `StateManager`, `Order`, `Position`, `AccountState`, `state_manager`. DB path resolves to `/app/data/cryptobot.db` when that mount exists (B069).
+`kestrel.core.state`: `StateManager`, `Order`, `Position`, `AccountState`, `state_manager`. DB path resolves to `/app/data/kestrel.db` when that mount exists (B069).
 
-`cryptobot.core.bus`: `EventBus`, `EventBusMode`, `Subscription`, `get_event_bus`, `init_event_bus`, `close_event_bus`. `publish_batch` dispatches atomically under single lock (B045).
+`kestrel.core.bus`: `EventBus`, `EventBusMode`, `Subscription`, `get_event_bus`, `init_event_bus`, `close_event_bus`. `publish_batch` dispatches atomically under single lock (B045).
 
-`cryptobot.core.clock`: `Clock`, `ClockMode`, `ClockConfig`, `RealtimeClock`, `SimulatedClock`, `AcceleratedClock`, `ClockFactory`, `LiveClock`, `BacktestClock`, `get_clock`, `set_clock`, `init_clock`.
+`kestrel.core.clock`: `Clock`, `ClockMode`, `ClockConfig`, `RealtimeClock`, `SimulatedClock`, `AcceleratedClock`, `ClockFactory`, `LiveClock`, `BacktestClock`, `get_clock`, `set_clock`, `init_clock`.
 
-`cryptobot.core.portfolio`: `PortfolioManager`, `PortfolioMode`, `StrategyAllocation`, `PortfolioState`, `PositionMetrics`, `get_portfolio_manager`, `init_portfolio_manager`. `update_equity` auto-resets daily PnL on UTC day boundary (B034).
+`kestrel.core.portfolio`: `PortfolioManager`, `PortfolioMode`, `StrategyAllocation`, `PortfolioState`, `PositionMetrics`, `get_portfolio_manager`, `init_portfolio_manager`. `update_equity` auto-resets daily PnL on UTC day boundary (B034).
 
 ## Data
 
-`cryptobot.data` re-exports: `DataSourceConfig`, `DataIngestion`, `BinanceDataIngestion`, `DataIngestionManager`, `get_ingestion_manager`, `OHLCV`, `Tick`, `TradeData`, `StorageConfig`, `StorageBackend`, `TimescaleDBStorage`, `TimescaleStorage`, `ParquetStorage`, `ParquetDataFrameStorage`, `HybridStorage`, `get_storage`, `init_storage`, `shutdown_storage`, `DataQualityIssue`, `QualityReport`, `DataCleaner`, `clean_klines`, `clean_tickers`, `clean_trades`, `validate_ohlcv`, `detect_outliers_zscore`, `fill_missing_bars`.
+`kestrel.data` re-exports: `DataSourceConfig`, `DataIngestion`, `BinanceDataIngestion`, `DataIngestionManager`, `get_ingestion_manager`, `OHLCV`, `Tick`, `TradeData`, `StorageConfig`, `StorageBackend`, `TimescaleDBStorage`, `TimescaleStorage`, `ParquetStorage`, `ParquetDataFrameStorage`, `HybridStorage`, `get_storage`, `init_storage`, `shutdown_storage`, `DataQualityIssue`, `QualityReport`, `DataCleaner`, `clean_klines`, `clean_tickers`, `clean_trades`, `validate_ohlcv`, `detect_outliers_zscore`, `fill_missing_bars`.
 
-`cryptobot.data.features` (re-export of `cryptobot.ml.features`): `build_features`, `future_returns`, `compute_returns`, `compute_rsi`, `compute_macd`, `compute_atr_ratio`, `compute_bollinger`, `compute_log_volume`.
+`kestrel.data.features` (re-export of `kestrel.ml.features`): `build_features`, `future_returns`, `compute_returns`, `compute_rsi`, `compute_macd`, `compute_atr_ratio`, `compute_bollinger`, `compute_log_volume`.
 
 ## Strategies
 
-`cryptobot.strategies`: all six concrete strategies + configs.
+`kestrel.strategies`: all six concrete strategies + configs.
 
 ```python
-from cryptobot.strategies import (
+from kestrel.strategies import (
     BaseStrategy, StrategyRegistry, registry,
     MeanReversionStrategy, MeanReversionConfig,
     TrendFollowingStrategy, TrendFollowingConfig,
@@ -62,21 +62,21 @@ from cryptobot.strategies import (
 )
 ```
 
-`cryptobot.strategies.registry`: `load_strategies_from_config(strategies_cfg, enabled_names=None)` — auto-instantiates enabled strategies by name. Internal `_STRATEGY_REGISTRY_MAP` maps name → `(class, config_class)`.
+`kestrel.strategies.registry`: `load_strategies_from_config(strategies_cfg, enabled_names=None)` — auto-instantiates enabled strategies by name. Internal `_STRATEGY_REGISTRY_MAP` maps name → `(class, config_class)`.
 
 ## Risk
 
-`cryptobot.risk`: `KillSwitch`, `RiskCheckResult`, `RiskLimits`, `RiskManager`, `fixed_fraction_size`, `get_risk_manager`, `kelly_size`, `max_abs_correlation`, `volatility_target_size`.
+`kestrel.risk`: `KillSwitch`, `RiskCheckResult`, `RiskLimits`, `RiskManager`, `fixed_fraction_size`, `get_risk_manager`, `kelly_size`, `max_abs_correlation`, `volatility_target_size`.
 
 ## Execution
 
-`cryptobot.execution`: `ExecutionEngine`, `SimulatedVenue`, `Venue`, `build_venue`, `get_execution_engine`, plus `pov_quantity`, `twap_slices`, `vwap_slices`, `vwap_schedule`, `slicer_for`, `implementation_shortfall`, `iceberg`, `liquidity_seek`, `arrival_price`.
+`kestrel.execution`: `ExecutionEngine`, `SimulatedVenue`, `Venue`, `build_venue`, `get_execution_engine`, plus `pov_quantity`, `twap_slices`, `vwap_slices`, `vwap_schedule`, `slicer_for`, `implementation_shortfall`, `iceberg`, `liquidity_seek`, `arrival_price`.
 
-`cryptobot.execution.router`: `SmartOrderRouter`, `RankByPrice`, `RankByLatency`, `route` method (best venue or split).
+`kestrel.execution.router`: `SmartOrderRouter`, `RankByPrice`, `RankByLatency`, `route` method (best venue or split).
 
-`cryptobot.execution.adverse_selection`: `AdverseSelectionGuard`, `QueuePosition`, `TopOfBook`, `attach_to_engine`.
+`kestrel.execution.adverse_selection`: `AdverseSelectionGuard`, `QueuePosition`, `TopOfBook`, `attach_to_engine`.
 
-`cryptobot.execution.venue.binance`: `BinanceVenue` (ccxt.async_support; sandbox, retries, guards).
+`kestrel.execution.venue.binance`: `BinanceVenue` (ccxt.async_support; sandbox, retries, guards).
 
 ## Backtest
 
@@ -89,7 +89,7 @@ Public classes: `BacktestEngine`, `BacktestResult`, `TradeRecord`, `FillSimulato
 
 ## Monitoring
 
-`cryptobot.monitoring` re-exports a large Prometheus surface: counters, gauges, histograms (system, order, position, risk, market data, execution, strategy, ML, connection, errors). Also `MetricsCollector`, `MetricsContext`, `timed`, `record_*` helpers, `get_metrics`, `get_metrics_text`. `total_pnl` is a `Gauge`.
+`kestrel.monitoring` re-exports a large Prometheus surface: counters, gauges, histograms (system, order, position, risk, market data, execution, strategy, ML, connection, errors). Also `MetricsCollector`, `MetricsContext`, `timed`, `record_*` helpers, `get_metrics`, `get_metrics_text`. `total_pnl` is a `Gauge`.
 
 Alerting: `Alert`, `AlertSeverity`, `AlertCategory`, `AlertRule`, `AlertManager`, `NotificationChannel`, `TelegramChannel`, `DiscordChannel`, `EmailChannel`, `PagerDutyChannel`, `get_alert_manager`, `init_alerting` (no-op when no channels), `shutdown_alerting`, `alert`, `alert_critical`, `alert_emergency`, `resolve_alert`.
 
@@ -99,15 +99,15 @@ Dashboard: `create_pnl_dashboard`, `create_risk_dashboard`, `create_system_dashb
 
 ## ML
 
-`cryptobot.ml`: `build_features`, `future_returns`, `compute_returns`, `compute_rsi`, `compute_macd`, `compute_atr_ratio`, `compute_bollinger`, `compute_log_volume`, `DirectionClassifier`, `DirectionConfig`, `WalkForwardTrainer`, `DriftDetector`.
+`kestrel.ml`: `build_features`, `future_returns`, `compute_returns`, `compute_rsi`, `compute_macd`, `compute_atr_ratio`, `compute_bollinger`, `compute_log_volume`, `DirectionClassifier`, `DirectionConfig`, `WalkForwardTrainer`, `DriftDetector`.
 
 ## CLI
 
-`cryptobot.cli.main`: `main(argv)`. Subcommands: `validate`, `paper`, `bot`, `serve`. Each has real wiring (no print-and-exit placeholders). `serve` starts `utils.health_server.HealthServer`.
+`kestrel.cli.main`: `main(argv)`. Subcommands: `validate`, `paper`, `bot`, `serve`. Each has real wiring (no print-and-exit placeholders). `serve` starts `utils.health_server.HealthServer`.
 
 ## Utils
 
-`cryptobot.utils`: `get_logger`, `setup_logging`, `configure_logging_from_settings`, `LoggerMixin`, `get_correlation_id`, `set_correlation_id`, `clear_correlation_id`, `set_strategy_context`, `set_symbol_context`, `clear_context`, `ContextFilter`, `retry`, `timeout_decorator`, `circuit_breaker`, `CircuitBreaker`, `CircuitBreakerOpenError`, `Candle`, `OrderBookLevel`, `OrderBook`, `Trade`, `TickData`, `OHLCVBar`, `PerformanceMetrics`, `HealthServer`, `start_health_server`, `stop_health_server`.
+`kestrel.utils`: `get_logger`, `setup_logging`, `configure_logging_from_settings`, `LoggerMixin`, `get_correlation_id`, `set_correlation_id`, `clear_correlation_id`, `set_strategy_context`, `set_symbol_context`, `clear_context`, `ContextFilter`, `retry`, `timeout_decorator`, `circuit_breaker`, `CircuitBreaker`, `CircuitBreakerOpenError`, `Candle`, `OrderBookLevel`, `OrderBook`, `Trade`, `TickData`, `OHLCVBar`, `PerformanceMetrics`, `HealthServer`, `start_health_server`, `stop_health_server`.
 
 ## Confidence
 

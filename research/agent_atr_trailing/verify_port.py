@@ -27,12 +27,12 @@ sys.path.insert(0, str(HERE.parents[1] / "src"))
 
 from common import atr_trailing_signal, load_ohlc, true_range  # noqa: E402
 
-from cryptobot.strategies.catalog.atr_trailing_stop import (  # noqa: E402
+from kestrel.strategies.catalog.atr_trailing_stop import (  # noqa: E402
     AtrTrailingConfig,
     AtrTrailingStrategy,
 )
-from cryptobot.strategies.indicators import atr as cat_atr  # noqa: E402
-from cryptobot.strategies.indicators import sma as cat_sma  # noqa: E402
+from kestrel.strategies.indicators import atr as cat_atr  # noqa: E402
+from kestrel.strategies.indicators import sma as cat_sma  # noqa: E402
 
 # Symbols spanning the TEST window plus a long TRAIN tail.
 SYMBOLS = ["reliance", "tcs", "hdfcbank", "infy", "titan", "sunpharma", "icicibank"]

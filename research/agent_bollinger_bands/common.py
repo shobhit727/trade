@@ -1,7 +1,7 @@
 """Shared helpers for the bollinger_bands NSE study.
 
 Signal is a faithful port of the catalog strategy
-`src/cryptobot/strategies/catalog/bollinger_bands.py`:
+`src/kestrel/strategies/catalog/bollinger_bands.py`:
 
     sig = bollinger_position(closes, period, n_std)      # (last - mean) / (n_std*sd)
     +1 (long)  if sig < -entry                          # close below lower band
@@ -51,7 +51,7 @@ def load_panel() -> pd.DataFrame:
 
 
 def bollinger_position(panel: pd.DataFrame, period: int, n_std: float) -> pd.DataFrame:
-    """Exact vectorised port of ``cryptobot.strategies.indicators.bollinger_position``.
+    """Exact vectorised port of ``kestrel.strategies.indicators.bollinger_position``.
 
     ddof=0 to match ``np.std`` default. Window includes day t (same as the catalog
     implementation, which slices ``closes[-period:]`` and reads ``a[-1]``), so the

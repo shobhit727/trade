@@ -4,8 +4,8 @@ from typing import Any
 
 import pytest
 
-from cryptobot.core.events import Event, OrderEvent
-from cryptobot.strategies.base import (
+from kestrel.core.events import Event, OrderEvent
+from kestrel.strategies.base import (
     BaseStrategy,
     MeanReversionStrategyPlaceholder,
     StrategyRegistry,
@@ -69,11 +69,11 @@ def test_registry_get_all_active_strategies():
 # --- MeanReversionStrategyPlaceholder -------------------------------------
 
 def test_mr_placeholder_initialize(monkeypatch):
-    import cryptobot.utils.decorators as dec
+    import kestrel.utils.decorators as dec
     # Patch the timeout decorator to a no-op (avoid 0.5s timing flakiness)
     monkeypatch.setattr(dec, "timeout_decorator", lambda timeout: lambda f: f)
     monkeypatch.setattr(
-        "cryptobot.strategies.base.timeout_decorator",
+        "kestrel.strategies.base.timeout_decorator",
         lambda timeout: lambda f: f,
     )
     import asyncio

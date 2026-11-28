@@ -2,7 +2,7 @@
 
 Three properties must hold before any backtest number means anything:
 
-  1. EXACTNESS  — our vectorised panel equals `cryptobot.strategies.indicators.dema`
+  1. EXACTNESS  — our vectorised panel equals `kestrel.strategies.indicators.dema`
                   applied to the same (NaN-trimmed) history, to ~1e-9.
   2. NO LOOKAHEAD — the value at date t equals the value the strategy would compute
                   from a history truncated at t.
@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dema_lib import _ema_series, _indicator_input, dema_panel  # noqa: E402
 
-from cryptobot.strategies.indicators import dema as ref_dema  # noqa: E402
+from kestrel.strategies.indicators import dema as ref_dema  # noqa: E402
 from nsealgo.data.loader import load_universe  # noqa: E402
 
 N_PROBE_BARS = 20
@@ -43,7 +43,7 @@ def main() -> None:
     ok = True
     n_compared = 0
 
-    print("--- 1. EXACTNESS vs cryptobot.strategies.indicators.dema ---")
+    print("--- 1. EXACTNESS vs kestrel.strategies.indicators.dema ---")
     for period in PERIODS:
         dp = dema_panel(panel, period)
         worst = 0.0

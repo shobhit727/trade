@@ -5,8 +5,8 @@
 
 ## What exists
 
-- `src/cryptobot/core/state.py` defines SQLite tables inline; DB path resolves to `/app/data/cryptobot.db` when that mount exists (B069), else cwd.
-- `src/cryptobot/data/storage.py` defines TimescaleDB and Parquet backends.
+- `src/kestrel/core/state.py` defines SQLite tables inline; DB path resolves to `/app/data/kestrel.db` when that mount exists (B069), else cwd.
+- `src/kestrel/data/storage.py` defines TimescaleDB and Parquet backends.
 - `migrations/001_extension.sql` (TimescaleDB extension bootstrap) and `migrations/002_hypertables.sql` (hypertable DDL) are present.
 - `docker-compose.yml` mounts `./migrations` into `timescaledb` at `/docker-entrypoint-initdb.d`.
 
@@ -90,7 +90,7 @@ If `_sqlite3` is unavailable, `StateManager` does not call `_init_db()` and emit
 
 ## TimescaleDB / Parquet (planned + partially implemented)
 
-`src/cryptobot/data/storage.py` declares `TimescaleDBStorage`, `ParquetStorage`, and `HybridStorage` with async write/read methods. Code paths require `asyncpg` and `pyarrow`. Not exercised by smoke tests; integration tests pending.
+`src/kestrel/data/storage.py` declares `TimescaleDBStorage`, `ParquetStorage`, and `HybridStorage` with async write/read methods. Code paths require `asyncpg` and `pyarrow`. Not exercised by smoke tests; integration tests pending.
 
 ## Parquet row shape (sketched in code)
 

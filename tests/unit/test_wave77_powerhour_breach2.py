@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 def test_powerhour_breach2(tmp_path: Path):
-    from cryptobot.live.nse_powerhour import PowerHourTrader, PowerHourState, fetch_bars, _svg_chart, pick_power_hour
+    from kestrel.live.nse_powerhour import PowerHourTrader, PowerHourState, fetch_bars, _svg_chart, pick_power_hour
     tem = tmp_path / "tem" / "ph_breach2.json"
     tem.parent.mkdir(parents=True, exist_ok=True)
     # test _svg_chart
@@ -39,7 +39,7 @@ def test_powerhour_breach2(tmp_path: Path):
     # trigger breaker via exit_phase with mocked bars that cause loss
     def fake_bars2(sym):
         return [{"ts": int(base.timestamp()*1000), "date": "2024-01-01", "mod": 15*60+16, "open": 100, "high": 101, "low": 99, "close": 50, "volume": 1000} for _ in range(25)]
-    with patch("cryptobot.live.nse_powerhour.fetch_bars", side_effect=fake_bars2):
+    with patch("kestrel.live.nse_powerhour.fetch_bars", side_effect=fake_bars2):
         trader.state.breaker_tripped = False
         trader.exit_phase()
         # may trip breaker

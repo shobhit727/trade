@@ -5,7 +5,7 @@ from decimal import Decimal
 
 def test_orderbook_extra(tmp_path: Path):
     try:
-        from cryptobot.orderbook.manager import OrderBookManager
+        from kestrel.orderbook.manager import OrderBookManager
         mgr = OrderBookManager(symbols=["BTCUSDT"])
         # simulate update
         try:
@@ -23,7 +23,7 @@ def test_orderbook_extra(tmp_path: Path):
 
 def test_orderbook_empty(tmp_path: Path):
     try:
-        from cryptobot.orderbook.manager import OrderBookManager
+        from kestrel.orderbook.manager import OrderBookManager
         mgr = OrderBookManager(symbols=[])
         assert mgr is not None
         tem = tmp_path / "tem" / "ob2.txt"

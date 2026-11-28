@@ -117,9 +117,9 @@ def main() -> None:
     # ---------- D. CMF parity vs the catalog indicator ----------
     print()
     print("=" * 78)
-    print("D. CMF parity vs cryptobot.strategies.indicators.chaikin_mf")
+    print("D. CMF parity vs kestrel.strategies.indicators.chaikin_mf")
     print("=" * 78)
-    from cryptobot.strategies.indicators import chaikin_mf
+    from kestrel.strategies.indicators import chaikin_mf
 
     for s in (syms[0], syms[len(syms) // 2]):
         c = closes[s].dropna()

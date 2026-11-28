@@ -2,7 +2,7 @@
 
 import pytest
 
-from cryptobot.monitoring.whatsapp import (
+from kestrel.monitoring.whatsapp import (
     WhatsAppConfig,
     format_daily_summary,
     send_whatsapp,

@@ -13,9 +13,9 @@ echo "2/4 Running tests..."
 ./scripts/test.sh
 echo
 echo "3/4 Building Docker test image..."
-./scripts/docker_build.sh test cryptobot:test
+./scripts/docker_build.sh test kestrel:test
 echo
 echo "4/4 Running pytest in container..."
-docker run --rm cryptobot:test
+docker run --rm kestrel:test
 echo
 echo "✓ CI pipeline passed"

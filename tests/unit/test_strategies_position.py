@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from cryptobot.core.events import OrderEvent, OrderSide, OrderType, PositionSide
-from cryptobot.strategies.position import PositionManager
+from kestrel.core.events import OrderEvent, OrderSide, OrderType, PositionSide
+from kestrel.strategies.position import PositionManager
 
 
 def _fill(

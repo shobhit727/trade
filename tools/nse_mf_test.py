@@ -16,8 +16,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from cryptobot.backtest.metrics import PerformanceMetrics
-from cryptobot.backtest.runner import OhlcvBar, make_strategy, run_backtest
+from kestrel.backtest.metrics import PerformanceMetrics
+from kestrel.backtest.runner import OhlcvBar, make_strategy, run_backtest
 
 OUT_MD = Path("PROJECT_MEMORY/38_NSE_MidFreq_Results.md")
 ALGOS = {"nse_orb": {}, "vwap_revert": {"z_entry": 2.0},

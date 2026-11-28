@@ -1,6 +1,6 @@
 # `ensemble_signals` on NSE NIFTY-50 — NEGATIVE FINDING
 
-Source: `src/cryptobot/strategies/catalog/ensemble_signals_strategy.py`
+Source: `src/kestrel/strategies/catalog/ensemble_signals_strategy.py`
 Scratch: `research/agent_ensemble/` (`run.py` protocol, `diag.py` TRAIN-only diagnostic,
 `results.json`); bugs in `research/agent_ensemble/BUGS.md`.
 
@@ -100,9 +100,9 @@ It did **not** pass on the first attempt. See §7 — the first failure exposed 
 in `load_universe`.
 
 Reconstruction of the two matching indicator definitions: `EMA` is the prefix-stable
-recursion seeded at the first bar (`ewm(span, adjust=False)`), matching cryptobot's
+recursion seeded at the first bar (`ewm(span, adjust=False)`), matching kestrel's
 `ema()`; `RSI` is the **simple, not Wilder-smoothed**, RSI over the last `rsip+1` closes,
-matching cryptobot's `rsi()` exactly (first valid value at index `rsip`).
+matching kestrel's `rsi()` exactly (first valid value at index `rsip`).
 
 ---
 

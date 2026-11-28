@@ -1,6 +1,6 @@
 # `trend_momentum_strategy` on NSE NIFTY-50 — **NEGATIVE FINDING**
 
-Source: `src/cryptobot/strategies/catalog/trend_momentum_strategy.py`
+Source: `src/kestrel/strategies/catalog/trend_momentum_strategy.py`
 Scratch: `run.py` (protocol), `diag.py` (TRAIN-only diagnostic), `BUG_engine_changed_midrun.md`
 Reproduce: `.venv/bin/python research/agent_trendmom/run.py` · `.venv/bin/python research/agent_trendmom/diag.py`
 

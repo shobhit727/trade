@@ -3,7 +3,7 @@ from __future__ import annotations
 import io
 import logging
 
-from cryptobot.utils.logging import (
+from kestrel.utils.logging import (
     ContextFilter,
     LoggerMixin,
     clear_context,

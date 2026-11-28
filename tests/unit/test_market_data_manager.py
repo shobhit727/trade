@@ -1,4 +1,4 @@
-"""Tests for cryptobot.market_data.manager.
+"""Tests for kestrel.market_data.manager.
 
 No network access; tested with hand-built Events and a mock aiohttp
 client. The cache layer can run with `redis=None` to skip the network
@@ -10,12 +10,12 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from decimal import Decimal
 
-from cryptobot.core.events import (
+from kestrel.core.events import (
     EventType,
     OrderBookEvent,
     TickerEvent,
 )
-from cryptobot.market_data.manager import (
+from kestrel.market_data.manager import (
     BinanceWSClient,
     MarketDataCache,
     MarketDataManager,
@@ -225,7 +225,7 @@ def test_handle_orderbook_parses_payload():
 def test_handle_trade_parses_payload():
     import asyncio
 
-    from cryptobot.core.events import OrderSide
+    from kestrel.core.events import OrderSide
 
     ws = BinanceWSClient()
     captured = []
@@ -246,7 +246,7 @@ def test_handle_trade_parses_payload():
 def test_handle_trade_buy_side():
     import asyncio
 
-    from cryptobot.core.events import OrderSide
+    from kestrel.core.events import OrderSide
 
     ws = BinanceWSClient()
     captured = []
@@ -346,7 +346,7 @@ def test_emit_async_callback_error_logged():
 def test_market_data_cache_kline_roundtrip():
     import asyncio
 
-    from cryptobot.core.events import KlineEvent
+    from kestrel.core.events import KlineEvent
 
     cache = MarketDataCache()
     event = KlineEvent(
@@ -369,7 +369,7 @@ def test_market_data_cache_kline_roundtrip():
 def test_market_data_cache_funding_roundtrip():
     import asyncio
 
-    from cryptobot.core.events import FundingRateEvent
+    from kestrel.core.events import FundingRateEvent
 
     cache = MarketDataCache()
     event = FundingRateEvent(
@@ -408,7 +408,7 @@ def test_market_data_cache_redis_roundtrip(monkeypatch):
             self.closed = True
 
     fake = _FakeRedis()
-    monkeypatch.setattr("cryptobot.market_data.manager.redis.Redis", lambda **kw: fake)
+    monkeypatch.setattr("kestrel.market_data.manager.redis.Redis", lambda **kw: fake)
 
     cache = MarketDataCache()
 
@@ -426,7 +426,7 @@ def test_market_data_cache_redis_roundtrip(monkeypatch):
         cache.local_cache.clear()
         assert (await cache.get_orderbook("SOLUSDT")) is not None
         # funding redis path
-        from cryptobot.core.events import FundingRateEvent
+        from kestrel.core.events import FundingRateEvent
         ev = FundingRateEvent(
             symbol="SOLUSDT", funding_rate=0.0001, mark_price=Decimal("1"),
             index_price=Decimal("1"),
@@ -471,7 +471,7 @@ def test_market_data_manager_get_mid_price_from_ticker_fallback():
 def test_market_data_manager_handlers_emit_and_cache(monkeypatch):
     import asyncio
 
-    from cryptobot.core.events import (
+    from kestrel.core.events import (
         FundingRateEvent,
         KlineEvent,
         OrderSide,

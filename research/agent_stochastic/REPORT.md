@@ -16,13 +16,13 @@
 > the shared loader** (§9.4) is flagged as a provenance gap affecting the whole project.
 >
 > Scratch scripts live in `research/agent_stochastic/`. No file under `src/nsealgo/**`,
-> `src/cryptobot/**`, or `tests/**` was modified. **Nothing is committed.**
+> `src/kestrel/**`, or `tests/**` was modified. **Nothing is committed.**
 
 ## 0. Provenance
 
 | Field | Value |
 |-------|-------|
-| Strategy | `stochastic_strategy` (`src/cryptobot/strategies/catalog/stochastic_strategy.py`) |
+| Strategy | `stochastic_strategy` (`src/kestrel/strategies/catalog/stochastic_strategy.py`) |
 | Data | `data/nse/*_1d.csv` via `nsealgo.data.loader.load_universe` (C1–C9 applied) |
 | Universe | 48 symbols, 208,226 rows, 2008-01-01 → 2026-10-01 (`adanient`, `jiofin` excluded) |
 | Engine | `nsealgo.backtest.engine` |
@@ -63,7 +63,7 @@ def signal(self, closes, highs, lows, volumes):
     return 0
 ```
 
-and the indicator it calls (`src/cryptobot/strategies/indicators.py:132`):
+and the indicator it calls (`src/kestrel/strategies/indicators.py:132`):
 
 ```python
 def stochastic(closes, highs, lows, period=14):

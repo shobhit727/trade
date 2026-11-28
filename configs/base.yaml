@@ -1,6 +1,6 @@
 version: "1.0"
 app:
-  name: "cryptobot"
+  name: "kestrel"
   env: "development"  # development, testnet, production
   log_level: "INFO"
   timezone: "UTC"
@@ -220,8 +220,8 @@ database:
   type: "timescaledb"
   host: "timescaledb"
   port: 5432
-  name: "cryptobot"
-  user: "cryptobot"
+  name: "kestrel"
+  user: "kestrel"
   password: "${DB_PASSWORD}"
   pool_size: 10
   max_overflow: 20

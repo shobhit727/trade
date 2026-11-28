@@ -1,6 +1,6 @@
 # CCI Strategy on NSE NIFTY-50 — Validation Report
 
-**Strategy file:** `src/cryptobot/strategies/catalog/cci_strategy.py`
+**Strategy file:** `src/kestrel/strategies/catalog/cci_strategy.py`
 **Class:** `CciStrategy` / `CciConfig(period=20, entry=100.0)`
 **Assigned agent:** `agent_cci`
 **Protocol:** `research/AGENT_BRIEF.md` (read in full; TRAIN 2016-01-01→2023-12-31,
@@ -34,7 +34,7 @@ return 0
 ```
 
 * CCI(20) on typical price `(H+L+C)/3` with a mean-absolute-deviation denominator.
-  Verified **numerically identical** to `cryptobot.strategies.indicators.cci`:
+  Verified **numerically identical** to `kestrel.strategies.indicators.cci`:
   `max_abs_error = 0.000e+00` over 120 random (symbol, bar) probes at periods 10/14/20.
 * A **short-horizon mean-reversion** rule: buy deeply oversold, short deeply overbought.
 * Not crypto-specific — CCI is price-only, no funding/basis/IV/pin. **It has NSE meaning.**

@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from common import TRAIN, bollinger_position, gate, load_panel
 
-from cryptobot.strategies.catalog.bollinger_bands import BollingerBandsConfig, BollingerBandsStrategy
+from kestrel.strategies.catalog.bollinger_bands import BollingerBandsConfig, BollingerBandsStrategy
 
 panel = load_panel()
 sym = "reliance"

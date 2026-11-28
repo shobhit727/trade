@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from cryptobot.ml.training import (
+from kestrel.ml.training import (
     FoldResult,
     PurgedKFold,
     SplitMethod,

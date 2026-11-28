@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS (header + declared budget committed before any performance run)
 **Agent:** `agent_bb_squeeze`
-**Source:** `src/cryptobot/strategies/catalog/bollinger_band_squeeze.py`
+**Source:** `src/kestrel/strategies/catalog/bollinger_band_squeeze.py`
 **Class:** `BbSqueeze2Strategy` (`name = "bb_squeeze2"`)
 
 ---
@@ -138,7 +138,7 @@ against the vectorised panel on a 1,500-bar × 6-name TRAIN slice:
 | 20 / 0.012 | 9,000 | 206 / 197 / 8597 | 206 / 197 | **exact match** |
 | 40 / 0.030 | 9,000 | 1447 / 1313 / 6240 | 1447 / 1313 | **exact match** |
 
-`sma` and `roc` from `cryptobot.strategies.indicators` also match to <1e-13. The port is
+`sma` and `roc` from `kestrel.strategies.indicators` also match to <1e-13. The port is
 faithful. The backtest numbers in `results.json` were **independently reproduced exactly**
 by re-running `03_protocol_run.py`.
 
@@ -491,4 +491,4 @@ committed.
    the *last* bar only. Every primitive "mismatch" was my error, not `common.py`'s.
    Fixed; primitives then matched to <1e-13.
 
-No bugs were found in `src/nsealgo/**` or in `src/cryptobot/strategies/catalog/bollinger_band_squeeze.py`.
+No bugs were found in `src/nsealgo/**` or in `src/kestrel/strategies/catalog/bollinger_band_squeeze.py`.

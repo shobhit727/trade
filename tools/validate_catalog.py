@@ -7,8 +7,8 @@ import logging
 import math
 from datetime import UTC, datetime
 
-from cryptobot.backtest.runner import OhlcvBar, make_strategy, run_backtest
-from cryptobot.backtest.validation import run_validation
+from kestrel.backtest.runner import OhlcvBar, make_strategy, run_backtest
+from kestrel.backtest.validation import run_validation
 
 logging.disable(logging.CRITICAL)
 

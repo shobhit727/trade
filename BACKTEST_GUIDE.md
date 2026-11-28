@@ -1,8 +1,8 @@
-# Cryptobot Backtesting Guide
+# Kestrel Backtesting Guide
 
 ## Overview
 
-The Cryptobot backtesting engine provides a comprehensive event-driven backtesting framework for testing trading strategies against historical or synthetic market data.
+The Kestrel backtesting engine provides a comprehensive event-driven backtesting framework for testing trading strategies against historical or synthetic market data.
 
 > ⚠️ **Known-metric caveats (2026-08-22 audit — read before trusting results)**
 >
@@ -22,14 +22,14 @@ The Cryptobot backtesting engine provides a comprehensive event-driven backtesti
 
 ```bash
 # Run a basic backtest with synthetic data
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy trend_following \
   --bars 500 \
   --symbol BTCUSDT \
   --timeframe 1m
 
 # Run with CSV data
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy mean_reversion \
   --bars 1000 \
   --source csv \
@@ -42,9 +42,9 @@ python -m cryptobot.cli.main backtest \
 
 ```python
 import asyncio
-from cryptobot.backtest.data import load_bars
-from cryptobot.backtest.runner import run_backtest
-from cryptobot.strategies.trend_following import TrendFollowingStrategy, TrendFollowingConfig
+from kestrel.backtest.data import load_bars
+from kestrel.backtest.runner import run_backtest
+from kestrel.strategies.trend_following import TrendFollowingStrategy, TrendFollowingConfig
 
 async def run():
     config = TrendFollowingConfig(fast=12, slow=26, adx_threshold=25)
@@ -96,7 +96,7 @@ asyncio.run(run())
 #### Parallel sweeps
 
 ```bash
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --algorithms jobs.json --workers 8 --json > sweep_results.jsonl
 ```
 
@@ -192,12 +192,12 @@ Generation is fully numpy-vectorized and preserves a deterministic RNG stream pe
 seed (identical results for identical seeds).
 
 ```bash
-python -m cryptobot.cli.main backtest --strategy trend_following --bars 1000
+python -m kestrel.cli.main backtest --strategy trend_following --bars 1000
 ```
 
 ### CSV
 ```bash
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy trend_following \
   --source csv \
   --path ./data/btcusdt_1m.csv
@@ -207,7 +207,7 @@ CSV format must have columns: `timestamp`, `open`, `high`, `low`, `close`, `volu
 
 ### Parquet
 ```bash
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy trend_following \
   --source parquet \
   --path ./data/btcusdt.parquet
@@ -215,7 +215,7 @@ python -m cryptobot.cli.main backtest \
 
 ### TimescaleDB
 ```bash
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy trend_following \
   --source timescale \
   --symbol BTCUSDT \
@@ -228,11 +228,11 @@ python -m cryptobot.cli.main backtest \
 
 ```bash
 # Run tests
-docker compose --profile test run --rm cryptobot-test
+docker compose --profile test run --rm kestrel-test
 
 # Run backtest
-docker compose --profile backtest run --rm cryptobot-backtest \
-  python -m cryptobot.cli.main backtest --strategy trend_following --bars 500
+docker compose --profile backtest run --rm kestrel-backtest \
+  python -m kestrel.cli.main backtest --strategy trend_following --bars 500
 ```
 
 ## Backtest Results
@@ -263,7 +263,7 @@ for t in result.trades:
 ### Custom Strategy Config
 
 ```python
-from cryptobot.strategies.trend_following import TrendFollowingConfig
+from kestrel.strategies.trend_following import TrendFollowingConfig
 
 config = TrendFollowingConfig(
     ema_fast=10,
@@ -299,7 +299,7 @@ Results: final_equity=8998.83330035 total_return=-10.011666996500 max_dd=0.11 sh
 
 ### JSON
 ```bash
-python -m cryptobot.cli.main backtest \
+python -m kestrel.cli.main backtest \
   --strategy trend_following \
   --bars 500 --json --show-trades
 ```
@@ -326,7 +326,7 @@ Output (stdout is pure JSON; logs go to stderr):
 
 ### Walk-Forward Analysis
 ```python
-from cryptobot.backtest.validation import run_validation, walk_forward_returns
+from kestrel.backtest.validation import run_validation, walk_forward_returns
 
 # Run validation on returns series
 report = run_validation(
@@ -341,7 +341,7 @@ print(f"Deflated Sharpe passed: {report['deflated_sharpe']['passed']}")
 
 ### Monte Carlo Permutation Testing
 ```python
-from cryptobot.backtest.validation import monte_carlo_significance
+from kestrel.backtest.validation import monte_carlo_significance
 
 result = monte_carlo_significance(
     returns=returns,
@@ -353,7 +353,7 @@ print(f"Observed Sharpe: {result['observed_sharpe']}")
 
 ### Deflated Sharpe Ratio
 ```python
-from cryptobot.backtest.validation import deflated_sharpe
+from kestrel.backtest.validation import deflated_sharpe
 
 result = deflated_sharpe(
     returns=returns,
@@ -373,8 +373,8 @@ The backtest engine includes built-in risk management:
 - **Position Sizing**: Fixed fraction, volatility targeting, Kelly criterion
 
 ```python
-from cryptobot.risk.manager import RiskManager, RiskLimits
-from cryptobot.risk.kill_switch import KillSwitch
+from kestrel.risk.manager import RiskManager, RiskLimits
+from kestrel.risk.kill_switch import KillSwitch
 
 limits = RiskLimits(
     max_order_size_usd=10000,
@@ -400,7 +400,7 @@ venue = SimulatedVenue(
 
 ### Smart Order Router
 ```python
-from cryptobot.execution.router import SmartOrderRouter, RouterConfig
+from kestrel.execution.router import SmartOrderRouter, RouterConfig
 
 router = SmartOrderRouter(
     venues=[venue1, venue2],
@@ -416,7 +416,7 @@ router = SmartOrderRouter(
 
 ### Metrics Collection
 ```python
-from cryptobot.monitoring.metrics import (
+from kestrel.monitoring.metrics import (
     record_order, record_fill, record_pnl,
     record_execution_latency, record_venue_quote_latency,
 )
@@ -427,7 +427,7 @@ record_fill(symbol="BTCUSDT", side="BUY", quantity=1, price=50000, fees=5)
 
 ### Health Checks
 ```python
-from cryptobot.monitoring.health import HealthMonitor, HealthCheck, ComponentType
+from kestrel.monitoring.health import HealthMonitor, HealthCheck, ComponentType
 
 monitor = HealthMonitor(check_interval=30.0)
 monitor.register_check(HealthCheck(
@@ -441,7 +441,7 @@ monitor.register_check(HealthCheck(
 ## ML Strategy Usage
 
 ```python
-from cryptobot.strategies.ml_strategy import MLStrategy, MLStrategyConfig
+from kestrel.strategies.ml_strategy import MLStrategy, MLStrategyConfig
 
 config = MLStrategyConfig(
     direction_config=DirectionConfig(threshold=0.55, horizon=5),
@@ -462,7 +462,7 @@ result = await run_backtest(ds.bars, strategy=strategy, symbol=ds.symbol)
 
 ### Custom Data Loader
 ```python
-from cryptobot.backtest.data import load_bars
+from kestrel.backtest.data import load_bars
 
 # Load from custom source
 bars = await load_bars(
@@ -477,7 +477,7 @@ bars = await load_bars(
 
 ### Custom OhlcvDataset
 ```python
-from cryptobot.backtest.data import OhlcvDataset, OhlcvBar
+from kestrel.backtest.data import OhlcvDataset, OhlcvBar
 
 bars = [
     OhlcvBar(
@@ -523,18 +523,18 @@ dataset = OhlcvDataset(bars=bars, symbol="BTCUSDT", source="custom")
 
 ## Files Reference
 
-- `src/cryptobot/backtest/engine.py` - Core backtest engine
-- `src/cryptobot/backtest/runner.py` - High-level runner API
-- `src/cryptobot/backtest/data.py` - Data loading utilities
-- `src/cryptobot/backtest/validation.py` - Statistical validation
-- `src/cryptobot/backtest/reporting.py` - HTML/JSON reporting
-- `src/cryptobot/backtest/simulator.py` - Fill simulation
-- `src/cryptobot/cli/main.py` - CLI entry point
-- `src/cryptobot/strategies/*.py` - Strategy implementations
-- `src/cryptobot/ml/models/*.py` - ML models
-- `src/cryptobot/execution/*.py` - Execution engine
-- `src/cryptobot/risk/*.py` - Risk management
-- `src/cryptobot/monitoring/*.py` - Monitoring/alerting
+- `src/kestrel/backtest/engine.py` - Core backtest engine
+- `src/kestrel/backtest/runner.py` - High-level runner API
+- `src/kestrel/backtest/data.py` - Data loading utilities
+- `src/kestrel/backtest/validation.py` - Statistical validation
+- `src/kestrel/backtest/reporting.py` - HTML/JSON reporting
+- `src/kestrel/backtest/simulator.py` - Fill simulation
+- `src/kestrel/cli/main.py` - CLI entry point
+- `src/kestrel/strategies/*.py` - Strategy implementations
+- `src/kestrel/ml/models/*.py` - ML models
+- `src/kestrel/execution/*.py` - Execution engine
+- `src/kestrel/risk/*.py` - Risk management
+- `src/kestrel/monitoring/*.py` - Monitoring/alerting
 
 ## FAQ
 

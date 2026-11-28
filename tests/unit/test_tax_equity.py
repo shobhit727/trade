@@ -6,7 +6,7 @@ from datetime import datetime
 
 import pytest
 
-from cryptobot.core.tax_equity import LTCG_EXEMPT, TaxLedger
+from kestrel.core.tax_equity import LTCG_EXEMPT, TaxLedger
 
 D = datetime.fromisoformat
 

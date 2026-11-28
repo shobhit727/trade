@@ -5,7 +5,7 @@ import asyncio
 
 def test_web_backtest_extra(tmp_path: Path):
     try:
-        from cryptobot.monitoring.web_backtest import get_backtest_manager, list_strategy_names
+        from kestrel.monitoring.web_backtest import get_backtest_manager, list_strategy_names
         names = list_strategy_names()
         assert len(names) >= 10
         mgr = get_backtest_manager()

@@ -1,6 +1,6 @@
 # `gap_strategy` → NSE NIFTY-50 — validated TEST result
 
-**Agent:** gap · **Source:** `src/cryptobot/strategies/catalog/gap_strategy.py`
+**Agent:** gap · **Source:** `src/kestrel/strategies/catalog/gap_strategy.py`
 **Date:** 2026-10-08 · **Timeframe:** `1d` (daily bars only — see §1.3)
 **Scratch:** `research/agent_gap/` · nothing committed · `src/`, `tests/`, `GOAL.md`, `reports/` untouched
 **Reproduce:** `s1_data.py` → `s2_train.py` → `s3_test.py` → `s4_verify.py`
@@ -316,7 +316,7 @@ is larger than the entire in-sample edge of the strategy.
 > re-checking. **`build_composite_score` has a 252-bar factor, so a composite scored
 > inside a slice loses ~12 months.** Worth a repo-wide audit.
 
-### 6.2 In `src/cryptobot/strategies/catalog/gap_strategy.py` (unchanged; reported only)
+### 6.2 In `src/kestrel/strategies/catalog/gap_strategy.py` (unchanged; reported only)
 
 1. **Line 13 — `GapConfig.period` is dead config.** Read only by `warmup()`; never reaches
    `signal()`. Sweeping it yields byte-identical signals. A tuning harness would report

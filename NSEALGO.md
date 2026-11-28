@@ -329,7 +329,7 @@ not match the working tree, the result is stale and must be re-run rather than q
 
 ## Catalog benchmark: 38 of 38 strategies failed
 
-The ~85 crypto strategies in `src/cryptobot/strategies/catalog/` were ported to NSE daily
+The ~85 crypto strategies in `src/kestrel/strategies/catalog/` were ported to NSE daily
 bars via a `SignalStrategy` adapter and run through **the same engine, the same Indian cost
 stack, the same constraints, the same metrics**.
 

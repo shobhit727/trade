@@ -5,8 +5,8 @@ from decimal import Decimal
 
 def test_position_deep(tmp_path: Path):
     try:
-        from cryptobot.strategies.position import PositionManager, Position
-        from cryptobot.core.events import OrderEvent, OrderSide, OrderType, PositionSide
+        from kestrel.strategies.position import PositionManager, Position
+        from kestrel.core.events import OrderEvent, OrderSide, OrderType, PositionSide
         pm = PositionManager()
         # buy
         buy = OrderEvent(symbol="BTCUSDT", side=OrderSide.BUY, type=OrderType.MARKET, quantity=Decimal("1"), price=Decimal("50000"), avg_fill_price=Decimal("50000"), filled_quantity=Decimal("1"), position_side=PositionSide.LONG, strategy="test")
