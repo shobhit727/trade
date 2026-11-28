@@ -3,3 +3,5 @@ numpy>=2.2,<3
 scipy>=1.14
 pyarrow>=26.0.0
 tabulate>=0.10.0
+optuna>=4.0
+cmaes>=0.10

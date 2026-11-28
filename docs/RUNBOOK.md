@@ -106,3 +106,20 @@ git status --short
 ```
 
 If the issue is in the research pipeline, start from the audit script and the latest validation report before changing factor logic or risk assumptions.
+
+## v2 research platform quick start
+
+`research/platform/` is a separate, research-only runtime for historical simulations and paper
+portfolios. It must not use the live brokerage/exchange execution paths described in this runbook.
+See `GOAL.md`, `docs/RESEARCH_PLATFORM_ARCHITECTURE.md` and `research/platform/README.md` for
+requirements, setup and current limitations.
+
+```bash
+python -m pip install -e . -r requirements/test.txt -r requirements/research.txt
+python -m pytest 'tests/unit/test_research_platform*.py' -q
+python -m research.platform.app --host 127.0.0.1 --port 8765
+```
+
+Open `http://127.0.0.1:8765`. The default bind is loopback; do not enable remote binding without a
+reviewed authentication and transport-security design. The local thread-pool worker is not resumable
+after process death; persisted experiment and validation-lifecycle events remain available for audit.

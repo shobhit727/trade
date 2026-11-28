@@ -73,6 +73,25 @@ The governing document is `GOAL.md`. The current state is intentionally conserva
 - no capital deployment until the §5 gates pass
 - current recorded result is research-only band D, not a deployable strategy
 
+## Research platform (v2)
+
+`research/platform/` is a separate, research-only quantitative platform. It is additive: it does not
+replace the `src/kestrel` runtime, `src/nsealgo`, or the existing backtest engines.
+
+It provides market-separated NSE/crypto research environments, immutable dataset and experiment
+records, conventional/hybrid search, bounded GP, neuroevolution, strategy composition, NSGA-II search,
+cost-aware historical simulation and a loopback research dashboard. It does not place live orders,
+connect to brokerage accounts or provide real-money execution.
+
+Start with [the v2 specification](GOAL.md), [the architecture and verified limitations](docs/RESEARCH_PLATFORM_ARCHITECTURE.md)
+and the [research-platform operator guide](research/platform/README.md).
+
+```bash
+python -m pip install -e . -r requirements/test.txt -r requirements/research.txt
+python -m pytest 'tests/unit/test_research_platform*.py' -q
+python -m research.platform.app --host 127.0.0.1 --port 8765   # loopback dashboard
+```
+
 ## Docker and research workflow
 
 ```bash
