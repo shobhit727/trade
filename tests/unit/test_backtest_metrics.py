@@ -3,12 +3,12 @@ from __future__ import annotations
 from datetime import datetime
 from decimal import Decimal
 
-from cryptobot.backtest.metrics import (
+from kestrel.backtest.metrics import (
     BacktestMetricsRecorder,
     BacktestResults,
     PerformanceMetrics,
 )
-from cryptobot.core.portfolio import PortfolioState
+from kestrel.core.portfolio import PortfolioState
 
 
 def test_performance_metrics_instance():

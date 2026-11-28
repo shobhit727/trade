@@ -9,7 +9,7 @@ drawdown or return was looked at before this file existed.
 
 ## 1. The strategy, as written
 
-`src/cryptobot/strategies/catalog/breakout_momentum_strategy.py`
+`src/kestrel/strategies/catalog/breakout_momentum_strategy.py`
 
 ```
 hh = donchian_high(highs, period)      # max(highs[-period:])  -- INCLUDES today's bar

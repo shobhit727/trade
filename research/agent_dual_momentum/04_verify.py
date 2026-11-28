@@ -16,11 +16,11 @@ from pathlib import Path
 import common as C
 import numpy as np
 
-from cryptobot.strategies.catalog.dual_momentum_strategy import (
+from kestrel.strategies.catalog.dual_momentum_strategy import (
     DualMomentumConfig,
     DualMomentumStrategy,
 )
-from cryptobot.strategies.indicators import ema as catalog_ema
+from kestrel.strategies.indicators import ema as catalog_ema
 
 HERE = Path(__file__).parent
 

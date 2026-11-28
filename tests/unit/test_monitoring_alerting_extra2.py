@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import asyncio
-from cryptobot.monitoring.alerting import AlertManager, Alert, AlertSeverity, AlertCategory
+from kestrel.monitoring.alerting import AlertManager, Alert, AlertSeverity, AlertCategory
 
 def test_alerting_extra2(tmp_path: Path):
     async def _run():

@@ -1,7 +1,7 @@
 {
   "dashboard": {
-    "title": "Cryptobot - System Health",
-    "tags": ["cryptobot", "system", "health"],
+    "title": "Kestrel - System Health",
+    "tags": ["kestrel", "system", "health"],
     "timezone": "utc",
     "refresh": "10s",
     "panels": [
@@ -11,7 +11,7 @@
         "type": "stat",
         "targets": [
           {
-            "expr": "cryptobot_system_uptime_seconds",
+            "expr": "kestrel_system_uptime_seconds",
             "legendFormat": "Uptime"
           }
         ],
@@ -36,7 +36,7 @@
         "type": "gauge",
         "targets": [
           {
-            "expr": "cryptobot_system_cpu_percent",
+            "expr": "kestrel_system_cpu_percent",
             "legendFormat": "CPU"
           }
         ],
@@ -63,7 +63,7 @@
         "type": "gauge",
         "targets": [
           {
-            "expr": "cryptobot_system_memory_bytes{type=\"used\"} / cryptobot_system_memory_bytes{type=\"total\"} * 100",
+            "expr": "kestrel_system_memory_bytes{type=\"used\"} / kestrel_system_memory_bytes{type=\"total\"} * 100",
             "legendFormat": "Memory"
           }
         ],
@@ -90,7 +90,7 @@
         "type": "gauge",
         "targets": [
           {
-            "expr": "cryptobot_system_disk_percent",
+            "expr": "kestrel_system_disk_percent",
             "legendFormat": "{{mount}}"
           }
         ],
@@ -117,7 +117,7 @@
         "type": "table",
         "targets": [
           {
-            "expr": "cryptobot_connection_status",
+            "expr": "kestrel_connection_status",
             "legendFormat": "{{component}} {{endpoint}}",
             "format": "table"
           }
@@ -137,7 +137,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "histogram_quantile(0.95, rate(cryptobot_connection_latency_seconds_bucket[5m]))",
+            "expr": "histogram_quantile(0.95, rate(kestrel_connection_latency_seconds_bucket[5m]))",
             "legendFormat": "{{component}} {{endpoint}}"
           }
         ],
@@ -162,7 +162,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "rate(cryptobot_errors_total[5m])",
+            "expr": "rate(kestrel_errors_total[5m])",
             "legendFormat": "{{component}} {{error_type}}"
           }
         ],
@@ -180,7 +180,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "rate(cryptobot_warnings_total[5m])",
+            "expr": "rate(kestrel_warnings_total[5m])",
             "legendFormat": "{{component}} {{warning_type}}"
           }
         ],
@@ -198,7 +198,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "rate(cryptobot_market_data_messages_total[5m])",
+            "expr": "rate(kestrel_market_data_messages_total[5m])",
             "legendFormat": "{{source}} {{symbol}} {{type}}"
           }
         ],
@@ -216,7 +216,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "rate(cryptobot_market_data_gaps_total[5m])",
+            "expr": "rate(kestrel_market_data_gaps_total[5m])",
             "legendFormat": "{{source}} {{symbol}}"
           }
         ],
@@ -234,7 +234,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "cryptobot_market_data_staleness_seconds",
+            "expr": "kestrel_market_data_staleness_seconds",
             "legendFormat": "{{source}} {{symbol}}"
           }
         ],
@@ -259,7 +259,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "histogram_quantile(0.95, rate(cryptobot_strategy_signal_latency_seconds_bucket[5m]))",
+            "expr": "histogram_quantile(0.95, rate(kestrel_strategy_signal_latency_seconds_bucket[5m]))",
             "legendFormat": "{{strategy}}"
           }
         ],
@@ -284,7 +284,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "histogram_quantile(0.95, rate(cryptobot_ml_inference_latency_seconds_bucket[5m]))",
+            "expr": "histogram_quantile(0.95, rate(kestrel_ml_inference_latency_seconds_bucket[5m]))",
             "legendFormat": "{{model}} {{type}}"
           }
         ],
@@ -309,7 +309,7 @@
         "type": "table",
         "targets": [
           {
-            "expr": "rate(cryptobot_backtest_runs_total[5m])",
+            "expr": "rate(kestrel_backtest_runs_total[5m])",
             "legendFormat": "{{strategy}} {{status}}",
             "format": "table"
           }

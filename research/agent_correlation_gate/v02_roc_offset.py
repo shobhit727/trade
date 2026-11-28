@@ -1,6 +1,6 @@
 """Resolve the residual mismatches and settle the ROC offset from the real indicator.
 
-Part 1: call cryptobot.strategies.indicators.roc directly (no hand arithmetic) and
+Part 1: call kestrel.strategies.indicators.roc directly (no hand arithmetic) and
         compare against shift(period) and shift(period+1).
 Part 2: characterise the residual mismatching bars from the vectorised comparison.
 """
@@ -16,8 +16,8 @@ sys.path.insert(0, "research/agent_correlation_gate")
 
 from common import load  # noqa: E402
 
-from cryptobot.strategies.catalog.correlation_gate import CorrGateStrategy  # noqa: E402
-from cryptobot.strategies.indicators import roc, sma  # noqa: E402
+from kestrel.strategies.catalog.correlation_gate import CorrGateStrategy  # noqa: E402
+from kestrel.strategies.indicators import roc, sma  # noqa: E402
 
 period, thr = 20, 0.01
 

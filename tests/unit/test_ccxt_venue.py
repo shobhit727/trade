@@ -11,9 +11,9 @@ from typing import Any
 
 import pytest
 
-from cryptobot.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
-from cryptobot.execution.venue.binance import BinanceVenue
-from cryptobot.execution.venue.ccxt_venue import CcxtVenue
+from kestrel.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
+from kestrel.execution.venue.binance import BinanceVenue
+from kestrel.execution.venue.ccxt_venue import CcxtVenue
 
 
 class FakeCcxt:
@@ -41,7 +41,7 @@ def make_order(**overrides) -> OrderEvent:
 @pytest.fixture(autouse=True)
 def _fake_ccxt_module(monkeypatch):
     """Pretend ccxt is installed so venue methods reach our fakes."""
-    monkeypatch.setattr("cryptobot.execution.venue.ccxt_venue.ccxt_async", FakeCcxt())
+    monkeypatch.setattr("kestrel.execution.venue.ccxt_venue.ccxt_async", FakeCcxt())
 
 
 class FakeExchange:
@@ -90,7 +90,7 @@ def test_order_type_map_per_exchange():
     binance = CcxtVenue(exchange_id="binance")
     bybit = CcxtVenue(exchange_id="bybit")
     unknown = CcxtVenue(exchange_id="kraken")
-    from cryptobot.core.events import OrderType
+    from kestrel.core.events import OrderType
 
     assert binance._map_order_type(OrderType.STOP_LOSS) == "stop_market"
     assert bybit._map_order_type(OrderType.STOP_LOSS) == "market"
@@ -162,7 +162,7 @@ async def test_submit_retries_then_rejects(monkeypatch):
     v._exchange = fake
     sleeps: list[float] = []
     monkeypatch.setattr(
-        "cryptobot.execution.venue.ccxt_venue.asyncio.sleep",
+        "kestrel.execution.venue.ccxt_venue.asyncio.sleep",
         lambda s: sleeps.append(s) or _noop(),
     )
     result = await v.submit_order(make_order())
@@ -179,7 +179,7 @@ async def test_submit_non_retryable_rejected_without_retry(monkeypatch):
     v._exchange = fake
     sleeps: list[float] = []
     monkeypatch.setattr(
-        "cryptobot.execution.venue.ccxt_venue.asyncio.sleep",
+        "kestrel.execution.venue.ccxt_venue.asyncio.sleep",
         lambda s: sleeps.append(s) or _noop(),
     )
     result = await v.submit_order(make_order())
@@ -287,7 +287,7 @@ def test_binance_venue_is_ccxt_venue_specialization():
 
 
 def test_factory_selects_generic_ccxt_for_other_exchanges():
-    from cryptobot.execution.engine import build_venue
+    from kestrel.execution.engine import build_venue
 
     venue = build_venue("live", exchange_id="ByBit")
     assert isinstance(venue, CcxtVenue)
@@ -295,15 +295,15 @@ def test_factory_selects_generic_ccxt_for_other_exchanges():
 
 
 def test_factory_keeps_binance_class_for_binance():
-    from cryptobot.execution.engine import build_venue
+    from kestrel.execution.engine import build_venue
 
     venue = build_venue("live", exchange_id="binance")
     assert isinstance(venue, BinanceVenue)
 
 
 def test_factory_paper_mode_ignores_exchange_id():
-    from cryptobot.execution.engine import build_venue
-    from cryptobot.execution.venue.simulated import SimulatedVenue
+    from kestrel.execution.engine import build_venue
+    from kestrel.execution.venue.simulated import SimulatedVenue
 
     assert isinstance(build_venue("paper", exchange_id="bybit"), SimulatedVenue)
 

@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 
-from cryptobot.core.breaker import BreakerConfig, CircuitBreaker
+from kestrel.core.breaker import BreakerConfig, CircuitBreaker
 
 
 def test_trips_at_threshold():

@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Assigned strategy | `moving_average_cross` |
-| Source file | `src/cryptobot/strategies/catalog/moving_average_cross.py` |
+| Source file | `src/kestrel/strategies/catalog/moving_average_cross.py` |
 | Report started | before any backtest was run |
 | **`BacktestResult.engine_sha`** | **`970713f3eecf`** |
 | Engine commit | `2825d03` — *"fix: residual-weight dilution, hull() lag bug, 8 broken catalog strategies"* |
@@ -21,7 +21,7 @@
 ## 1. The strategy
 
 ```python
-# src/cryptobot/strategies/catalog/moving_average_cross.py
+# src/kestrel/strategies/catalog/moving_average_cross.py
 @dataclass
 class MaCrossConfig:
     fast: int = 10
@@ -347,7 +347,7 @@ walk-forward — do **not** re-test the same TEST window that has now been consu
 | Long-only | ✅ never shorts; no negative weights possible |
 | `PortfolioConfig` respected | ✅ 20.4 avg names vs 22 target, 0.9% cash buffer, caps enforced by engine |
 | Sanity checks §6.1–6.5 | ✅ all run; §6.5 **failed** and is reported as the finding |
-| `src/` untouched | ✅ no edits to `src/nsealgo/**`, `src/cryptobot/**`, or tests |
+| `src/` untouched | ✅ no edits to `src/nsealgo/**`, `src/kestrel/**`, or tests |
 | Not committed | ✅ nothing committed or pushed |
 
 ### Files

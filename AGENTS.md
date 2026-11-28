@@ -19,9 +19,9 @@ rules, and the 7 go/no-go gates that must ALL pass before real capital is deploy
 
 Two trading systems share one backbone in this repo:
 
-1. **`src/cryptobot/`** — async Python crypto engine + 7-crate Rust workspace
-   (`cryptobot-core/-backtest/-features/-risk/-stats/-orderbook/-py`), ~90-strategy catalog,
-   event-bus architecture. PyO3 0.29/maturin extension `cryptobot_rs` is CI-built and
+1. **`src/kestrel/`** — async Python crypto engine + 7-crate Rust workspace
+   (`kestrel-core/-backtest/-features/-risk/-stats/-orderbook/-py`), ~90-strategy catalog,
+   event-bus architecture. PyO3 0.29/maturin extension `kestrel_rs` is CI-built and
    import-smoke-tested only — **not** imported by `src/` or `tools/` (known bugs #24 ERC,
    #40 Sortino/drawdown, #41 NaN limits; dead `-backtest` crate modules #42).
 2. **`src/nsealgo/`** — sync vectorized NSE NIFTY-50 daily-bar engine, the active
@@ -36,7 +36,7 @@ SQLite (nsealgo), Prometheus/Grafana.
 
 ## Architecture & Data Flow
 
-### cryptobot (crypto, async event-driven)
+### kestrel (crypto, async event-driven)
 
 ```
 Binance WS → LiveTrader → strategy.feed (per closed bar) → OrderEvent
@@ -85,10 +85,10 @@ live cycle: kill-switch → target_weights → risk-check every order → CostMo
 ## Key Directories
 
 ```
-src/cryptobot/         # crypto engine (src-layout); backtest/ cli/ core/ data/ execution/
+src/kestrel/         # crypto engine (src-layout); backtest/ cli/ core/ data/ execution/
                        # market_data/ ml/ monitoring/ risk/ strategies/ live/ utils/
 src/nsealgo/           # NSE engine: cli.py, data/ factors/ backtest/ walkforward.py live/ execution/ risk/
-crates/cryptobot-*/    # Rust workspace, 7 crates (edition 2021, rust-version 1.75, lto=thin, panic=abort)
+crates/kestrel-*/    # Rust workspace, 7 crates (edition 2021, rust-version 1.75, lto=thin, panic=abort)
 tests/                 # unit/ (~150+ files), strategies/ (test_catalog_<strategy>.py per strategy),
                        # integration/ (only test_external_services.py — self-skips via socket probes)
 research/              # ~35 self-contained research/agent_<name>/ dirs; sweep/, optimize/
@@ -132,13 +132,13 @@ make cargo-build       # --release
 
 # Docker
 make compose-test / make compose-shell
-docker build --target test --build-arg REQUIREMENTS=requirements/test.txt -t cryptobot:test .
+docker build --target test --build-arg REQUIREMENTS=requirements/test.txt -t kestrel:test .
 docker build --target production -t ghcr.io/shobhit727/trade:latest .
 docker buildx build --platform linux/amd64,linux/arm64 --target production --push -t ghcr.io/shobhit727/trade:latest .
 
 # Crypto CLI
-.venv/bin/python -m cryptobot.cli.main backtest --strategy trend_following --bars 5000000 --show-trades
-.venv/bin/python -m cryptobot.cli.main backtest --algorithms jobs.json --workers 8 --json
+.venv/bin/python -m kestrel.cli.main backtest --strategy trend_following --bars 5000000 --show-trades
+.venv/bin/python -m kestrel.cli.main backtest --algorithms jobs.json --workers 8 --json
 
 # NSE validate (the only result that counts) + paper
 .venv/bin/python -m nsealgo.cli validate --walk-forward
@@ -190,9 +190,9 @@ Loader excludes `adanient`, `jiofin`, `tmpv`.
     at import; not configurable upward).
 11. **Async-first** crypto I/O (asyncio, aiohttp, redis.asyncio); config via Pydantic
     Settings + YAML (`configs/base.yaml`, env-prefix, `${ENV_VAR}` secrets).
-12. **src-layout** (`pip install -e .`); import as `cryptobot` / `nsealgo`.
+12. **src-layout** (`pip install -e .`); import as `kestrel` / `nsealgo`.
 13. **ruff**: py313 target, line 110, E,F,W,I,B,UP (ignore E501), `tests/*=['B']`,
-    **`known-first-party = ['nsealgo','cryptobot']`** — keep it updated when adding top-level packages.
+    **`known-first-party = ['nsealgo','kestrel']`** — keep it updated when adding top-level packages.
 
 ### NSE hard constraints (from data reality, audited)
 
@@ -214,13 +214,13 @@ Daily bars only; holding period 5–60 days; weekly/biweekly rebalance.
 | `GOAL.md` | Binding constitution — capital, limits, gates (read first) |
 | `reports/VALIDATION_v1.md` | **Authoritative** validation evidence |
 | `configs/base.yaml` | Full config schema (env-overridable) |
-| `src/cryptobot/config.py` | Pydantic Settings loading |
-| `src/cryptobot/core/events.py` | All event types + payloads |
-| `src/cryptobot/core/clock.py` | Clock protocol (Realtime/Simulated/Accelerated) |
-| `src/cryptobot/core/portfolio.py` | Portfolio state, kill-switch logic |
-| `src/cryptobot/execution/engine.py` | Order submission flow |
-| `src/cryptobot/backtest/engine.py` | Backtest event loop |
-| `src/cryptobot/monitoring/health.py` | Health check framework |
+| `src/kestrel/config.py` | Pydantic Settings loading |
+| `src/kestrel/core/events.py` | All event types + payloads |
+| `src/kestrel/core/clock.py` | Clock protocol (Realtime/Simulated/Accelerated) |
+| `src/kestrel/core/portfolio.py` | Portfolio state, kill-switch logic |
+| `src/kestrel/execution/engine.py` | Order submission flow |
+| `src/kestrel/backtest/engine.py` | Backtest event loop |
+| `src/kestrel/monitoring/health.py` | Health check framework |
 | `src/nsealgo/cli.py` | NSE sole CLI entrypoint |
 | `src/nsealgo/data/loader.py` | C1–C10 cleaning + `load_universe` |
 | `src/nsealgo/risk/limits.py` | Frozen hard limits (import-verified) |
@@ -263,13 +263,13 @@ docker compose -f docker-compose.research.yml run --rm research python research/
   low-signal; don't infer code health from them.
 - **`PYTHONPATH=src:.` pattern** for research module runs (crypto imports fail without
   `pip install -e .`; nsealgo CI slice sets `PYTHONPATH=src` explicitly).
-- **Coverage gate is CI-only**: `--cov=cryptobot --cov-fail-under=70 --timeout=60`
+- **Coverage gate is CI-only**: `--cov=kestrel --cov-fail-under=70 --timeout=60`
   (`COVERAGE_THRESHOLD=70`); don't demand coverage locally.
 - **`.cargo/config.toml` must NOT set `-C target-cpu=native`** — breaks cached builds
   across runner CPUs (proc-macro `.so` SIGILL). Local opt-in: `CARGO_RUSTFLAGS="-C target-cpu=native"`.
 - **Never edit a file inside a container.** Edit on the host, rebuild the image.
 - Root `tools/*.py` need repo-root cwd.
-- Rust extension `cryptobot_rs`: CI-built + import-smoke-tested only; not imported by Python.
+- Rust extension `kestrel_rs`: CI-built + import-smoke-tested only; not imported by Python.
 
 ---
 
@@ -292,7 +292,7 @@ docker compose -f docker-compose.research.yml run --rm research python research/
 ```bash
 .venv/bin/python -m pytest tests/unit -q                 # host venv, fast loop
 pytest -m "not integration" -q                           # skip external-service tests
-pytest --cov=cryptobot --cov-report=term-missing --timeout=60   # what CI runs (gate CI-only)
+pytest --cov=kestrel --cov-report=term-missing --timeout=60   # what CI runs (gate CI-only)
 # CI nsealgo slice = explicit file list with PYTHONPATH=src
 cargo test --workspace                                    # Rust, separate
 ```
@@ -300,7 +300,7 @@ cargo test --workspace                                    # Rust, separate
 ### Quirks & common failures
 | Symptom | Cause / fix |
 |---------|-------------|
-| `ModuleNotFoundError: cryptobot` | `pip install -e .` (or set `PYTHONPATH=src`) |
+| `ModuleNotFoundError: kestrel` | `pip install -e .` (or set `PYTHONPATH=src`) |
 | `asyncio.run()` inside tests | **Known failure cause** — use `await` directly (asyncio auto-mode is on; explicit `@pytest.mark.asyncio` dominant) |
 | `test_nsealgo_data.py` skips/fails | requires `data/nse/asianpaint_1d.csv` or `$NSE_DATA` (68MB, gitignored) |
 | `sqlite3` missing | graceful no-op persistence (try/except import) — install `sqlite3` or run in Docker |

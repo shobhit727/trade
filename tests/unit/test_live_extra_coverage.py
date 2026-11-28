@@ -7,7 +7,7 @@ import asyncio
 
 
 def test_nse_basket_state_roundtrip(tmp_path: Path):
-    from cryptobot.live.nse_basket import BasketState
+    from kestrel.live.nse_basket import BasketState
     tem = tmp_path / "tem" / "basket.json"
     tem.parent.mkdir(parents=True, exist_ok=True)
     s = BasketState(capital=10000)
@@ -25,7 +25,7 @@ def test_nse_basket_state_roundtrip(tmp_path: Path):
 
 
 def test_nse_powerhour_state_roundtrip(tmp_path: Path):
-    from cryptobot.live.nse_powerhour import PowerHourState
+    from kestrel.live.nse_powerhour import PowerHourState
     tem = tmp_path / "tem" / "powerhour.json"
     s = PowerHourState(capital=100000)
     s.cash = 95000
@@ -40,7 +40,7 @@ def test_nse_powerhour_state_roundtrip(tmp_path: Path):
 
 
 def test_live_trader_config_defaults(tmp_path: Path):
-    from cryptobot.live.trader import LiveTraderConfig
+    from kestrel.live.trader import LiveTraderConfig
     cfg = LiveTraderConfig(symbol="BTCUSDT", timeframe="1h")
     assert cfg.symbol == "BTCUSDT"
     assert cfg.rest_url == "" or "binance" in cfg.rest_url or cfg.rest_url == ""

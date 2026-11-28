@@ -1,16 +1,16 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  name: cryptobot
-  namespace: cryptobot
+  name: kestrel
+  namespace: kestrel
   labels:
-    app.kubernetes.io/name: cryptobot
+    app.kubernetes.io/name: kestrel
     app.kubernetes.io/component: bot
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
-    name: cryptobot
+    name: kestrel
   minReplicas: 1
   maxReplicas: 5
   metrics:

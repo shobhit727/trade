@@ -13,7 +13,7 @@ Repo documents the goal of an institutional-grade retail-trading bot. Source-of-
 
 ## High-level architecture
 
-- Python orchestration: `src/cryptobot/` (44 unit test files, 30+ modules)
+- Python orchestration: `src/kestrel/` (44 unit test files, 30+ modules)
 - Rust: `Cargo.toml` workspace with 7 crates (`core`, `features`, `risk`, `stats`, `orderbook`, `backtest`, `py`) with PyO3 0.29; fmt/clippy/test green on stable 1.97+
 - Storage: TimescaleDB (prod), SQLite (in-process), Parquet (local)
 - Cache/Bus: Redis (intended), asyncio EventBus (in-process)
@@ -23,22 +23,22 @@ Repo documents the goal of an institutional-grade retail-trading bot. Source-of-
 
 ## Current state (verified)
 
-- `src/cryptobot/core/`: events, bus, clock, state, portfolio — implemented.
-- `src/cryptobot/data/`: ingestion, storage, cleaning, features (re-export of ml) — implemented.
-- `src/cryptobot/backtest/`: engine, metrics, simulator, validation (real math), reporting (HTML), runner (end-to-end), data (CSV/Parquet/TimescaleDB/synthetic) — implemented.
-- `src/cryptobot/utils/`: logging, decorators (jitter clamped, circuit_breaker raises), types, health_server — implemented.
-- `src/cryptobot/market_data/manager.py`: Binance WS client with fallback to `default_symbol` and `["1m"]` (B044).
-- `src/cryptobot/strategies/`: BaseStrategy, registry, **6 concrete strategies** (mean_reversion, trend_following, stat_arb, funding_arb, market_making, ml_strategy) — all implemented. YAML `strategies.enabled` now wired via `load_strategies_from_config` (B057/B059).
-- `src/cryptobot/risk/`: limits, sizing, kill_switch, manager (B060/B061 notional price > 0), correlation — implemented.
-- `src/cryptobot/execution/`: engine (B040 ORDER_REJECTED), algorithms (TWAP/VWAP/POV/IS/Iceberg/sweep/arrival/vwap_schedule), router (SmartOrderRouter), adverse_selection (AdverseSelectionGuard), venue/base+simulated+binance — implemented.
-- `src/cryptobot/monitoring/`: metrics (Gauge for PnL, B025), alerting (lazy init B031, shared executor B067), health (async-aware, runtime mutators B043), dashboard — implemented. **`metrics` + `alerting` are optional-deps-tolerant** (B051 resolved 2026-07-31): no-op `_NoOpMetric` stubs when `prometheus_client` missing; `aiohttp` deferred to per-channel `_send` methods.
-- `src/cryptobot/cli/main.py`: argparse with `validate`, `paper`, `bot`, `serve` subcommands — implemented (`serve` starts `HealthServer`).
-- `src/cryptobot/ml/`: features (8), models/direction (sklearn logreg + numpy fallback; train stats persisted, B065), online (WalkForwardTrainer + DriftDetector) — implemented. volatility/regime/ensemble still missing.
+- `src/kestrel/core/`: events, bus, clock, state, portfolio — implemented.
+- `src/kestrel/data/`: ingestion, storage, cleaning, features (re-export of ml) — implemented.
+- `src/kestrel/backtest/`: engine, metrics, simulator, validation (real math), reporting (HTML), runner (end-to-end), data (CSV/Parquet/TimescaleDB/synthetic) — implemented.
+- `src/kestrel/utils/`: logging, decorators (jitter clamped, circuit_breaker raises), types, health_server — implemented.
+- `src/kestrel/market_data/manager.py`: Binance WS client with fallback to `default_symbol` and `["1m"]` (B044).
+- `src/kestrel/strategies/`: BaseStrategy, registry, **6 concrete strategies** (mean_reversion, trend_following, stat_arb, funding_arb, market_making, ml_strategy) — all implemented. YAML `strategies.enabled` now wired via `load_strategies_from_config` (B057/B059).
+- `src/kestrel/risk/`: limits, sizing, kill_switch, manager (B060/B061 notional price > 0), correlation — implemented.
+- `src/kestrel/execution/`: engine (B040 ORDER_REJECTED), algorithms (TWAP/VWAP/POV/IS/Iceberg/sweep/arrival/vwap_schedule), router (SmartOrderRouter), adverse_selection (AdverseSelectionGuard), venue/base+simulated+binance — implemented.
+- `src/kestrel/monitoring/`: metrics (Gauge for PnL, B025), alerting (lazy init B031, shared executor B067), health (async-aware, runtime mutators B043), dashboard — implemented. **`metrics` + `alerting` are optional-deps-tolerant** (B051 resolved 2026-07-31): no-op `_NoOpMetric` stubs when `prometheus_client` missing; `aiohttp` deferred to per-channel `_send` methods.
+- `src/kestrel/cli/main.py`: argparse with `validate`, `paper`, `bot`, `serve` subcommands — implemented (`serve` starts `HealthServer`).
+- `src/kestrel/ml/`: features (8), models/direction (sklearn logreg + numpy fallback; train stats persisted, B065), online (WalkForwardTrainer + DriftDetector) — implemented. volatility/regime/ensemble still missing.
 - `tests/unit/`: 22 test files covering all major modules.
 - `docker-compose.yml`: full stack. Test profile ✅. Default profile ✅.
 - `deploy/k8s/`: namespace, ConfigMap, Secret, PVC, Deployment, **Service (ClusterIP)**, **HPA (v2 CPU/memory)**, kustomization. (B053)
 - `migrations/`: `001_extension.sql`, `002_hypertables.sql`.
-- `Cargo.toml` + 1 crate: `cryptobot-core` with `lib.rs` stub + unit test. `cargo build` + `cargo test` clean. Sibling crates deleted until each gets a manifest.
+- `Cargo.toml` + 1 crate: `kestrel-core` with `lib.rs` stub + unit test. `cargo build` + `cargo test` clean. Sibling crates deleted until each gets a manifest.
 - `pyproject.toml`: setuptools build + CLI entry.
 
 ## Notable resolved discrepancies (audit v1 → v2)
@@ -53,12 +53,12 @@ Repo documents the goal of an institutional-grade retail-trading bot. Source-of-
 - ~~Backtest equity double-counts unrealized PnL~~ → fixed (B063/B064).
 - ~~ML walk-forward data leakage~~ → fixed (B065).
 - ~~Health check `settings.exchange.symbols` empty~~ → fixed (B044/B066).
-- ~~SQLite DB at `/app/cryptobot.db` not in mounted volume~~ → fixed (B069).
+- ~~SQLite DB at `/app/kestrel.db` not in mounted volume~~ → fixed (B069).
 
 ## Remaining real gaps
 
 - ~~`Cargo.toml [workspace] members` lists 7; only 1 has a manifest. `cargo build` fails until trimmed or per-crate manifests added.~~ → **resolved 2026-08-04** (workspace re-expanded to 7 real crates — core/features/risk/stats/orderbook/backtest/py — with PyO3 0.29; fmt/clippy/test green). Note: `.cargo/config.toml` deliberately has no `target-cpu=native` (proc-macro SIGILL across runner CPUs).
-- ~~6 dead empty dirs under `src/cryptobot/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/`.~~ → **resolved 2026-07-31** (dirs removed).
+- ~~6 dead empty dirs under `src/kestrel/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/`.~~ → **resolved 2026-07-31** (dirs removed).
 - ~~`monitoring/__init__.py` eager-imports metrics~~ → resolved 2026-07-31 (B051: no-op `_NoOpMetric` stub + lazy aiohttp; `monitoring/__init__.py` lazy via `__getattr__`).
 - ~~ML models `volatility.py`, `regime.py`, `ensemble.py` still missing.~~ → **resolved** (all implemented; volatility/regime disabled in YAML until validated).
 

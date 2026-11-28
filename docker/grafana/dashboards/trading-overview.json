@@ -1,7 +1,7 @@
 {
   "dashboard": {
-    "title": "Cryptobot - Trading Overview",
-    "tags": ["cryptobot", "trading"],
+    "title": "Kestrel - Trading Overview",
+    "tags": ["kestrel", "trading"],
     "timezone": "utc",
     "refresh": "10s",
     "panels": [
@@ -11,7 +11,7 @@
         "type": "stat",
         "targets": [
           {
-            "expr": "cryptobot_total_equity_usd",
+            "expr": "kestrel_total_equity_usd",
             "legendFormat": "Total Equity"
           }
         ],
@@ -36,7 +36,7 @@
         "type": "stat",
         "targets": [
           {
-            "expr": "sum by (strategy) (cryptobot_daily_pnl_usd)",
+            "expr": "sum by (strategy) (kestrel_daily_pnl_usd)",
             "legendFormat": "{{strategy}}"
           }
         ],
@@ -62,7 +62,7 @@
         "type": "stat",
         "targets": [
           {
-            "expr": "sum by (strategy, symbol, side) (cryptobot_positions_open)",
+            "expr": "sum by (strategy, symbol, side) (kestrel_positions_open)",
             "legendFormat": "{{strategy}} {{symbol}} {{side}}"
           }
         ],
@@ -88,7 +88,7 @@
         "type": "stat",
         "targets": [
           {
-            "expr": "cryptobot_risk_exposure_pct{strategy=\"portfolio\"} * 100",
+            "expr": "kestrel_risk_exposure_pct{strategy=\"portfolio\"} * 100",
             "legendFormat": "Exposure %"
           }
         ],
@@ -114,7 +114,7 @@
         "type": "stat",
         "targets": [
           {
-            "expr": "cryptobot_max_drawdown_pct * 100",
+            "expr": "kestrel_max_drawdown_pct * 100",
             "legendFormat": "Max DD"
           }
         ],
@@ -140,7 +140,7 @@
         "type": "stat",
         "targets": [
           {
-            "expr": "cryptobot_risk_kill_switch_active",
+            "expr": "kestrel_risk_kill_switch_active",
             "legendFormat": "Kill Switch"
           }
         ],
@@ -166,7 +166,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "cryptobot_total_equity_usd",
+            "expr": "kestrel_total_equity_usd",
             "legendFormat": "Equity"
           }
         ],
@@ -184,7 +184,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "cryptobot_daily_pnl_usd",
+            "expr": "kestrel_daily_pnl_usd",
             "legendFormat": "{{strategy}}"
           }
         ],
@@ -202,7 +202,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "rate(cryptobot_orders_total[5m])",
+            "expr": "rate(kestrel_orders_total[5m])",
             "legendFormat": "{{strategy}} {{symbol}} {{side}} {{status}}"
           }
         ],
@@ -220,7 +220,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "histogram_quantile(0.95, rate(cryptobot_execution_latency_seconds_bucket[5m]))",
+            "expr": "histogram_quantile(0.95, rate(kestrel_execution_latency_seconds_bucket[5m]))",
             "legendFormat": "{{venue}} {{symbol}}"
           }
         ],
@@ -246,7 +246,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "histogram_quantile(0.95, rate(cryptobot_market_data_latency_seconds_bucket[5m]))",
+            "expr": "histogram_quantile(0.95, rate(kestrel_market_data_latency_seconds_bucket[5m]))",
             "legendFormat": "{{source}} {{symbol}} {{type}}"
           }
         ],
@@ -272,22 +272,22 @@
         "type": "table",
         "targets": [
           {
-            "expr": "cryptobot_sharpe_ratio",
+            "expr": "kestrel_sharpe_ratio",
             "legendFormat": "{{strategy}} Sharpe",
             "format": "table"
           },
           {
-            "expr": "cryptobot_sortino_ratio",
+            "expr": "kestrel_sortino_ratio",
             "legendFormat": "{{strategy}} Sortino",
             "format": "table"
           },
           {
-            "expr": "cryptobot_win_rate_pct",
+            "expr": "kestrel_win_rate_pct",
             "legendFormat": "{{strategy}} Win Rate",
             "format": "table"
           },
           {
-            "expr": "cryptobot_profit_factor",
+            "expr": "kestrel_profit_factor",
             "legendFormat": "{{strategy}} Profit Factor",
             "format": "table"
           }
@@ -305,7 +305,7 @@
         "type": "piechart",
         "targets": [
           {
-            "expr": "sum by (strategy) (cryptobot_position_size_usd)",
+            "expr": "sum by (strategy) (kestrel_position_size_usd)",
             "legendFormat": "{{strategy}}",
             "format": "table"
           }
@@ -323,7 +323,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "rate(cryptobot_errors_total[5m])",
+            "expr": "rate(kestrel_errors_total[5m])",
             "legendFormat": "{{component}} {{error_type}}"
           }
         ],

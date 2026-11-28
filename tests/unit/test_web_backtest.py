@@ -6,7 +6,7 @@ import threading
 
 import pytest
 
-from cryptobot.monitoring.web_backtest import (
+from kestrel.monitoring.web_backtest import (
     BacktestJobManager,
     get_backtest_manager,
     list_strategy_names,
@@ -96,7 +96,7 @@ def test_singleton_manager():
 async def test_single_algo_backtest_produces_metrics():
     from decimal import Decimal
 
-    from cryptobot.backtest.runner import make_strategy, run_backtest
+    from kestrel.backtest.runner import make_strategy, run_backtest
 
     bars = load_bars("BTCUSDT", "1d")
     res = await run_backtest(bars[:120], make_strategy("dual_moving_average"),
@@ -109,8 +109,8 @@ async def test_single_algo_backtest_produces_metrics():
 def test_two_leg_strategies_degrade_gracefully_on_bar_feed():
     from decimal import Decimal
 
-    from cryptobot.backtest.runner import make_strategy
-    from cryptobot.execution.adverse_selection import TopOfBook
+    from kestrel.backtest.runner import make_strategy
+    from kestrel.execution.adverse_selection import TopOfBook
 
     fa = make_strategy("funding_arbitrage")
     assert fa.feed("BTCUSDT", 50000.0) is None
@@ -127,10 +127,10 @@ def test_flip_order_exposure_nets_against_current_position():
     import asyncio
     from decimal import Decimal
 
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
-    from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
-    from cryptobot.execution.engine import ExecutionEngine, build_venue
-    from cryptobot.risk.manager import RiskManager
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.portfolio import PortfolioManager, PortfolioMode
+    from kestrel.execution.engine import ExecutionEngine, build_venue
+    from kestrel.risk.manager import RiskManager
 
     async def scenario():
         pm = PortfolioManager(PortfolioMode.PAPER)

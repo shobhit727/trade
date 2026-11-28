@@ -11,7 +11,7 @@
 | B002 | `backtest/metrics.py` | `BacktestMetricsRecorder` called missing `calculate_sortino_ratio`. | Added. |
 | B003 | `backtest/metrics.py` | Drawdown divided by zero when peak=0. | Replace 0 with NaN, fillna(0) before max. |
 | B004 | `backtest/engine.py` | `Position`/`PositionSide` not imported. | Added. |
-| B005 | `backtest/engine.py` | `from cryptobot.core.bus import bus` failed (no module-level `bus`). | Removed. |
+| B005 | `backtest/engine.py` | `from kestrel.core.bus import bus` failed (no module-level `bus`). | Removed. |
 | B006 | `backtest/engine.py` | `avg_win`/`avg_loss` divide-by-zero if all wins or all losses. | Guarded. |
 | B007 | `backtest/engine.py` | `profit_factor` was avg/avg, not gross/gross. | Rewrote. |
 | B008 | `backtest/engine.py` | String side compare used literal `"LONG"`. | Use `PositionSide.LONG`. |
@@ -28,7 +28,7 @@
 | B019 | `requirements/prod.txt` | `monero-rpc==0.3.0` incompatible with Python 3.11+ and unused. | Removed. |
 | B020 | `tests/unit/test_core_foundation.py` | Tests referenced nonexistent APIs. | Replaced with real smoke tests. |
 | B021 | `Dockerfile` | Missing. | Created. |
-| B022 | `docker-compose.yml` | No test service. | Added `cryptobot-test` in profile `test`. |
+| B022 | `docker-compose.yml` | No test service. | Added `kestrel-test` in profile `test`. |
 | B023 | `.dockerignore` | Large `monitoring/` files in context. | Added minimal context. |
 | B024 | `core/state.py` | If `sqlite3` unavailable, persistence silently no-ops. | Log warning on import fail. |
 | B025 | `monitoring/metrics.py` | `record_pnl(..., realized_pnl=...)` uses Prometheus `Counter` which cannot decrement. | `total_pnl` is now `Gauge`. |
@@ -57,8 +57,8 @@
 | B048 | `risk/manager.py` | `RiskCheckResult.to_event` converted `Decimal` to `float`. | Payload now carries `str(Decimal)` to preserve precision. |
 | B049 | `strategies/base.py` | `StrategyRegistry.__new__` printed on import. | Removed. |
 | B050 | `config.py` | `Settings(extra="ignore")` swallowed YAML mismatch. | Added `_flatten_yaml` and `Settings.from_yaml_safe`. |
-| B051 | `monitoring/metrics.py` + `monitoring/alerting.py` | `metrics.py` imported `prometheus_client` at module level (line 10) and constructed ~80 Prometheus objects; `alerting.py` imported `aiohttp` at module level. In environments without these packages, `import cryptobot.monitoring.metrics` or `import cryptobot.monitoring.alerting` would crash, blocking any code (incl. tests) that did `from cryptobot.monitoring import ...`. | **Resolved 2026-07-31**: wrapped `from prometheus_client import ...` in `metrics.py` with try/except + `_NoOpMetric` stub classes (`inc`/`set`/`observe`/`labels` are no-ops); `PROMETHEUS_AVAILABLE` flag exposed. `alerting.py` removed module-level `import aiohttp`; `aiohttp` is now imported lazily inside `TelegramChannel._send_async` / `DiscordChannel._send_async` / `PagerDutyChannel._send_async`. `monitoring/__init__.py` already used `__getattr__` for lazy submodule export. New test `tests/unit/test_monitoring_lazy_imports.py` (6 tests) verifies: (a) package facade imports with no eager deps; (b) `alerting` module imports without aiohttp; (c) AST-level check that `aiohttp` is not imported at alerting module level; (d) noop fallback classes exercised in a subprocess with broken-stub injection. |
-| **NEW** | `Cargo.toml [workspace] members` + 6 empty `crates/*` | `cargo build` fails: workspace declared 7 members; only `cryptobot-core` had a `Cargo.toml`. | **Resolved 2026-08-04**: workspace re-expanded to 7 real crates (core/features/risk/stats/orderbook/backtest/py) with PyO3 0.29; fmt/clippy/test green on stable 1.97+. (Intermediate 2026-07-31 step: trimmed members + stub lib.rs — superseded.) Note: `[target.*] rustflags` (`-C target-cpu=native`) later REMOVED from `.cargo/config.toml` on 2026-08-06 — it breaks cached builds across heterogeneous runner CPUs (proc-macro `.so` SIGILL). |
+| B051 | `monitoring/metrics.py` + `monitoring/alerting.py` | `metrics.py` imported `prometheus_client` at module level (line 10) and constructed ~80 Prometheus objects; `alerting.py` imported `aiohttp` at module level. In environments without these packages, `import kestrel.monitoring.metrics` or `import kestrel.monitoring.alerting` would crash, blocking any code (incl. tests) that did `from kestrel.monitoring import ...`. | **Resolved 2026-07-31**: wrapped `from prometheus_client import ...` in `metrics.py` with try/except + `_NoOpMetric` stub classes (`inc`/`set`/`observe`/`labels` are no-ops); `PROMETHEUS_AVAILABLE` flag exposed. `alerting.py` removed module-level `import aiohttp`; `aiohttp` is now imported lazily inside `TelegramChannel._send_async` / `DiscordChannel._send_async` / `PagerDutyChannel._send_async`. `monitoring/__init__.py` already used `__getattr__` for lazy submodule export. New test `tests/unit/test_monitoring_lazy_imports.py` (6 tests) verifies: (a) package facade imports with no eager deps; (b) `alerting` module imports without aiohttp; (c) AST-level check that `aiohttp` is not imported at alerting module level; (d) noop fallback classes exercised in a subprocess with broken-stub injection. |
+| **NEW** | `Cargo.toml [workspace] members` + 6 empty `crates/*` | `cargo build` fails: workspace declared 7 members; only `kestrel-core` had a `Cargo.toml`. | **Resolved 2026-08-04**: workspace re-expanded to 7 real crates (core/features/risk/stats/orderbook/backtest/py) with PyO3 0.29; fmt/clippy/test green on stable 1.97+. (Intermediate 2026-07-31 step: trimmed members + stub lib.rs — superseded.) Note: `[target.*] rustflags` (`-C target-cpu=native`) later REMOVED from `.cargo/config.toml` on 2026-08-06 — it breaks cached builds across heterogeneous runner CPUs (proc-macro `.so` SIGILL). |
 | B060 | `risk/manager.py:43-44` | Notional check bypassed for market orders. | Added `notional_price > 0` check; skip notional when no valid price. |
 | B061 | `execution/engine.py:40` | `check_order(order, order.price)` passed `None` for market orders. | Fetch market price via `venue.get_price()` for market orders before risk check. |
 | B062 | `backtest/engine.py:235` | `event.payload.get("price", event.payload.get("close_price", 0))` returned `"0"` if both missing. | Skip mark price update if no valid price in payload. |
@@ -68,11 +68,11 @@
 | B066 | `monitoring/health.py:443,472` | `settings.exchange.symbols` empty — health checks passed vacuously. | Fallback to `[settings.exchange.default_symbol]`. |
 | B067 | `monitoring/alerting.py:259-260` | Email sent via `run_in_executor(None, _send_sync)` — new thread per email. | Shared `ThreadPoolExecutor` (max_workers=2), lazy init + shutdown in `AlertManager.stop()`. |
 | B068 | `data/cleaning.py:88-89` | `start`/`end` defaulted to `datetime.utcnow()` if `open_time` missing. | Made `start`/`end` Optional; `None` when column missing. |
-| B069 | `core/state.py:202` | DB path `cryptobot.db` in cwd not in mounted volume. | Use `/app/data` if exists, else cwd. |
+| B069 | `core/state.py:202` | DB path `kestrel.db` in cwd not in mounted volume. | Use `/app/data` if exists, else cwd. |
 | B053 | `deploy/k8s/` | Missing `Service` and `HPA` resources. | `05-service.yaml` (ClusterIP) + `06-hpa.yaml` (CPU/memory HPA) added; kustomization.yaml updated. |
-| B054 | `src/cryptobot/strategies/ml_strategy.py` | File did not exist; plan.md Phase 4 claimed `[x]`. | Created `MLStrategy` + `MLStrategyConfig` using `DirectionClassifier`. |
+| B054 | `src/kestrel/strategies/ml_strategy.py` | File did not exist; plan.md Phase 4 claimed `[x]`. | Created `MLStrategy` + `MLStrategyConfig` using `DirectionClassifier`. |
 | B055 | `requirements/prod.txt` | Listed `lightgbm>=4.5` but implementation uses sklearn. | Removed `lightgbm>=4.5`. |
-| B056 | `src/cryptobot/data/features.py` | File did not exist; `ml/features.py` was canonical. | Created `data/features.py` as re-export of `cryptobot.ml.features`. |
+| B056 | `src/kestrel/data/features.py` | File did not exist; `ml/features.py` was canonical. | Created `data/features.py` as re-export of `kestrel.ml.features`. |
 | B057 | `strategies/registry.py` | `ml_strategy` missing from strategy registry map. | Added `ml_strategy` to `_STRATEGY_REGISTRY_MAP`. |
 | B058 | `configs/base.yaml` | `ml.models.direction.type: lightgbm` but implementation uses sklearn. | Changed to `sklearn_logreg`; disabled `volatility`/`regime`. |
 | B059 | `configs/base.yaml` | `strategies.enabled` list not read by any code. | Added `load_strategies_from_config()` with `_STRATEGY_REGISTRY_MAP`. |
@@ -120,7 +120,7 @@
 | [#41](https://github.com/shobhit727/trade/issues/41) | risk/rust | NaN passes all Rust limit checks; Kelly −inf; vol_target unbounded leverage. |
 | [#42](https://github.com/shobhit727/trade/issues/42) | rust | Backtest engine/runner/validation/reporting modules dead code referencing nonexistent core APIs. |
 | [#43](https://github.com/shobhit727/trade/issues/43) | execution | BinanceVenue retries non-retryable errors / can double-send market orders; stop types likely invalid via ccxt unified API. |
-| [#44](https://github.com/shobhit727/trade/issues/44) | cli | `cryptobot ml` crashes: `build_features(bars)` + `DirectionClassifier(horizon=)` misuse. |
+| [#44](https://github.com/shobhit727/trade/issues/44) | cli | `kestrel ml` crashes: `build_features(bars)` + `DirectionClassifier(horizon=)` misuse. |
 
 ### Medium/Low (grouped sweep issues)
 

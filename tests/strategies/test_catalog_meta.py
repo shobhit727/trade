@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.meta_strategy import MetaStrategy
+from kestrel.strategies.catalog.meta_strategy import MetaStrategy
 
 
 def _series(up: bool):

@@ -5,9 +5,9 @@ from datetime import datetime, timezone
 import asyncio
 
 def test_trader_deep3(tmp_path: Path):
-    from cryptobot.live.trader import LiveTrader, LiveTraderConfig
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType, KlineEvent
-    from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
+    from kestrel.live.trader import LiveTrader, LiveTraderConfig
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType, KlineEvent
+    from kestrel.core.portfolio import PortfolioManager, PortfolioMode
     tem = tmp_path / "tem" / "trader4.txt"
     tem.parent.mkdir(parents=True, exist_ok=True)
     cfg = LiveTraderConfig(symbol="ETHUSDT", timeframe="1h", mode="paper")
@@ -27,7 +27,7 @@ def test_trader_deep3(tmp_path: Path):
         # TrendFollowingStrategy.feed doesn't accept ts parameter
         pass
     # test _rescale_order with flip
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
     order = OrderEvent(symbol="BTCUSDT", side=OrderSide.BUY, type=OrderType.MARKET, quantity=Decimal("1"), strategy="test", payload={"flip": True})
     trader._rescale_order(order, Decimal("50000"))
     assert order.quantity is not None

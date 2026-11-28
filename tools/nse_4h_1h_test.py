@@ -25,8 +25,8 @@ import pandas as pd
 
 logging.disable(logging.CRITICAL)
 
-from cryptobot.backtest.metrics import PerformanceMetrics  # noqa: E402
-from cryptobot.backtest.runner import OhlcvBar, make_strategy, run_backtest  # noqa: E402
+from kestrel.backtest.metrics import PerformanceMetrics  # noqa: E402
+from kestrel.backtest.runner import OhlcvBar, make_strategy, run_backtest  # noqa: E402
 
 OUT_MD = Path("PROJECT_MEMORY/41_NSE_4h_1h_Test.md")
 ALGOS = [("trend_following", {"fast": 5, "slow": 12}),

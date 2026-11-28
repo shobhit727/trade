@@ -11,8 +11,8 @@ from __future__ import annotations
 
 import pytest
 
-from cryptobot.backtest.runner import make_strategy
-from cryptobot.strategies.registry import _STRATEGY_REGISTRY_MAP
+from kestrel.backtest.runner import make_strategy
+from kestrel.strategies.registry import _STRATEGY_REGISTRY_MAP
 
 # Two-leg / order-book strategies need bespoke feed signatures -> covered elsewhere
 SKIP = {"market_making", "funding_arbitrage", "statistical_arbitrage", "ml_strategy"}

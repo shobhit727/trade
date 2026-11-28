@@ -5,7 +5,7 @@ evaluated. Nothing outside this list gets a performance number in this study.
 
 ## The source strategy
 
-`src/cryptobot/strategies/catalog/distance_moving_average.py`
+`src/kestrel/strategies/catalog/distance_moving_average.py`
 
 ```python
 dev = (close - sma(close, period)) / sma(close, period)

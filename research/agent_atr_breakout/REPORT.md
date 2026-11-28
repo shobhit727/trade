@@ -10,7 +10,7 @@
 
 ## 1. Strategy and signal
 
-`src/cryptobot/strategies/catalog/atr_breakout_strategy.py` emits a per-symbol
+`src/kestrel/strategies/catalog/atr_breakout_strategy.py` emits a per-symbol
 time-series signal:
 
 ```

@@ -1,4 +1,4 @@
-from cryptobot.utils.health_server import _price_chart_svg, _sparkline_svg, render_dashboard_html
+from kestrel.utils.health_server import _price_chart_svg, _sparkline_svg, render_dashboard_html
 
 
 def test_sparkline_empty_and_flat():

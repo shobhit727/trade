@@ -2,20 +2,20 @@
 import numpy as np
 import pytest
 
-from cryptobot.backtest.reporting import (
+from kestrel.backtest.reporting import (
     compute_drawdown_series,
     equity_curve_from_trades,
     generate_report,
     render_trade_distribution,
     sharpe_ratio,
 )
-from cryptobot.backtest.validation import (
+from kestrel.backtest.validation import (
     deflated_sharpe,
     monte_carlo_significance,
     run_validation,
     walk_forward_returns,
 )
-from cryptobot.execution.venue.simulated import SimulatedVenue
+from kestrel.execution.venue.simulated import SimulatedVenue
 
 
 def _returns(seed: int = 0, n: int = 200) -> list[float]:
@@ -51,7 +51,7 @@ def test_deflated_sharpe_shape():
 def test_simulated_venue_charges_fees_and_slippage():
     from decimal import Decimal
 
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
 
     venue = SimulatedVenue(
         prices={"BTCUSDT": Decimal("100")},

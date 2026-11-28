@@ -5,7 +5,7 @@
 | Field | Value |
 |-------|-------|
 | Assigned strategy | `triple_moving_average` |
-| Source | `src/cryptobot/strategies/catalog/triple_moving_average.py` |
+| Source | `src/kestrel/strategies/catalog/triple_moving_average.py` |
 | Strategy class | `TripleMaStrategy` (`name = "triple_ma"`), defaults fast=5 / mid=15 / slow=30 |
 | Harness | `research/agent_triple_ma/run.py` (protocol), `diag.py` + `diag2.py` (TRAIN-only diagnostics), `verify_signal.py` (fidelity proof) |
 | Raw numbers | `research/agent_triple_ma/results.json` |
@@ -389,7 +389,7 @@ strictness of a "triple" crossover makes an already-redundant filter worse.
 
 ## 8. Bugs and harness findings
 
-**No bug found in `src/nsealgo/**` or `src/cryptobot/**`.** I did not modify either. Two
+**No bug found in `src/nsealgo/**` or `src/kestrel/**`.** I did not modify either. Two
 findings are worth recording:
 
 **(a) Harness footgun, not a bug — a sparse score silently produces a half-cash book.**

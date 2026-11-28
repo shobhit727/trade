@@ -1,7 +1,7 @@
 """Emit one module + one test per catalog strategy from a compact spec table.
 
 Run: `python tools/gen_catalog.py`. Each strategy becomes its own file under
-src/cryptobot/strategies/catalog/ plus tests/strategies/test_catalog_<name>.py.
+src/kestrel/strategies/catalog/ plus tests/strategies/test_catalog_<name>.py.
 Authoring-time tool; generated files are the shipped artifacts.
 """
 
@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "src" / "cryptobot" / "strategies" / "catalog"
+SRC = ROOT / "src" / "kestrel" / "strategies" / "catalog"
 TESTS = ROOT / "tests" / "strategies"
 
 MODULE_TMPL = """'''NAME'''
@@ -21,8 +21,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from decimal import Decimal
 
-from cryptobot.strategies.indicators import IMPORTS
-from cryptobot.strategies.signal_base import SignalStrategy
+from kestrel.strategies.indicators import IMPORTS
+from kestrel.strategies.signal_base import SignalStrategy
 
 
 @dataclass
@@ -48,7 +48,7 @@ TEST_TREND_TMPL = '''"""Tests for catalog strategy KEY."""
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.KEY import STRAT
+from kestrel.strategies.catalog.KEY import STRAT
 
 
 def _series(up: bool):
@@ -76,7 +76,7 @@ from __future__ import annotations
 
 import math
 
-from cryptobot.strategies.catalog.KEY import STRAT
+from kestrel.strategies.catalog.KEY import STRAT
 
 
 def _series(up: bool):
@@ -103,7 +103,7 @@ TEST_VOL_TMPL = '''"""Tests for catalog strategy KEY."""
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.KEY import STRAT
+from kestrel.strategies.catalog.KEY import STRAT
 
 
 def test_KEY_expansion_follows_spike():
@@ -124,7 +124,7 @@ TEST_FLOW_TMPL = '''"""Tests for catalog strategy KEY."""
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.KEY import STRAT
+from kestrel.strategies.catalog.KEY import STRAT
 
 
 def _flow(up: bool):
@@ -205,11 +205,11 @@ def build_module(spec: dict) -> str:
     imports = spec["imports"].strip()
     if imports:
         code = code.replace(
-            "from cryptobot.strategies.indicators import IMPORTS\n",
-            f"from cryptobot.strategies.indicators import {imports}\n",
+            "from kestrel.strategies.indicators import IMPORTS\n",
+            f"from kestrel.strategies.indicators import {imports}\n",
         )
     else:
-        code = code.replace("from cryptobot.strategies.indicators import IMPORTS\n", "")
+        code = code.replace("from kestrel.strategies.indicators import IMPORTS\n", "")
     code = code.replace("IMPORTS", imports)
     code = code.replace("CFG", spec["cfg"])
     code = code.replace("STRAT", spec["strat_cls"])

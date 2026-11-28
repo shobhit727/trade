@@ -5,8 +5,8 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import OrderEvent, OrderSide, OrderType
-from cryptobot.execution.router import SmartOrderRouter
+from kestrel.core.events import OrderEvent, OrderSide, OrderType
+from kestrel.execution.router import SmartOrderRouter
 
 
 class _FastVenue:
@@ -24,7 +24,7 @@ class _FastVenue:
         self.submits.append(order)
         order.filled_quantity = order.quantity
         order.avg_fill_price = self._price
-        from cryptobot.core.events import OrderStatus
+        from kestrel.core.events import OrderStatus
         order.status = OrderStatus.FILLED
         order.__post_init__()
         return order
@@ -43,7 +43,7 @@ def _make_order() -> OrderEvent:
 def test_record_venue_quote_latency_no_prometheus_safe(monkeypatch):
     """Helpers must tolerate missing prometheus_client without raising."""
 
-    import cryptobot.monitoring.metrics as metrics
+    import kestrel.monitoring.metrics as metrics
 
     original = metrics.record_venue_quote_latency
 
@@ -60,7 +60,7 @@ def test_record_venue_quote_latency_no_prometheus_safe(monkeypatch):
 
 
 def test_record_routing_decision_invokes_metric(monkeypatch):
-    import cryptobot.monitoring.metrics as metrics
+    import kestrel.monitoring.metrics as metrics
 
     calls = []
 
@@ -83,7 +83,7 @@ async def test_router_records_decisions(monkeypatch):
     def fake_quote(venue, symbol, latency):
         captured.append(("quote", venue, symbol, latency))
 
-    import cryptobot.monitoring.metrics as metrics
+    import kestrel.monitoring.metrics as metrics
     metrics.record_routing_decision = fake_record
     metrics.record_venue_quote_latency = fake_quote
 
@@ -107,7 +107,7 @@ async def test_router_records_fallback_decision(monkeypatch):
     def fake_quote(venue, symbol, latency):
         pass
 
-    import cryptobot.monitoring.metrics as metrics
+    import kestrel.monitoring.metrics as metrics
     metrics.record_routing_decision = fake_record
     metrics.record_venue_quote_latency = fake_quote
 
@@ -122,13 +122,13 @@ async def test_router_records_fallback_decision(monkeypatch):
 
 
 def test_simulated_venue_records_round_trip(monkeypatch):
-    from cryptobot.execution.venue.simulated import SimulatedVenue
+    from kestrel.execution.venue.simulated import SimulatedVenue
     captured = []
 
     def fake_record(venue, symbol, order_type, latency):
         captured.append((venue, symbol, order_type, latency))
 
-    import cryptobot.monitoring.metrics as metrics
+    import kestrel.monitoring.metrics as metrics
     metrics.record_execution_latency = fake_record
     venue = SimulatedVenue(prices={"BTCUSDT": Decimal("100")})
     order = OrderEvent(order_id="x1", symbol="BTCUSDT", side=OrderSide.BUY, type=OrderType.MARKET, quantity=Decimal("1"), price=Decimal("100"))

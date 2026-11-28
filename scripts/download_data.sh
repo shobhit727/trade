@@ -11,7 +11,7 @@ DAYS="${3:-365}"
 echo "Downloading $DAYS days of $SYMBOL $TIMEFRAME data..."
 python3 -c "
 from datetime import datetime, timedelta
-from cryptobot.data.ingestion import BinanceDataIngestion
+from kestrel.data.ingestion import BinanceDataIngestion
 import asyncio
 
 async def main():

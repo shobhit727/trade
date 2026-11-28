@@ -5,7 +5,7 @@
 
 ## Source of truth
 
-- `src/cryptobot/config.py` defines `Settings` (Pydantic v2 BaseSettings, `extra="ignore"`).
+- `src/kestrel/config.py` defines `Settings` (Pydantic v2 BaseSettings, `extra="ignore"`).
 - `configs/base.yaml` is loaded via `Settings.from_yaml_safe` (uses `_flatten_yaml` to translate nested groups) or `Settings.from_yaml` (legacy direct `**` spread).
 - `get_settings()` lru_cache wraps a `Settings()` instance; CLI uses `Settings.from_yaml_safe` for the YAML path.
 
@@ -50,7 +50,7 @@
 
 ## Strategies config (post-B057/B059)
 
-- `configs/base.yaml` `strategies.*.enabled` list is read by `cryptobot.strategies.registry.load_strategies_from_config`.
+- `configs/base.yaml` `strategies.*.enabled` list is read by `kestrel.strategies.registry.load_strategies_from_config`.
 - `_STRATEGY_REGISTRY_MAP` covers `mean_reversion`, `trend_following`, `statistical_arbitrage`, `funding_arbitrage`, `market_making`, `ml_strategy`.
 
 ## Historical note

@@ -8,7 +8,7 @@ are produced; the verdict at the bottom is the only thing that should be quoted.
 | item | value |
 |------|-------|
 | Assigned strategy | `volatility_scaling` |
-| Source | `src/cryptobot/strategies/catalog/volatility_scaling.py` (`VolScalingStrategy`, `name = "vol_scaling"`) |
+| Source | `src/kestrel/strategies/catalog/volatility_scaling.py` (`VolScalingStrategy`, `name = "vol_scaling"`) |
 | Data | `load_universe("data/nse")` — 48 symbols, 4,625 daily bars, 2008-01-01 → 2026-10-01 |
 | Cleaning | 274,541 rows in → 208,226 out; dropped pre-2008 66,312, extreme 3; excluded `adanient`, `jiofin` |
 | TRAIN | 2016-01-01 → 2023-12-31 |

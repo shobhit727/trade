@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from cryptobot.live.nse_powerhour import PowerHourTrader, pick_power_hour
+from kestrel.live.nse_powerhour import PowerHourTrader, pick_power_hour
 
 
 def _bars(close=100.0, qualifying=True, n=20):
@@ -40,7 +40,7 @@ def test_pick_requires_above_rising_vwap():
 def test_entry_opens_equal_weight_and_latches(tmp_path, monkeypatch):
     b = PowerHourTrader(["A", "B"], capital=10_000.0, port=8089,
                         state_file=tmp_path / "p.json")
-    monkeypatch.setattr("cryptobot.live.nse_powerhour.fetch_bars",
+    monkeypatch.setattr("kestrel.live.nse_powerhour.fetch_bars",
                         lambda s: _bars(100.0))
     b._ist_now = lambda: __import__("datetime").datetime(
         2026, 8, 26, 14, 0, tzinfo=__import__("zoneinfo").ZoneInfo("Asia/Kolkata"))
@@ -54,7 +54,7 @@ def test_entry_opens_equal_weight_and_latches(tmp_path, monkeypatch):
 def test_exit_flattens_and_records_pnl(tmp_path, monkeypatch):
     b = PowerHourTrader(["A"], capital=10_000.0, port=8088,
                         state_file=tmp_path / "p.json")
-    monkeypatch.setattr("cryptobot.live.nse_powerhour.fetch_bars",
+    monkeypatch.setattr("kestrel.live.nse_powerhour.fetch_bars",
                         lambda s: _bars(100.0))
     b._ist_now = lambda: __import__("datetime").datetime(
         2026, 8, 26, 14, 0, tzinfo=__import__("zoneinfo").ZoneInfo("Asia/Kolkata"))
@@ -81,7 +81,7 @@ def test_flat_by_close_no_carryover(tmp_path, monkeypatch):
     """After exit phase, next day starts from cash only."""
     b = PowerHourTrader(["A"], capital=5_000.0, port=8087,
                         state_file=tmp_path / "p.json")
-    monkeypatch.setattr("cryptobot.live.nse_powerhour.fetch_bars",
+    monkeypatch.setattr("kestrel.live.nse_powerhour.fetch_bars",
                         lambda s: _bars(100.0))
     ISTz = __import__("zoneinfo").ZoneInfo("Asia/Kolkata")
     dt = __import__("datetime")

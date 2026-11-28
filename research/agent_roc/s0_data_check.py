@@ -50,7 +50,7 @@ def main() -> None:
     # The library consumes a *contiguous* close list, so parity must be checked on a
     # NaN-free per-symbol series — comparing it against the union-calendar panel
     # would compare different bar indices.
-    from cryptobot.strategies.indicators import roc as roc_lib
+    from kestrel.strategies.indicators import roc as roc_lib
 
     probes = 0
     max_err = 0.0

@@ -5,8 +5,8 @@ from decimal import Decimal
 from datetime import datetime, timezone
 
 def test_state_manager_order_position(tmp_path: Path):
-    from cryptobot.core.state import StateManager, Order, Position
-    from cryptobot.core.events import OrderSide, OrderStatus, OrderType, PositionSide
+    from kestrel.core.state import StateManager, Order, Position
+    from kestrel.core.events import OrderSide, OrderStatus, OrderType, PositionSide
     sm = StateManager()
     sm._positions.clear()
     sm._orders.clear()
@@ -25,7 +25,7 @@ def test_state_manager_order_position(tmp_path: Path):
     assert "tem" in str(p)
 
 def test_portfolio_extra(tmp_path: Path):
-    from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
+    from kestrel.core.portfolio import PortfolioManager, PortfolioMode
     import asyncio
     pm = PortfolioManager(PortfolioMode.BACKTEST)
     async def _run():

@@ -9,8 +9,8 @@ import pytest
 
 @pytest.mark.asyncio
 async def test_trader_breach2(tmp_path: Path):
-    from cryptobot.live.trader import LiveTrader, LiveTraderConfig
-    from cryptobot.core.events import KlineEvent, OrderEvent, OrderSide, OrderType
+    from kestrel.live.trader import LiveTrader, LiveTraderConfig
+    from kestrel.core.events import KlineEvent, OrderEvent, OrderSide, OrderType
     tem = tmp_path / "tem" / "trader_breach2.json"
     tem.parent.mkdir(parents=True, exist_ok=True)
     cfg = LiveTraderConfig(symbol="BTCUSDT", timeframe="1m", mode="paper", warmup_bars=2)

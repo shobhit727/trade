@@ -5,7 +5,7 @@ from decimal import Decimal
 from unittest.mock import patch
 
 def test_basket_deep2(tmp_path: Path):
-    from cryptobot.live.nse_basket import NseBasket, BasketState
+    from kestrel.live.nse_basket import NseBasket, BasketState
     tem = tmp_path / "tem" / "basket3.json"
     tem.parent.mkdir(parents=True, exist_ok=True)
     # test breaker

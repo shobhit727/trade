@@ -1,7 +1,7 @@
 """Shared helpers for the atr_trailing_stop NSE validation run.
 
 Strategy under test (verbatim logic from
-`src/cryptobot/strategies/catalog/atr_trailing_stop.py`):
+`src/kestrel/strategies/catalog/atr_trailing_stop.py`):
 
     b = ATR(high, low, close, period)            # mean of last `period` true ranges
     m = SMA(close, period)

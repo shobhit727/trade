@@ -1,15 +1,15 @@
-# Cryptobot — Complete Codebase Documentation
+# Kestrel — Complete Codebase Documentation
 
 ## Overview
 
-Cryptobot is an elite quantitative trading system built with Python 3.14+ (async/await) and a Rust workspace. It implements a full trading stack: market data ingestion, risk management, strategy execution, backtesting, and observability.
+Kestrel is an elite quantitative trading system built with Python 3.14+ (async/await) and a Rust workspace. It implements a full trading stack: market data ingestion, risk management, strategy execution, backtesting, and observability.
 
 ---
 
 ## Directory Structure
 
 ```
-├── src/cryptobot/           # Python package (src-layout)
+├── src/kestrel/           # Python package (src-layout)
 │   ├── backtest/            # Engine, runner, metrics, validation, funding/carry, parallel sweeps
 │   ├── cli/                 # Command-line interface (main.py)
 │   ├── core/                # Events, bus, clock, portfolio, state
@@ -23,13 +23,13 @@ Cryptobot is an elite quantitative trading system built with Python 3.14+ (async
 │   ├── strategies/          # Base + implementations + catalog/ (84 signal strategies)
 │   └── utils/               # Logging, decorators, types, health server
 ├── crates/                  # Rust workspace (root Cargo.toml): 7 crates
-│   ├── cryptobot-core       # Primitives (OhlcvBar, decimal helpers)
-│   ├── cryptobot-features   # Indicators: trend, mean-reversion, volatility
-│   ├── cryptobot-risk       # Sizing (Kelly/vol-target), limits, portfolio optimization
-│   ├── cryptobot-stats      # Walk-forward accuracy, math helpers
-│   ├── cryptobot-orderbook  # Book model, VPIN
-│   ├── cryptobot-backtest   # Metrics (+PyO3 bindings); engine modules currently dead code (#42)
-│   └── cryptobot-py         # PyO3 0.29 bindings crate (cryptobot_rs)
+│   ├── kestrel-core       # Primitives (OhlcvBar, decimal helpers)
+│   ├── kestrel-features   # Indicators: trend, mean-reversion, volatility
+│   ├── kestrel-risk       # Sizing (Kelly/vol-target), limits, portfolio optimization
+│   ├── kestrel-stats      # Walk-forward accuracy, math helpers
+│   ├── kestrel-orderbook  # Book model, VPIN
+│   ├── kestrel-backtest   # Metrics (+PyO3 bindings); engine modules currently dead code (#42)
+│   └── kestrel-py         # PyO3 0.29 bindings crate (kestrel_rs)
 ├── deploy/k8s/              # Kubernetes manifests
 ├── docker/                  # Docker configs (Prometheus, Grafana dashboards)
 ├── monitoring/              # Prometheus/Grafana/Loki/Alertmanager configs
@@ -43,7 +43,7 @@ Cryptobot is an elite quantitative trading system built with Python 3.14+ (async
 
 ## Module-by-Module Deep Dive
 
-### 1. `src/cryptobot/core/` — Core Primitives
+### 1. `src/kestrel/core/` — Core Primitives
 
 **Purpose:** Foundation layer. Event system, async clock, portfolio accounting, state persistence.
 
@@ -68,7 +68,7 @@ Cryptobot is an elite quantitative trading system built with Python 3.14+ (async
 
 ---
 
-### 2. `src/cryptobot/config.py` — Configuration
+### 2. `src/kestrel/config.py` — Configuration
 
 **Purpose:** Pydantic Settings with YAML + env override.
 
@@ -84,7 +84,7 @@ BINANCE_API_KEY=xyz           # Sets settings.binance.api_key
 
 ---
 
-### 3. `src/cryptobot/data/` — Data Layer
+### 3. `src/kestrel/data/` — Data Layer
 
 | File | Purpose |
 |------|---------|
@@ -96,7 +96,7 @@ BINANCE_API_KEY=xyz           # Sets settings.binance.api_key
 
 ---
 
-### 4. `src/cryptobot/market_data/` — Market Data Manager
+### 4. `src/kestrel/market_data/` — Market Data Manager
 
 | File | Purpose |
 |------|---------|
@@ -109,7 +109,7 @@ BINANCE_API_KEY=xyz           # Sets settings.binance.api_key
 
 ---
 
-### 5. `src/cryptobot/execution/` — Execution Layer
+### 5. `src/kestrel/execution/` — Execution Layer
 
 | File | Purpose |
 |------|---------|
@@ -128,7 +128,7 @@ Strategy → SmartOrderRouter → ExecutionEngine → Venue (Binance/Simulated)
 
 ---
 
-### 6. `src/cryptobot/risk/` — Risk Management
+### 6. `src/kestrel/risk/` — Risk Management
 
 | File | Purpose |
 |------|---------|
@@ -143,7 +143,7 @@ Strategy → SmartOrderRouter → ExecutionEngine → Venue (Binance/Simulated)
 
 ---
 
-### 7. `src/cryptobot/strategies/` — Strategies
+### 7. `src/kestrel/strategies/` — Strategies
 
 | File | Strategy | Description |
 |------|----------|-------------|
@@ -162,7 +162,7 @@ class Strategy(Protocol):
 
 ---
 
-### 8. `src/cryptobot/backtest/` — Backtesting Engine
+### 8. `src/kestrel/backtest/` — Backtesting Engine
 
 | File | Purpose |
 |------|---------|
@@ -184,7 +184,7 @@ load_bars() → BacktestEngine(events, strategies, venue, risk)
 
 ---
 
-### 9. `src/cryptobot/monitoring/` — Observability
+### 9. `src/kestrel/monitoring/` — Observability
 
 | File | Purpose |
 |------|---------|
@@ -204,31 +204,31 @@ except ImportError:
 
 ---
 
-### 10. `src/cryptobot/cli/` — CLI
+### 10. `src/kestrel/cli/` — CLI
 
 | File | Purpose |
 |------|---------|
-| `main.py` | argparse entrypoint (`python -m cryptobot.cli.main`, or `cryptobot` console script) |
+| `main.py` | argparse entrypoint (`python -m kestrel.cli.main`, or `kestrel` console script) |
 
 **Subcommands:** `backtest`, `mm`, `ml`, `serve`, `bot`, `validate`, `paper`, `paper-funder`, `carry`.
 
 ```bash
-cryptobot backtest --strategy trend_following --bars 500 --json   # synthetic/CSV/parquet backtest
-cryptobot backtest --algorithms jobs.json --workers 8 --json      # parallel parameter sweep
-cryptobot bot --host 0.0.0.0 --port 8080                          # health server + keepalive loop
-cryptobot serve --port 8080                                       # standalone /health + /metrics
-cryptobot validate --bars 200                                     # walk-forward significance
-cryptobot paper-funder --symbols BTCUSDT --hours 6                # live funding-carry paper monitor
-cryptobot carry --spot spot.csv --perp perp.csv [--funding f.csv] # two-leg carry backtest
+kestrel backtest --strategy trend_following --bars 500 --json   # synthetic/CSV/parquet backtest
+kestrel backtest --algorithms jobs.json --workers 8 --json      # parallel parameter sweep
+kestrel bot --host 0.0.0.0 --port 8080                          # health server + keepalive loop
+kestrel serve --port 8080                                       # standalone /health + /metrics
+kestrel validate --bars 200                                     # walk-forward significance
+kestrel paper-funder --symbols BTCUSDT --hours 6                # live funding-carry paper monitor
+kestrel carry --spot spot.csv --perp perp.csv [--funding f.csv] # two-leg carry backtest
 ```
 
 > Note: there is no `ingest`, `health`, or `config show` subcommand despite older docs mentioning them.
 > `bot` runs the full trading loop (WS klines -> strategy -> risk-checked execution; paper by default,
-> `--mode live` gated). See `src/cryptobot/live/trader.py`.
+> `--mode live` gated). See `src/kestrel/live/trader.py`.
 
 ---
 
-### 11. `src/cryptobot/utils/` — Utilities
+### 11. `src/kestrel/utils/` — Utilities
 
 | File | Purpose |
 |------|---------|
@@ -241,13 +241,13 @@ cryptobot carry --spot spot.csv --perp perp.csv [--funding f.csv] # two-leg carr
 ### 12. `crates/` — Rust Workspace
 
 **Status:** Seven real crates (core, features, risk, stats, orderbook, backtest, py), PyO3 `0.29`
-bindings exposed as the `cryptobot_rs` package. `cargo fmt --check`, `cargo clippy
+bindings exposed as the `kestrel_rs` package. `cargo fmt --check`, `cargo clippy
 --workspace --all-targets -- -D warnings`, and `cargo test --workspace` (63 tests) are green.
 
 > ⚠️ **2026-08-22 audit**: several Rust modules carry math bugs that tests don't catch — ERC
 > solver converges to a corner (#24), Sortino/max-drawdown formulas (#40), NaN passes risk limits
 > (#41). The backtest engine/runner/validation modules are dead code referencing nonexistent core
-> APIs (#42). See #53 for the full sweep. The Python app does not currently consume `cryptobot_rs`.
+> APIs (#42). See #53 for the full sweep. The Python app does not currently consume `kestrel_rs`.
 
 ---
 
@@ -255,7 +255,7 @@ bindings exposed as the `cryptobot_rs` package. `cargo fmt --check`, `cargo clip
 
 | File | Purpose |
 |------|---------|
-| `00-namespace.yaml` | `cryptobot` namespace |
+| `00-namespace.yaml` | `kestrel` namespace |
 | `01-config.yaml` | ConfigMap from `configs/base.yaml` |
 | `02-secret.yaml` | Secrets (API keys, DB password) — placeholders |
 | `03-pvc.yaml` | PersistentVolumeClaims for TimescaleDB, Redis, Prometheus |
@@ -270,8 +270,8 @@ bindings exposed as the `cryptobot_rs` package. `cargo fmt --check`, `cargo clip
 
 | Path | Purpose |
 |------|---------|
-| `prometheus/prometheus.yml` | Scrape configs: cryptobot (8080), node-exporter, cadvisor, redis, postgres |
-| `prometheus/rules/cryptobot.yml` | Alert rules: high latency, error rate, kill switch, daily loss |
+| `prometheus/prometheus.yml` | Scrape configs: kestrel (8080), node-exporter, cadvisor, redis, postgres |
+| `prometheus/rules/kestrel.yml` | Alert rules: high latency, error rate, kill switch, daily loss |
 | `grafana/dashboards/` | JSON dashboards: trading overview, risk, execution, system |
 | `alertmanager/alertmanager.yml` | Routes: critical → PagerDuty, warning → Slack/Telegram |
 | `loki/promtail/` | Log aggregation config |
@@ -370,9 +370,9 @@ bindings exposed as the `cryptobot_rs` package. `cargo fmt --check`, `cargo clip
 | `MONITORING_DISCORD_WEBHOOK` | — | → discord_webhook |
 | `DB_HOST` | timescaledb | |
 | `DB_PORT` | 5432 | |
-| `DB_NAME` | cryptobot | |
-| `DB_USER` | cryptobot | |
-| `DB_PASSWORD` | cryptobot | |
+| `DB_NAME` | kestrel | |
+| `DB_USER` | kestrel | |
+| `DB_PASSWORD` | kestrel | |
 | `MARKET_DATA_REDIS_HOST` | redis | Redis cache host (code reads the MARKET_DATA_ prefix) |
 
 > ⚠️ `REDIS_HOST`/`REDIS_PORT`/`PROMETHEUS_PORT` as set in compose/k8s are read by nothing (#52).
@@ -419,7 +419,7 @@ See `PROJECT_MEMORY/13_Bug_Tracker.md` and the GitHub issue index (#20–#53, 20
 
 ```bash
 # All tests with coverage
-pytest -q --cov=cryptobot --cov-report=term-missing
+pytest -q --cov=kestrel --cov-report=term-missing
 
 # Specific module
 pytest tests/unit/test_risk_manager_str.py -v

@@ -3,7 +3,7 @@
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
-from cryptobot.core.fund import FundConfig, GlobalFundLedger
+from kestrel.core.fund import FundConfig, GlobalFundLedger
 
 
 def make_ledger(tmp_path, **overrides) -> GlobalFundLedger:

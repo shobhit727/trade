@@ -5,7 +5,7 @@ from unittest.mock import patch, MagicMock
 import json
 
 def test_basket_breach2(tmp_path: Path):
-    from cryptobot.live.nse_basket import NseBasket, BasketState, DELIVERY_FEE_BPS, SLIP_BPS, trend_signal, _svg_chart, fetch_bars
+    from kestrel.live.nse_basket import NseBasket, BasketState, DELIVERY_FEE_BPS, SLIP_BPS, trend_signal, _svg_chart, fetch_bars
     from decimal import Decimal
     tem = tmp_path / "tem" / "basket_breach2.json"
     tem.parent.mkdir(parents=True, exist_ok=True)

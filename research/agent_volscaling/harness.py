@@ -2,7 +2,7 @@
 
 What the source strategy actually does
 --------------------------------------
-`cryptobot.strategies.catalog.volatility_scaling.VolScalingStrategy.signal` returns
+`kestrel.strategies.catalog.volatility_scaling.VolScalingStrategy.signal` returns
 
     +1  if ATR(period)/close > min_vol  AND  close[t] > close[t-1]
     -1  if ATR(period)/close > min_vol  AND  close[t] < close[t-1]
@@ -21,7 +21,7 @@ No lookahead: every input to the score on day t uses data up to and including t.
 `run_backtest` shifts held weights by one bar internally.
 
 NATR is built with a rolling mean of true ranges, which matches
-`cryptobot.strategies.indicators.atr` exactly: that helper is `np.mean(trs)` over the
+`kestrel.strategies.indicators.atr` exactly: that helper is `np.mean(trs)` over the
 last `period` true ranges, i.e. an SMA, **not** Wilder's smoothing.
 """
 
@@ -194,7 +194,7 @@ def verify_source_signal(
     This is the check that the vectorised flag is the same function as the shipped
     class. Returns (matches, total).
     """
-    from cryptobot.strategies.catalog.volatility_scaling import (
+    from kestrel.strategies.catalog.volatility_scaling import (
         VolScalingConfig,
         VolScalingStrategy,
     )

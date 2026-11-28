@@ -4,7 +4,7 @@ from pathlib import Path
 
 def test_metrics_deep(tmp_path: Path):
     try:
-        from cryptobot.monitoring.metrics import MetricsCollector, get_metrics_text
+        from kestrel.monitoring.metrics import MetricsCollector, get_metrics_text
         c = MetricsCollector()
         h = c.histogram("deep_hist", labelnames=("a",), buckets=(0.1,0.5,1.0))
         for v in [0.05,0.2,0.8,1.5]:
@@ -29,7 +29,7 @@ def test_metrics_deep(tmp_path: Path):
 
 def test_dashboard_save_extra(tmp_path: Path):
     try:
-        from cryptobot.monitoring.dashboard import save_dashboards
+        from kestrel.monitoring.dashboard import save_dashboards
         out = tmp_path / "tem" / "dash2"
         out.mkdir(parents=True, exist_ok=True)
         files = save_dashboards(str(out))

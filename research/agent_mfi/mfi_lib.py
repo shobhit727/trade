@@ -1,6 +1,6 @@
 """Vectorised Money Flow Index panel + a proof it equals the catalog implementation.
 
-`cryptobot.strategies.indicators.mfi` is a scalar function over the trailing `period`
+`kestrel.strategies.indicators.mfi` is a scalar function over the trailing `period`
 bars. It is O(n * period) per call and cannot be applied to a 48 x 4625 panel. This module
 computes the same quantity with rolling sums, then **proves the two agree** by replaying
 the catalog function over thousands of randomly chosen windows.
@@ -18,7 +18,7 @@ import pandas as pd
 
 sys.path.insert(0, "src")
 
-from cryptobot.strategies.indicators import mfi as mfi_scalar  # noqa: E402
+from kestrel.strategies.indicators import mfi as mfi_scalar  # noqa: E402
 
 
 def mfi_panel(high: pd.DataFrame, low: pd.DataFrame, close: pd.DataFrame,

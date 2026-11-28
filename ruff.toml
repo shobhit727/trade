@@ -13,7 +13,7 @@ ignore = ["E501"]
 # a working tree (which has .venv/) and a clean CI checkout: it classified
 # `nsealgo.data.*` as a separate section from the rest of `nsealgo`, producing
 # order-dependent I001 failures that passed locally and failed in CI.
-known-first-party = ["nsealgo", "cryptobot"]
+known-first-party = ["nsealgo", "kestrel"]
 
 [format]
 quote-style = "double"

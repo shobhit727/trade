@@ -19,7 +19,7 @@ from common import (
     signal_long,
 )
 
-from cryptobot.strategies.catalog.breakout_momentum_strategy import (
+from kestrel.strategies.catalog.breakout_momentum_strategy import (
     BreakoutMomentumConfig,
     BreakoutMomentumStrategy,
 )

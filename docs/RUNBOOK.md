@@ -2,7 +2,7 @@
 
 This repo has two active execution surfaces that must both be understood correctly:
 
-- `src/cryptobot/` is the shared trading framework and generic CLI.
+- `src/kestrel/` is the shared trading framework and generic CLI.
 - `src/nsealgo/` is the active NSE NIFTY-50 research package and the current deploy gate.
 
 ## 1. Working rules
@@ -23,12 +23,12 @@ make install-test
 
 ## 3. Shared crypto CLI
 
-The generic framework is exposed by the `cryptobot` entrypoint from `pyproject.toml` and implemented in `src/cryptobot/cli/main.py`.
+The generic framework is exposed by the `kestrel` entrypoint from `pyproject.toml` and implemented in `src/kestrel/cli/main.py`.
 
 ```bash
-cryptobot --help
-cryptobot backtest --strategy trend_following --source synthetic --bars 200 --json
-python -m cryptobot.cli.main backtest --strategy mean_reversion --bars 200 --json
+kestrel --help
+kestrel backtest --strategy trend_following --source synthetic --bars 200 --json
+python -m kestrel.cli.main backtest --strategy mean_reversion --bars 200 --json
 ```
 
 This path supports synthetic/CSV/Parquet/Timescale backtests and the normal bot/serve lifecycle for the crypto stack.
@@ -80,7 +80,7 @@ This is a dry-run/paper path, not a deployment path.
 
 ```text
 src/
-├── cryptobot/    # shared backend and generic CLI
+├── kestrel/    # shared backend and generic CLI
 ├── nsealgo/      # active NSE research CLI and validation engine
 research/         # audits, sweeps, and analysis scripts
 reports/          # validation reports and evidence
@@ -91,7 +91,7 @@ configs/          # config files
 
 - `GOAL.md` — binding NSS mission and no-go rules
 - `AGENTS.md` — repo-level working conventions
-- `src/cryptobot/cli/main.py` — generic bot CLI
+- `src/kestrel/cli/main.py` — generic bot CLI
 - `src/nsealgo/cli.py` — NSE CLI implementation
 - `reports/VALIDATION_v1.md` — current validation status and caveats
 

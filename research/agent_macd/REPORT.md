@@ -12,9 +12,9 @@
 > `3ceaee89028c72ed`. `ruff check` clean. No file outside `research/agent_macd/` was
 > created or modified by this work.
 
-Source: `src/cryptobot/strategies/catalog/macd_strategy.py`
+Source: `src/kestrel/strategies/catalog/macd_strategy.py`
 Scratch: `research/agent_macd/` (this directory). No file under `src/nsealgo/**`,
-`src/cryptobot/**` or `tests/**` was modified.
+`src/kestrel/**` or `tests/**` was modified.
 
 **Not crypto-specific** — MACD is a textbook daily-bar trend indicator with direct NSE
 meaning. Proceeding with the full protocol.
@@ -46,7 +46,7 @@ So it is a **binary trend state**, not a crossover event: `+1` while
 irrelevant to a portfolio-level backtest.
 
 **The "signal line" is a SIMPLE mean, not an EMA.** `macd_signal` in
-`src/cryptobot/strategies/indicators.py` is literally `np.mean(line[-sig:])`. That is
+`src/kestrel/strategies/indicators.py` is literally `np.mean(line[-sig:])`. That is
 *not* the textbook MACD signal line (an EMA of the MACD line). It is a valid
 histogram-style trigger and a known variant, but it means `signal` behaves as an
 arithmetic-mean confirmation window rather than an exponential one. I reproduce the
@@ -349,7 +349,7 @@ Better still: make `src/nsealgo` immutable during a research window, or copy the
 into each `research/agent_*/` directory and import the copy.
 
 ### Related crash observed
-`src/cryptobot/strategies/catalog/cointegration_strategy.py` was mid-write and raised
+`src/kestrel/strategies/catalog/cointegration_strategy.py` was mid-write and raised
 `IndentationError` during an import, crashing a verification run. A partially-written
 source file is importable-by-luck and will produce confusing failures rather than a clean
 error. Relevant to any agent that imports the catalog package.

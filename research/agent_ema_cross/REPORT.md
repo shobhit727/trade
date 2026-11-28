@@ -4,7 +4,7 @@
 > results land. Numbers below are filled in progressively; nothing here is back-filled
 > after the fact.
 
-Source: `src/cryptobot/strategies/catalog/ema_cross_strategy.py`
+Source: `src/kestrel/strategies/catalog/ema_cross_strategy.py`
 Scratch: `research/agent_ema_cross/run.py` (protocol), `research/agent_ema_cross/diag.py`
 (TRAIN-only mechanism diagnostic)
 
@@ -36,7 +36,7 @@ So it is a **binary trend state**, not a crossover event: `+1` while `EMA(fast) 
 `dual_moving_average` with a different default pair (12/26 vs 20/50) — see §8, where the
 sibling run is used as an independent cross-check.
 
-`cryptobot.strategies.indicators.ema()` is a recursive EMA seeded at the first bar
+`kestrel.strategies.indicators.ema()` is a recursive EMA seeded at the first bar
 (`out = a[0]; out = k*x + (1-k)*out`), which is exactly
 `pandas.ewm(span=n, adjust=False).mean()`. I verify that equivalence numerically rather
 than assert it (§3, sanity check 6).
@@ -140,7 +140,7 @@ disclosed on every number below.
 
 ### Sanity check 6 — EMA implementation equivalence (verified, not assumed)
 
-The strategy calls `cryptobot.strategies.indicators.ema()`. I verified my vectorised
+The strategy calls `kestrel.strategies.indicators.ema()`. I verified my vectorised
 `ewm(span, adjust=False).mean()` is bit-identical rather than trusting it:
 
 ```

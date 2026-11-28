@@ -13,7 +13,7 @@
   slippage).
 - `strategies/funding_arb.py` stateful FundingArbStrategy (backtest + live compatible);
   catalog `funding_basis`/`funding_trend` regression-tested.
-- CLI: `cryptobot carry --spot <csv> --perp <csv> --funding <csv|--fixed-rate>` with
+- CLI: `kestrel carry --spot <csv> --perp <csv> --funding <csv|--fixed-rate>` with
   auto-alignment spot 1h → perp 8h close-instant grid (`align_spot_to_perp`; fixes a
   7-14h-stale spot lookahead bug that minted fake carry PnL).
 - Runner: `tools/run_carry_real.py` — real Binance history (2019→2026, /tmp/opencode
@@ -25,7 +25,7 @@
 ## Session 2026-08-06 (Phase 3 paper harness + CI/CD overhaul)
 
 - `f837152` edge research (maker/taker venue model, funding_sim) pushed earlier on main.
-- `5da9a0b` Phase 3 funding-carry paper harness: `src/cryptobot/live/paper_harness.py` + `cli paper-funder` + 8 tests (WS spot bookTicker + fapi premiumIndex REST-poll fallback).
+- `5da9a0b` Phase 3 funding-carry paper harness: `src/kestrel/live/paper_harness.py` + `cli paper-funder` + 8 tests (WS spot bookTicker + fapi premiumIndex REST-poll fallback).
 - `f6e6f21` CLI comma-split symbols fix.
 - `932e7e2` pyflakes unused-variable fixes (`realistic.py` book seeding populates `PriceLevel.total_quantity`, `optimizer.py` dead code removed).
 - Merged `35d0312` Phase 4 transaction cost model (`execution/costs.py` + 305-line test file) into main.
@@ -72,7 +72,7 @@
 - `Dockerfile` (`python:3.14-slim`, multi-stage).
 - `requirements/test.txt`, `requirements/prod.txt` updated.
 - `.dockerignore` minimal context.
-- `docker-compose.yml` `cryptobot-test` service in profile `test`.
+- `docker-compose.yml` `kestrel-test` service in profile `test`.
 
 ### Memory
 
@@ -100,9 +100,9 @@
 ### Code fixes
 
 - B053: `deploy/k8s/05-service.yaml` + `06-hpa.yaml` created; `kustomization.yaml` updated.
-- B054: `src/cryptobot/strategies/ml_strategy.py` created with `MLStrategy` + `MLStrategyConfig`.
+- B054: `src/kestrel/strategies/ml_strategy.py` created with `MLStrategy` + `MLStrategyConfig`.
 - B055: `lightgbm` removed from `requirements/prod.txt`.
-- B056: `src/cryptobot/data/features.py` created (re-export of `cryptobot.ml.features`).
+- B056: `src/kestrel/data/features.py` created (re-export of `kestrel.ml.features`).
 - B057: `strategies/registry.py` `_STRATEGY_REGISTRY_MAP` includes `ml_strategy`.
 - B058: `configs/base.yaml` `ml.models.direction.type` → `sklearn_logreg`; `volatility`/`regime` `enabled: false`.
 - B059: `load_strategies_from_config()` added; YAML `strategies.enabled` honored.
@@ -125,7 +125,7 @@
 - Stale memory docs refreshed: `01`, `02`, `04`, `05`, `06`, `07`, `09`, `11`, `13` (dedupe + add new open), `14` (mark done), `15`, `17`, `19`, `20`, `21`, `22`, `25` (superseded notice).
 - `13_Bug_Tracker.md`: duplicate B026/B042/B043/B053 rows removed; B051 still Open; new Open rows for Rust workspace + dead dirs.
 - `14_Technical_Debt.md`: items 1-21 marked Done; "Fix Rust workspace" + "Remove dead dirs" added to Open.
-- `12_Feature_Status.md`: `data/features.py`, `ml_strategy.py`, `deploy/k8s/` flipped to ✅; Rust crates note that only `cryptobot-core` has manifest.
+- `12_Feature_Status.md`: `data/features.py`, `ml_strategy.py`, `deploy/k8s/` flipped to ✅; Rust crates note that only `kestrel-core` has manifest.
 - `00_Project_Overview.md`: rewrite to current state.
 - `25_Audit_2026-07-31.md`: SUPERSEDED notice + pointer to v2.
 
@@ -134,7 +134,7 @@
 - `python3 -m py_compile` passes on all edited files (assumed; same constraint as prior audit).
 - `docker compose --profile test config`: passes.
 - `docker compose config` (default): passes (monitoring dirs scaffolded).
-- `cargo build` from root: **fails** — workspace lists 7 members; only `cryptobot-core` has a manifest.
+- `cargo build` from root: **fails** — workspace lists 7 members; only `kestrel-core` has a manifest.
 - 22 unit test files in `tests/unit/`.
 
 
@@ -161,7 +161,7 @@
 
 ## 2026-08-06 — Phase 5 ✅ (portfolio optimizer + risk-metric wiring)
 
-- **New** `src/cryptobot/risk/portfolio_optimizer.py` — numpy-only Hierarchical Risk Parity (single-linkage clustering + recursive bisection) and mean-CVaR (per-asset tail-loss weights). `hrp_weights` / `mean_cvar_weights` return `PortfolioOptimizerResult` (weights dict, sum≈1). Exported from `cryptobot.risk`.
+- **New** `src/kestrel/risk/portfolio_optimizer.py` — numpy-only Hierarchical Risk Parity (single-linkage clustering + recursive bisection) and mean-CVaR (per-asset tail-loss weights). `hrp_weights` / `mean_cvar_weights` return `PortfolioOptimizerResult` (weights dict, sum≈1). Exported from `kestrel.risk`.
 - **Wiring**: `RiskManager.report_risk_metrics()` now emits Prometheus gauges via `monitoring.metrics.record_risk` (exposure, daily loss, drawdown, kill-switch) on every `check_order`; safe on a timer. `record_risk` was previously dead code.
 - **Tests**: `tests/unit/test_risk_portfolio_optimizer.py` (10 tests) — weight normalization, single-asset, correlated-pair balance, shape/alpha validation, metric emission, zero-equity no-op.
 - **Lint**: ruff clean; formatting normalized on `risk/{sizing,strategy_tracker,manager}.py`.
@@ -170,8 +170,8 @@
 ## 2026-08-07 — Phase 3 ✅ + Rust stats/risk submodules
 
 **Phase 3 (Strategy Framework) closed:**
-- `src/cryptobot/strategies/position.py` — `Position` + `PositionManager`: scale-in/out with quantity-weighted avg entry, stop-loss/take-profit `reduce_only` exits, trailing-stop ratchet. Pure state, no EventBus dep. (12 tests)
-- `src/cryptobot/backtest/optimize.py` — `optimize_strategy`: Optuna bayesian search over strategy config params (optional dep, deterministic grid fallback), Sharpe/Sortino/MaxDD/return objectives. (5 tests)
+- `src/kestrel/strategies/position.py` — `Position` + `PositionManager`: scale-in/out with quantity-weighted avg entry, stop-loss/take-profit `reduce_only` exits, trailing-stop ratchet. Pure state, no EventBus dep. (12 tests)
+- `src/kestrel/backtest/optimize.py` — `optimize_strategy`: Optuna bayesian search over strategy config params (optional dep, deterministic grid fallback), Sharpe/Sortino/MaxDD/return objectives. (5 tests)
 
 **Rust workspace flesh-out:**
 - stats: `deflated_sharpe` (Bailey & LdP, MC expected-max), `monte_carlo` (block permute, loss probability, percentiles), `pbo` (CSCV), `sensitivity`, `walk_forward` (embargo splits) — all real impls replacing placeholders.
@@ -183,7 +183,7 @@
 
 ## 2026-08-08 — Strategy catalog (84 strategies) shipped
 
-**Strategies delivered:** 84 catalog signal strategies, one file per strategy under `src/cryptobot/strategies/catalog/`, each with a per-strategy test under `tests/strategies/`. Coverage: Trend (16), Mean Reversion (12), Momentum (11), Breakout (11), Volatility (8), Volume (7), Stat-Arb (5), Crypto (5), Hybrid (10).
+**Strategies delivered:** 84 catalog signal strategies, one file per strategy under `src/kestrel/strategies/catalog/`, each with a per-strategy test under `tests/strategies/`. Coverage: Trend (16), Mean Reversion (12), Momentum (11), Breakout (11), Volatility (8), Volume (7), Stat-Arb (5), Crypto (5), Hybrid (10).
 
 **Infrastructure added:**
 - `strategies/indicators.py` — 22 numpy OHLCV primitives (sma/ema/rsi/macd/atr/bb/donchian/cci/roc/obv/vwap/fisher/stoch/williams/keltner_mid/chaikin_mf/cumulative_delta/range_n/inside_bar/zscore/bollinger_position/true_range/make_order).

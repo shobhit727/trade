@@ -15,11 +15,11 @@ def _utcnow() -> datetime:
 @pytest.fixture(autouse=True)
 def reset_singletons():
     """Reset global singletons between tests to prevent state leakage."""
-    import cryptobot.core.bus as bus_mod
-    import cryptobot.core.portfolio as pf_mod
-    import cryptobot.core.state as state_mod
-    import cryptobot.monitoring.alerting as alert_mod
-    import cryptobot.monitoring.health as health_mod
+    import kestrel.core.bus as bus_mod
+    import kestrel.core.portfolio as pf_mod
+    import kestrel.core.state as state_mod
+    import kestrel.monitoring.alerting as alert_mod
+    import kestrel.monitoring.health as health_mod
 
     bus_mod._bus = None
     pf_mod._portfolio_manager = None
@@ -45,7 +45,7 @@ def reset_logging():
     if hasattr(structlog, '_config') and hasattr(structlog._config, '_logger_cache'):
         structlog._config._logger_cache.clear()
     # Clear context vars
-    from cryptobot.utils.logging import clear_context
+    from kestrel.utils.logging import clear_context
     clear_context()
     yield
     # Also clean up after test
@@ -84,7 +84,7 @@ def sample_ohlcv():
 @pytest.fixture
 def sample_order_event():
     """Order event with sane defaults."""
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
 
     return OrderEvent(
         order_id="test-order-1",
@@ -100,7 +100,7 @@ def sample_order_event():
 @pytest.fixture
 def sample_signal_event():
     """Signal event with sane defaults."""
-    from cryptobot.core.events import SignalEvent, SignalSide, SignalStrength
+    from kestrel.core.events import SignalEvent, SignalSide, SignalStrength
 
     return SignalEvent(
         strategy="trend",
@@ -124,7 +124,7 @@ def metrics_registry(monkeypatch):
     """
     import importlib
 
-    import cryptobot.monitoring.metrics as metrics_mod
+    import kestrel.monitoring.metrics as metrics_mod
 
     if metrics_mod.PROMETHEUS_AVAILABLE:
         metrics_mod.registry = metrics_mod.CollectorRegistry()
@@ -138,7 +138,7 @@ def metrics_registry(monkeypatch):
 @pytest_asyncio.fixture
 async def event_bus():
     """Fresh event bus for each test."""
-    from cryptobot.core.bus import close_event_bus, init_event_bus
+    from kestrel.core.bus import close_event_bus, init_event_bus
     bus = await init_event_bus(max_history=100)
     yield bus
     await close_event_bus()

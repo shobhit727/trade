@@ -6,7 +6,7 @@ import asyncio
 
 def test_inference_extra2(tmp_path: Path):
     try:
-        from cryptobot.ml.inference import InferencePipeline, InferenceConfig
+        from kestrel.ml.inference import InferencePipeline, InferenceConfig
         cfg = InferenceConfig(enable_caching=False)
         pipe = InferencePipeline(config=cfg)
         # test ab group selection
@@ -14,7 +14,7 @@ def test_inference_extra2(tmp_path: Path):
         g2 = pipe._select_ab_group()
         assert g1 in ("control", "treatment")
         # test cache key
-        from cryptobot.ml.inference import InferenceRequest
+        from kestrel.ml.inference import InferenceRequest
         req = InferenceRequest(features=np.random.randn(2,4).tolist(), model_type="direction")
         key = pipe._cache_key(req)
         assert key is None or isinstance(key, str)

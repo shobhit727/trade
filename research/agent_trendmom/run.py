@@ -81,12 +81,12 @@ REF_NOTIONAL = 100_000
 
 
 def sma_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
-    """Rolling SMA including bar t — matches cryptobot's `sma()` (mean of last N)."""
+    """Rolling SMA including bar t — matches kestrel's `sma()` (mean of last N)."""
     return panel.rolling(period, min_periods=period).mean()
 
 
 def roc_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
-    """Trailing return over `period` bars — matches cryptobot's `roc()` exactly."""
+    """Trailing return over `period` bars — matches kestrel's `roc()` exactly."""
     return panel / panel.shift(period) - 1.0
 
 

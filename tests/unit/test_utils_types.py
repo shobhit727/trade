@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from decimal import Decimal
 
-from cryptobot.utils.types import (
+from kestrel.utils.types import (
     Candle,
     OrderBook,
     OrderBookLevel,

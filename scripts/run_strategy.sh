@@ -9,7 +9,7 @@ PARAMS="${2:-{}}"
 
 echo "Running strategy: $STRATEGY"
 python3 -c "
-from cryptobot.backtest.runner import run_backtest, make_strategy, generate_synthetic_ohlcv
+from kestrel.backtest.runner import run_backtest, make_strategy, generate_synthetic_ohlcv
 from datetime import datetime
 
 strategy = make_strategy('$STRATEGY')

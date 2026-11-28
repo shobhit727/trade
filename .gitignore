@@ -49,3 +49,12 @@ research/optimize/out/
 
 # 6MB sweep result dump, regenerable via --resume / kept in reports/
 reports/PERSTOCK_test_results.jsonl
+
+# Stray outputs that research scripts / imports write into the repo root when run
+# from there (research/agent_williamsr/s4_test.py, research/agent_anchored_vwap/
+# 03_test_final.py, the SQLite state DB created on import). Root-anchored on purpose.
+/kestrel.db
+/s4_test.pkl
+/test_returns.csv
+/random_*.npy
+/test.py

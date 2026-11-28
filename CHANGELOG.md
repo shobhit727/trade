@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.3.0] - 2026-08-31
 
 ### Added
-- **New configuration sections** in `configs/base.yaml` and `src/cryptobot/config.py`:
+- **New configuration sections** in `configs/base.yaml` and `src/kestrel/config.py`:
   - `ExternalServicesSettings`: All external API URLs (Kite, Yahoo Finance, Binance prod/futures, Telegram, PagerDuty, WhatsApp)
   - `TimeoutSettings`: All HTTP timeouts (default=20s, long=30s, short=10s, strategy=0.5s, stop=30s, SMTP=30s)
   - `ServerSettings`: Bind host/ports (127.0.0.1:8080, NSE basket=8084, NSE powerhour=8085)
@@ -53,7 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **NSE basket ledger corruption** on restart fixed with state reconciliation (new)
 
 ### Changed
-- **Dockerfile** production ENTRYPOINT now includes module path (`python -m cryptobot.cli.main`)
+- **Dockerfile** production ENTRYPOINT now includes module path (`python -m kestrel.cli.main`)
 - **docker-compose.yml** all services use simplified command format
 - **All external URLs/timeouts/ports** externalized to config system
 - **WhatsApp/email/alerting** configs moved to settings-based system

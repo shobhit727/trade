@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS (header + declared budget committed before any result was run)
 **Assigned strategy:** `trend_volume_strategy`
-**Source:** `src/cryptobot/strategies/catalog/trend_volume_strategy.py`
+**Source:** `src/kestrel/strategies/catalog/trend_volume_strategy.py`
 **Scratch dir:** `research/agent_trendvol/`
 
 ---

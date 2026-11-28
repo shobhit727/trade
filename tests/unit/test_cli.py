@@ -1,4 +1,4 @@
-"""Tests for cryptobot.cli.main"""
+"""Tests for kestrel.cli.main"""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ import argparse
 
 import pytest
 
-from cryptobot.cli.main import _run, build_parser
-from cryptobot.cli.main import main as _main
+from kestrel.cli.main import _run, build_parser
+from kestrel.cli.main import main as _main
 
 # --- parser -------------------------------------------------------------
 

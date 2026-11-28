@@ -1,7 +1,7 @@
 """Step 01 — build OHLCV + CMF panels for the universe.
 
 CMF (Chaikin Money Flow) = sum(MFM * vol) / sum(vol) over `period` bars, where
-MFM = ((C-L) - (H-C)) / (H-L).  This mirrors `cryptobot.strategies.indicators.chaikin_mf`
+MFM = ((C-L) - (H-C)) / (H-L).  This mirrors `kestrel.strategies.indicators.chaikin_mf`
 exactly, but vectorised and point-in-time (window ends at t, no lookahead).
 """
 
@@ -77,7 +77,7 @@ if __name__ == "__main__":
 
     # Parity check against the catalog implementation on one symbol.
     sys.path.insert(0, "src")
-    from cryptobot.strategies.indicators import chaikin_mf
+    from kestrel.strategies.indicators import chaikin_mf
 
     s = syms[0]
     c = closes[s].dropna()

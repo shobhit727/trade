@@ -34,7 +34,7 @@ function                      reads                    safe to pre-slice
 
 Scope
 -----
-This patches ``cryptobot.strategies.indicators`` **in this process only**, on explicit
+This patches ``kestrel.strategies.indicators`` **in this process only**, on explicit
 ``install()``. It never edits that module, because it is shared with the live crypto
 engine, which is mid-refactor. :func:`verify` asserts patched and original agree, and
 :mod:`research.optimize.run` calls it at start-up so a future refactor that breaks the
@@ -49,7 +49,7 @@ import sys
 
 import numpy as np
 
-from cryptobot.strategies import indicators as I
+from kestrel.strategies import indicators as I
 
 log = logging.getLogger(__name__)
 
@@ -111,7 +111,7 @@ def _rebind_all() -> int:
     """Replace direct references to the original functions everywhere they were imported.
 
     ``patching I.rsi = ...`` is not enough. Every catalog module does
-    ``from cryptobot.strategies.indicators import rsi``, which binds the *function object*
+    ``from kestrel.strategies.indicators import rsi``, which binds the *function object*
     into that module's namespace. Rebinding only the indicators module leaves all 84
     catalog strategies calling the original -- measured at 1.02x, i.e. nothing.
 
@@ -127,10 +127,10 @@ def _rebind_all() -> int:
     # happened to be one of these functions -- including an unrelated module-level
     # variable named `saved` that held a reference to roc(). The name must match too.
     targets = [I]
-    cat = importlib.import_module("cryptobot.strategies.catalog")
+    cat = importlib.import_module("kestrel.strategies.catalog")
     targets += [m for m in list(sys.modules.values())
                 if m is not None and getattr(m, "__name__", "").startswith(
-                    ("cryptobot.strategies.catalog", "cryptobot.strategies"))]
+                    ("kestrel.strategies.catalog", "kestrel.strategies"))]
     seen = set()
     for mod in targets:
         if id(mod) in seen:

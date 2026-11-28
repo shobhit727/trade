@@ -61,7 +61,7 @@ for period in (6, 14, 21):
         f"max_abs_error={v['max_abs_error']:.3e}  identical={v['identical']}"
     )
 assert all(v["identical"] for v in fidelity.values()), "vectorised RSI != catalog RSI"
-print("  -> the panel RSI reproduces cryptobot.strategies.indicators.rsi exactly.")
+print("  -> the panel RSI reproduces kestrel.strategies.indicators.rsi exactly.")
 
 print(header("NO-LOOKAHEAD PROOF"))
 

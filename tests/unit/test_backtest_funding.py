@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from decimal import Decimal
 
-from cryptobot.backtest.funding import (
+from kestrel.backtest.funding import (
     CsvFundingProvider,
     FixedFundingProvider,
     funding_cashflow,

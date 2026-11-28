@@ -1,7 +1,7 @@
 """10 — prove the vectorised signal IS the assigned catalog strategy, bar for bar.
 
 Compares ``common.strategy_signal`` against the real
-``cryptobot.strategies.catalog.momentum_factor_strategy.MomentumFactorStrategy.signal``
+``kestrel.strategies.catalog.momentum_factor_strategy.MomentumFactorStrategy.signal``
 over every symbol and every declared parameter set. A single mismatch is a failed run.
 """
 
@@ -10,7 +10,7 @@ from __future__ import annotations
 import common
 import numpy as np
 
-from cryptobot.strategies.catalog.momentum_factor_strategy import (
+from kestrel.strategies.catalog.momentum_factor_strategy import (
     MomentumFactorConfig,
     MomentumFactorStrategy,
 )

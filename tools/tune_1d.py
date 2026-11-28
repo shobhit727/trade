@@ -18,9 +18,9 @@ from decimal import Decimal
 
 import pandas as pd
 
-from cryptobot.backtest.metrics import PerformanceMetrics
-from cryptobot.backtest.optimize import ParamSpec, optimize_strategy
-from cryptobot.backtest.runner import OhlcvBar, make_strategy, run_backtest
+from kestrel.backtest.metrics import PerformanceMetrics
+from kestrel.backtest.optimize import ParamSpec, optimize_strategy
+from kestrel.backtest.runner import OhlcvBar, make_strategy, run_backtest
 
 logging.disable(logging.CRITICAL)
 

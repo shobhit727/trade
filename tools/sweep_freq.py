@@ -51,7 +51,7 @@ _CACHE: dict[str, list] = {}
 
 
 def load_bars(path: str):
-    from cryptobot.backtest.runner import OhlcvBar
+    from kestrel.backtest.runner import OhlcvBar
 
     df = pd.read_csv(path)
     return [
@@ -71,7 +71,7 @@ def run_one(job):
     name, params, path, risk = job
     label = f"{name}{'/' + str(params['fast']) + '-' + str(params['slow']) if params else ''}"
     try:
-        from cryptobot.backtest.runner import make_strategy, run_backtest
+        from kestrel.backtest.runner import make_strategy, run_backtest
 
         if path not in _CACHE:
             _CACHE[path] = load_bars(path)

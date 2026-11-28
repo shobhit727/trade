@@ -6,9 +6,9 @@ import asyncio
 from datetime import UTC, datetime
 from decimal import Decimal
 
-from cryptobot.backtest.funding import FixedFundingProvider
-from cryptobot.backtest.runner import generate_synthetic_ohlcv, run_backtest
-from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+from kestrel.backtest.funding import FixedFundingProvider
+from kestrel.backtest.runner import generate_synthetic_ohlcv, run_backtest
+from kestrel.core.events import OrderEvent, OrderSide, OrderType
 
 
 class _HoldAll:

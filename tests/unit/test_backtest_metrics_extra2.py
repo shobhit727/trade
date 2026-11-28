@@ -5,7 +5,7 @@ from decimal import Decimal
 
 def test_metrics_extra(tmp_path: Path):
     try:
-        from cryptobot.backtest.metrics import BacktestMetricsRecorder, PerformanceMetrics
+        from kestrel.backtest.metrics import BacktestMetricsRecorder, PerformanceMetrics
         rec = BacktestMetricsRecorder()
         rec.record_return(Decimal("0.01"))
         rec.record_return(Decimal("-0.005"))

@@ -1,4 +1,4 @@
-"""Vectorised port of `DispersionStrategy` (src/cryptobot/strategies/catalog/dispersion_strategy.py).
+"""Vectorised port of `DispersionStrategy` (src/kestrel/strategies/catalog/dispersion_strategy.py).
 
 Fidelity notes
 --------------
@@ -85,7 +85,7 @@ def verify_against_catalog(
     reading of it.
     """
 
-    from cryptobot.strategies.catalog.dispersion_strategy import (
+    from kestrel.strategies.catalog.dispersion_strategy import (
         DispersionConfig,
         DispersionStrategy,
     )

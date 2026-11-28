@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.clock import (
+from kestrel.core.clock import (
     AcceleratedClock,
     ClockFactory,
     RealtimeClock,
@@ -14,7 +14,7 @@ from cryptobot.core.clock import (
     get_clock,
     set_clock,
 )
-from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
+from kestrel.core.portfolio import PortfolioManager, PortfolioMode
 
 
 def test_clock_factory_builds_all_modes():

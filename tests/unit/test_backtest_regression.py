@@ -13,7 +13,7 @@ from __future__ import annotations
 import asyncio
 from datetime import UTC, datetime
 
-from cryptobot.backtest.runner import generate_synthetic_ohlcv, make_strategy, run_backtest
+from kestrel.backtest.runner import generate_synthetic_ohlcv, make_strategy, run_backtest
 
 _PARAMS = {"trend_following": {"fast": 5, "slow": 12, "adx_period": 7},
            "mean_reversion": {"lookback": 10, "z_entry": 0.5, "z_exit": 0.1},
@@ -74,18 +74,18 @@ def test_regression_risk_manager_skips_wall_clock_checks_in_backtest(monkeypatch
     import importlib
     from decimal import Decimal
 
-    from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
-    from cryptobot.execution.engine import ExecutionEngine
-    from cryptobot.execution.venue.simulated import SimulatedVenue
-    from cryptobot.risk.manager import RiskManager
+    from kestrel.core.portfolio import PortfolioManager, PortfolioMode
+    from kestrel.execution.engine import ExecutionEngine
+    from kestrel.execution.venue.simulated import SimulatedVenue
+    from kestrel.risk.manager import RiskManager
 
     # Pretend the wall-clock minute window is always exhausted and no reference
     # price is ever available (avoids time-based eviction logic).
     monkeypatch.setattr(
-        "cryptobot.risk.rate_limit.RateLimiter.try_acquire",
+        "kestrel.risk.rate_limit.RateLimiter.try_acquire",
         lambda self, now=None: False,
     )
-    manager_mod = importlib.import_module("cryptobot.risk.manager")
+    manager_mod = importlib.import_module("kestrel.risk.manager")
     monkeypatch.setattr(manager_mod.RiskManager, "_get_reference_price", lambda self, symbol: None)
 
     bars = generate_synthetic_ohlcv(datetime(2024, 1, 1, tzinfo=UTC), n_bars=500, seed=42)
@@ -116,7 +116,7 @@ def test_regression_risk_manager_skips_wall_clock_checks_in_backtest(monkeypatch
     # Structural limits still apply in backtest mode (#33): an oversized order
     # that would be rejected live must also be rejected in simulation, so a
     # backtest cannot be "certified" under limits that do not exist in prod.
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
 
     portfolio_bt = PortfolioManager(PortfolioMode.BACKTEST)
     venue_bt = SimulatedVenue(slippage_bps=Decimal("3"), commission_bps=Decimal("5"))
@@ -190,11 +190,11 @@ def test_regression_market_order_with_zero_price_uses_venue_mark():
     """
     from decimal import Decimal
 
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
-    from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
-    from cryptobot.execution.engine import ExecutionEngine
-    from cryptobot.execution.venue.simulated import SimulatedVenue
-    from cryptobot.risk.manager import RiskManager
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.portfolio import PortfolioManager, PortfolioMode
+    from kestrel.execution.engine import ExecutionEngine
+    from kestrel.execution.venue.simulated import SimulatedVenue
+    from kestrel.risk.manager import RiskManager
 
     portfolio = PortfolioManager(PortfolioMode.BACKTEST)
     venue = SimulatedVenue(slippage_bps=Decimal("3"), commission_bps=Decimal("5"))
@@ -227,11 +227,11 @@ def test_regression_reduce_only_exit_after_rejected_entry_opens_nothing():
     """
     from decimal import Decimal
 
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType
-    from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
-    from cryptobot.execution.engine import ExecutionEngine
-    from cryptobot.execution.venue.simulated import SimulatedVenue
-    from cryptobot.risk.manager import RiskManager
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType
+    from kestrel.core.portfolio import PortfolioManager, PortfolioMode
+    from kestrel.execution.engine import ExecutionEngine
+    from kestrel.execution.venue.simulated import SimulatedVenue
+    from kestrel.risk.manager import RiskManager
 
     class Strategy:
         def __init__(self):

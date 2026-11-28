@@ -1,6 +1,6 @@
 """Shared harness for the cointegration-strategy agent run.
 
-Faithful port of ``cryptobot.strategies.catalog.cointegration_strategy``:
+Faithful port of ``kestrel.strategies.catalog.cointegration_strategy``:
 
     z_t = (close_t - mean(W)) / std(W)          # trailing window W, population std
     +1 (long) when z < -entry,  -1 (short) when z > +entry,  0 otherwise
@@ -95,7 +95,7 @@ def panel() -> pd.DataFrame:
 def zscore_panel(px: pd.DataFrame, window: int) -> pd.DataFrame:
     """Trailing z-score of price vs its own trailing mean. Population std (ddof=0).
 
-    Mirrors ``cryptobot.strategies.indicators.zscore``: mean and std over the whole
+    Mirrors ``kestrel.strategies.indicators.zscore``: mean and std over the whole
     supplied window, last value standardised.
     """
     mu = px.rolling(window, min_periods=window).mean()

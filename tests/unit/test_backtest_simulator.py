@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from cryptobot.backtest.simulator import (
+from kestrel.backtest.simulator import (
     FillParams,
     FillResult,
     FillSimulator,

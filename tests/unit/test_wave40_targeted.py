@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 
 def test_wave_nse_basket(tmp_path: Path):
-    from cryptobot.live.nse_basket import BasketState, NseBasket
+    from kestrel.live.nse_basket import BasketState, NseBasket
     from datetime import datetime, timezone
     tem = tmp_path / "tem" / "basket2.json"
     tem.parent.mkdir(parents=True, exist_ok=True)

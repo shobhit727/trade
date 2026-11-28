@@ -2,13 +2,13 @@
 
 import pytest
 
-from cryptobot.strategies.mean_reversion import MeanReversionStrategy
-from cryptobot.strategies.trend_following import TrendFollowingStrategy
-from cryptobot.strategies.stat_arb import StatArbStrategy
-from cryptobot.strategies.funding_arb import FundingArbStrategy
-from cryptobot.strategies.market_making import MarketMakingStrategy
-from cryptobot.strategies.position import PositionManager
-from cryptobot.core.events import OrderSide
+from kestrel.strategies.mean_reversion import MeanReversionStrategy
+from kestrel.strategies.trend_following import TrendFollowingStrategy
+from kestrel.strategies.stat_arb import StatArbStrategy
+from kestrel.strategies.funding_arb import FundingArbStrategy
+from kestrel.strategies.market_making import MarketMakingStrategy
+from kestrel.strategies.position import PositionManager
+from kestrel.core.events import OrderSide
 
 
 def test_trend_following_feed_and_exit():
@@ -61,7 +61,7 @@ def test_funding_arb_feed():
             out = strat.feed("BTCUSDT", 50000 + i)
         except Exception as e:
             # funding_arb feed signature is (state) in some versions, so TypeError expected -> try state path
-            from cryptobot.strategies.funding_arb import FundingArbState
+            from kestrel.strategies.funding_arb import FundingArbState
             from decimal import Decimal
             state = FundingArbState(spot_price=Decimal("50000"), perp_price=Decimal("50100"), funding_rate=0.0001, next_funding_seconds=0)
             out = strat.feed(state)
@@ -71,7 +71,7 @@ def test_funding_arb_feed():
 def test_position_manager_basic(tmp_path):
     from pathlib import Path
     from decimal import Decimal
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderType, PositionSide
+    from kestrel.core.events import OrderEvent, OrderSide, OrderType, PositionSide
 
     pm = PositionManager()
     # ensure tem/ relative handling (user asked dont use /tem use tem/) — use tmp_path/tem
@@ -91,7 +91,7 @@ def test_position_manager_basic(tmp_path):
 def test_market_making_quote_and_feed():
     strat = MarketMakingStrategy()
     from decimal import Decimal
-    from cryptobot.execution.adverse_selection import TopOfBook
+    from kestrel.execution.adverse_selection import TopOfBook
 
     mid = Decimal("50000")
     bid, ask = strat.quote(mid, t_remaining=0.5)
@@ -101,7 +101,7 @@ def test_market_making_quote_and_feed():
     assert strat.last_action == "quoted"
     # run_on_history
     import asyncio
-    from cryptobot.backtest.runner import OhlcvBar
+    from kestrel.backtest.runner import OhlcvBar
     from datetime import datetime, timezone
 
     bars = [OhlcvBar(timestamp=datetime(2026, 1, 1, tzinfo=timezone.utc), open=50000, high=50001, low=49999, close=50000 + i, volume=1000) for i in range(5)]

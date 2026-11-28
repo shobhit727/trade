@@ -2,7 +2,7 @@
 
 ## Core Modules
 
-### cryptobot.backtest
+### kestrel.backtest
 
 #### `run_backtest`
 
@@ -37,8 +37,8 @@ async def run_backtest(
 `collect_trades=True`), and a `to_dict()` helper.
 
 ```python
-from cryptobot.backtest.data import load_bars
-from cryptobot.backtest.runner import run_backtest
+from kestrel.backtest.data import load_bars
+from kestrel.backtest.runner import run_backtest
 
 ds = load_bars(source="synthetic", symbol="BTCUSDT", timeframe="1h", n_bars=500)
 result = await run_backtest(ds.bars, strategy=strategy, symbol=ds.symbol, collect_trades=True)
@@ -93,7 +93,7 @@ def run_validation(
 ) -> dict[str, Any]
 ```
 
-### `cryptobot.backtest.engine`
+### `kestrel.backtest.engine`
 
 #### `BacktestEngine`
 
@@ -150,7 +150,7 @@ def generate_synthetic_ohlcv(
 ) -> list[OhlcvBar]
 ```
 
-### `cryptobot.backtest.data`
+### `kestrel.backtest.data`
 
 #### `load_bars`
 
@@ -202,7 +202,7 @@ class OhlcvBar:
     is_closed: bool = True
 ```
 
-### `cryptobot.backtest.validation`
+### `kestrel.backtest.validation`
 
 #### `walk_forward_returns`
 
@@ -244,7 +244,7 @@ def run_validation(
 ) -> dict[str, Any]
 ```
 
-### `cryptobot.backtest.reporting`
+### `kestrel.backtest.reporting`
 
 #### `generate_report`
 
@@ -258,7 +258,7 @@ def generate_report(
 
 ## Core Modules
 
-### `cryptobot.core.events`
+### `kestrel.core.events`
 
 #### `Event`
 
@@ -350,7 +350,7 @@ class TimeInForce(StrEnum):
     GTX = "GTX"
 ```
 
-### `cryptobot.core.bus`
+### `kestrel.core.bus`
 
 #### `EventBus`
 
@@ -365,7 +365,7 @@ class EventBus:
     def close(self) -> None
 ```
 
-### `cryptobot.core.clock`
+### `kestrel.core.clock`
 
 #### `Clock`
 
@@ -452,7 +452,7 @@ class ClockFactory:
     def create_for_live() -> RealtimeClock: ...
 ```
 
-### `cryptobot.core.portfolio`
+### `kestrel.core.portfolio`
 
 #### `PortfolioManager`
 
@@ -507,7 +507,7 @@ class PortfolioMode(StrEnum):
     LIVE = "live"
 ```
 
-### `cryptobot.core.state`
+### `kestrel.core.state`
 
 #### `StateManager`
 
@@ -527,7 +527,7 @@ class StateManager:
 
 ## Execution Modules
 
-### `cryptobot.execution.engine`
+### `kestrel.execution.engine`
 
 #### `ExecutionEngine`
 
@@ -552,7 +552,7 @@ def build_venue(mode: str | None = None) -> Venue:
     """mode: paper, backtest, testnet, live, binance"""
 ```
 
-### `cryptobot.execution.router`
+### `kestrel.execution.router`
 
 #### `SmartOrderRouter`
 
@@ -586,7 +586,7 @@ class RouterConfig:
     max_child_venues: int = 3
 ```
 
-### `cryptobot.execution.venue.simulated`
+### `kestrel.execution.venue.simulated`
 
 #### `SimulatedVenue`
 
@@ -605,7 +605,7 @@ class SimulatedVenue(Venue):
     async def get_price(self, symbol: str) -> Decimal
 ```
 
-### `cryptobot.execution.router`
+### `kestrel.execution.router`
 
 #### `VenueScore`
 
@@ -635,7 +635,7 @@ def best_effort_ranker(symbol: str, scores: Sequence[VenueScore]) -> int
 
 ## Risk Management
 
-### `cryptobot.risk.manager`
+### `kestrel.risk.manager`
 
 #### `RiskManager`
 
@@ -679,7 +679,7 @@ class RiskLimits:
     max_correlation: Decimal = Decimal("0.70")
 ```
 
-### `cryptobot.risk.kill_switch`
+### `kestrel.risk.kill_switch`
 
 ```python
 class KillSwitch:
@@ -687,7 +687,7 @@ class KillSwitch:
     def reset(self) -> None: ...
 ```
 
-### `cryptobot.risk.correlation`
+### `kestrel.risk.correlation`
 
 ```python
 def max_abs_correlation(correlation_matrix: np.ndarray) -> float:
@@ -696,7 +696,7 @@ def max_abs_correlation(correlation_matrix: np.ndarray) -> float:
 
 ## ML Models
 
-### `cryptobot.ml.models.direction`
+### `kestrel.ml.models.direction`
 
 #### `DirectionClassifier`
 
@@ -725,7 +725,7 @@ class DirectionConfig:
     max_features: int = 8
 ```
 
-### `cryptobot.ml.models.volatility`
+### `kestrel.ml.models.volatility`
 
 #### `VolatilityModel`
 
@@ -749,7 +749,7 @@ class VolatilityConfig:
     lambda_: float = 0.94
 ```
 
-### `cryptobot.ml.models.regime`
+### `kestrel.ml.models.regime`
 
 #### `RegimeDetector`
 
@@ -775,7 +775,7 @@ class RegimeConfig:
     min_duration: int = 5
 ```
 
-### `cryptobot.ml.models.ensemble`
+### `kestrel.ml.models.ensemble`
 
 #### `EnsembleModel`
 

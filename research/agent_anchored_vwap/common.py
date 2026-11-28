@@ -1,6 +1,6 @@
 """Shared plumbing for the `anchored_vwap` NSE experiment.
 
-The catalog strategy (`src/cryptobot/strategies/catalog/anchored_vwap.py`) is:
+The catalog strategy (`src/kestrel/strategies/catalog/anchored_vwap.py`) is:
 
     v   = volume-weighted mean of `closes` over the trailing `period` buffer
     dev = (close[-1] - v) / v

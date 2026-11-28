@@ -80,4 +80,4 @@ A on return and Sharpe at essentially unchanged drawdown.
 
 Caveats: single regime (2024–2026 bull), one asset each; the 60-day paper gate
 is the true test. Gate requires running TWO strategy processes (one per symbol)
-— compose service `cryptobot-eth` to be added at gate start.
+— compose service `kestrel-eth` to be added at gate start.

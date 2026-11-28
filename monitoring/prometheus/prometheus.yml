@@ -2,7 +2,7 @@ global:
   scrape_interval: 15s
   evaluation_interval: 15s
   external_labels:
-    cluster: 'cryptobot'
+    cluster: 'kestrel'
     environment: '${ENVIRONMENT:-development}'
 
 alerting:
@@ -19,18 +19,18 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
 
-  - job_name: 'cryptobot'
+  - job_name: 'kestrel'
     static_configs:
-      - targets: ['cryptobot:8080']
+      - targets: ['kestrel:8080']
         labels:
-          service: 'cryptobot'
+          service: 'kestrel'
           environment: '${ENVIRONMENT:-development}'
 
-  - job_name: 'cryptobot-paper'
+  - job_name: 'kestrel-paper'
     static_configs:
-      - targets: ['cryptobot-paper:8080']
+      - targets: ['kestrel-paper:8080']
         labels:
-          service: 'cryptobot-paper'
+          service: 'kestrel-paper'
           environment: 'paper'
 
   - job_name: 'node-exporter'

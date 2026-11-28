@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.resistance_strategy import ResistanceStrategy
+from kestrel.strategies.catalog.resistance_strategy import ResistanceStrategy
 
 
 def _series(up: bool):

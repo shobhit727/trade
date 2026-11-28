@@ -4,7 +4,7 @@ Reuses nsealgo infrastructure only. Nothing in src/ is modified.
 
 Two facts about the catalog strategy drive this module (see REPORT.md):
 
-1. ``cryptobot.strategies.indicators.donchian_high(highs, p)`` returns
+1. ``kestrel.strategies.indicators.donchian_high(highs, p)`` returns
    ``max(highs[-p:])`` -- the window INCLUDES today. Since ``close <= high``
    always, ``close >= max(highs[-p:])`` can only hold when
    ``close == high_today == max(window)``: the close must sit exactly on the

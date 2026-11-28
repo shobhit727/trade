@@ -24,7 +24,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from cryptobot.strategies.indicators import hull
+from kestrel.strategies.indicators import hull
 
 PERIODS = (10, 15, 20, 30, 55)
 

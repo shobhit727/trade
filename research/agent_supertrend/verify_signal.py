@@ -11,7 +11,7 @@ thing that quietly develops a look-ahead:
    rows; the checker is a small recursive function written the other way up (explicit
    carried state, Wilder-style naming) so a shared typo would have to be made twice in
    two different styles to escape.
-3. **ATR definition parity** with `cryptobot.strategies.indicators.atr`, which is the
+3. **ATR definition parity** with `kestrel.strategies.indicators.atr`, which is the
    reference implementation the crypto engine actually uses.
 """
 
@@ -33,7 +33,7 @@ from common import (  # noqa: E402
 )
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2] / "src"))
-from cryptobot.strategies.indicators import atr as crypto_atr  # noqa: E402
+from kestrel.strategies.indicators import atr as crypto_atr  # noqa: E402
 
 # --------------------------------------------------------------------------- #
 
@@ -111,7 +111,7 @@ def check_prefix_invariance(close, high, low, period, mult, syms, cut_fracs):
 
 
 def check_atr_parity(close, high, low, period, sym):
-    """Panel ATR must equal the repo's own `cryptobot...atr()` on raw arrays."""
+    """Panel ATR must equal the repo's own `kestrel...atr()` on raw arrays."""
     c = close[sym].to_numpy()
     h = high[sym].to_numpy()
     low_ = low[sym].to_numpy()

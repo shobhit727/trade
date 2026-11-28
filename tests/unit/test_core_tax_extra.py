@@ -5,7 +5,7 @@ from decimal import Decimal
 from datetime import datetime, timezone, timedelta
 
 def test_tax_extra(tmp_path: Path):
-    from cryptobot.core.tax import TaxEngine
+    from kestrel.core.tax import TaxEngine
     eng = TaxEngine()
     now = datetime.now(timezone.utc)
     # buy/sell across year boundary
@@ -33,7 +33,7 @@ def test_tax_extra(tmp_path: Path):
     assert "tem" in str(p)
 
 def test_tax_equity_extra(tmp_path: Path):
-    from cryptobot.core.tax_equity import TaxLedger
+    from kestrel.core.tax_equity import TaxLedger
     ledger = TaxLedger()
     now = datetime.now(timezone.utc)
     ledger.on_buy("A", 10, 100, now)

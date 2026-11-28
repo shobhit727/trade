@@ -1,6 +1,6 @@
 # `dual_moving_average` on NSE NIFTY-50 — NEGATIVE FINDING
 
-Source: `src/cryptobot/strategies/catalog/dual_moving_average.py`
+Source: `src/kestrel/strategies/catalog/dual_moving_average.py`
 (EMA fast > slow → +1, else −1; default 20/50)
 Scratch: `research/agent_dual_ma/run.py` (protocol), `research/agent_dual_ma/diag.py` (TRAIN-only diagnostic)
 
@@ -14,7 +14,7 @@ Cleaning: 274,541 → 208,226 rows (66,312 pre-2008 dropped, `adanient` + `jiofi
 noted in every number below.
 
 - Signal: `EMA(fast) > EMA(slow)` per symbol. Recursive EMA seeded at the first bar, so it
-  matches `cryptobot.strategies.indicators.ema()` exactly.
+  matches `kestrel.strategies.indicators.ema()` exactly.
 - Long-only book, so only the +1 state is holdable (brief §5, and GOAL.md §3.1 — no shorts
   in an Indian delivery account).
 - Cross-sectional score: 126d trailing momentum ranked **only among names flagged long**

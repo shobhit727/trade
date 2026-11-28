@@ -24,7 +24,7 @@ def rolling_zscore(panel: pd.DataFrame, period: int) -> pd.DataFrame:
     """z of close vs its own trailing `period`-bar mean/stdev.
 
     Population stdev (ddof=0) to match `numpy.std` in
-    `cryptobot.strategies.indicators.zscore`. Strictly trailing: the value at t uses
+    `kestrel.strategies.indicators.zscore`. Strictly trailing: the value at t uses
     closes[0..t] only, so no lookahead.
     """
     win = panel.rolling(period, min_periods=period)
@@ -103,7 +103,7 @@ def main() -> None:
 
     # ---- does `period` change anything at all? (original-code bug check) ----
     print("=== does the ORIGINAL code's `period` affect the z at all? ===")
-    from cryptobot.strategies.catalog.gaussian_strategy import GaussianConfig, GaussianStrategy
+    from kestrel.strategies.catalog.gaussian_strategy import GaussianConfig, GaussianStrategy
 
     for per in (10, 30, 126):
         cfg = GaussianConfig(period=per, entry=0.8)

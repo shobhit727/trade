@@ -15,15 +15,15 @@ The following were listed previously and are now resolved or shipped:
 - ✅ Replace `print(...)` in `core/clock.py`, `backtest/engine.py`, `strategies/base.py` with `get_logger` — done (B046/B049).
 - ✅ Add `USER` directive in `Dockerfile` for non-root runtime — pending review; investigate.
 - ✅ Replace `backtest/validation.py` stubs with rolling-window logic — done (real walk-forward + MC + deflated Sharpe).
-- ✅ Add `cryptobot.execution.venue.binance` adapter using `ccxt.async_support` — done.
-- ✅ Add `cryptobot.ml.features` with at least one technical indicator module — done (`build_features` + helpers).
-- ✅ Add `cryptobot.ml.models.direction` v0 (sklearn logreg) — done.
-- ✅ Wire `cryptobot.cli.main` `backtest` to `BacktestEngine` — done (subcommands have real logic).
+- ✅ Add `kestrel.execution.venue.binance` adapter using `ccxt.async_support` — done.
+- ✅ Add `kestrel.ml.features` with at least one technical indicator module — done (`build_features` + helpers).
+- ✅ Add `kestrel.ml.models.direction` v0 (sklearn logreg) — done.
+- ✅ Wire `kestrel.cli.main` `backtest` to `BacktestEngine` — done (subcommands have real logic).
 
 ## Quick wins (1-2 hours each, post-fix)
 
-- ~~Re-add Rust sibling crates (`cryptobot-{backtest,features,orderbook,py,risk,stats}`)~~ — **done 2026-08-04**: all 7 crates fleshed out with PyO3 0.29; fmt/clippy/test green.
-- ~~Remove dead empty dirs `src/cryptobot/{allocator,altdata,api,exchanges,funding,xmr}/`.~~ — **done 2026-07-31** (dirs removed).
+- ~~Re-add Rust sibling crates (`kestrel-{backtest,features,orderbook,py,risk,stats}`)~~ — **done 2026-08-04**: all 7 crates fleshed out with PyO3 0.29; fmt/clippy/test green.
+- ~~Remove dead empty dirs `src/kestrel/{allocator,altdata,api,exchanges,funding,xmr}/`.~~ — **done 2026-07-31** (dirs removed).
 - Add `USER` directive in `Dockerfile` for non-root runtime.
 - Add blank-env defaults in `docker-compose.yml` to silence warnings.
 - ~~Remove duplicate `B026/B042/B043/B053` rows in `13_Bug_Tracker.md`~~ — done in audit v2.
@@ -38,10 +38,10 @@ The following were listed previously and are now resolved or shipped:
 
 ## Large (1+ weeks)
 
-- Implement `crates/cryptobot-features` SIMD features.
-- Wire `cryptobot.ml` online inference + drift detection (already in `ml/online.py`; needs Engine hookup).
+- Implement `crates/kestrel-features` SIMD features.
+- Wire `kestrel.ml` online inference + drift detection (already in `ml/online.py`; needs Engine hookup).
 - Add walk-forward service.
-- Implement `cryptobot.execution.algorithms` server with TWAP/VWAP/POV/IS algos.
+- Implement `kestrel.execution.algorithms` server with TWAP/VWAP/POV/IS algos.
 
 ## Architectural
 
@@ -52,10 +52,10 @@ The following were listed previously and are now resolved or shipped:
 
 ## Nice-to-have
 
-- `cryptobot dashboard` TUI command.
-- `cryptobot replay` command for replaying events from `state.py` DB.
+- `kestrel dashboard` TUI command.
+- `kestrel replay` command for replaying events from `state.py` DB.
 - `pre-commit` config with `ruff` + `black`.
-- `cryptobot` CLI command to regenerate `configs/base.yaml` from `Settings`.
+- `kestrel` CLI command to regenerate `configs/base.yaml` from `Settings`.
 
 ## Confidence
 

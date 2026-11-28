@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from cryptobot.backtest.runner import make_strategy
-from cryptobot.strategies.catalog.nse_intraday_trading import IST
+from kestrel.backtest.runner import make_strategy
+from kestrel.strategies.catalog.nse_intraday_trading import IST
 
 
 def _ts(day: int, hour: int, minute: int) -> int:

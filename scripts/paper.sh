@@ -7,4 +7,4 @@ set -euo pipefail
 CONFIG="${1:-configs/base.yaml}"
 
 echo "Starting paper trading with config: $CONFIG"
-docker compose up -d cryptobot-paper
+docker compose up -d kestrel-paper

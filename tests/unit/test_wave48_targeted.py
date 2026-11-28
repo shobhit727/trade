@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 
 def test_wave_health(tmp_path: Path):
-    from cryptobot.monitoring.health import HealthMonitor, ComponentType, HealthCheck, HealthStatus
+    from kestrel.monitoring.health import HealthMonitor, ComponentType, HealthCheck, HealthStatus
     import asyncio
     hm = HealthMonitor()
     hm.register_check(HealthCheck(name="t", component=ComponentType.CACHE, check_fn=lambda: True, interval_seconds=0.01))

@@ -14,7 +14,7 @@
 
 ### Trend Following
 ```python
-from cryptobot.strategies.trend_following import TrendFollowingStrategy, TrendFollowingConfig
+from kestrel.strategies.trend_following import TrendFollowingStrategy, TrendFollowingConfig
 
 config = TrendFollowingConfig(
     ema_fast=12,           # Fast EMA period
@@ -34,7 +34,7 @@ strategy = TrendFollowingStrategy(config)
 
 ### Mean Reversion
 ```python
-from cryptobot.strategies.mean_reversion import MeanReversionStrategy, MeanReversionConfig
+from kestrel.strategies.mean_reversion import MeanReversionStrategy, MeanReversionConfig
 
 config = MeanReversionConfig(
     bb_period=20,          # Bollinger Bands period
@@ -54,7 +54,7 @@ strategy = MeanReversionStrategy(config)
 
 ### Market Making (Avellaneda-Stoikov)
 ```python
-from cryptobot.strategies.market_making import MarketMakingStrategy, MarketMakingConfig
+from kestrel.strategies.market_making import MarketMakingStrategy, MarketMakingConfig
 
 config = MarketMakingConfig(
     gamma=0.5,             # Risk aversion
@@ -77,7 +77,7 @@ strategy = MarketMakingStrategy(config)
 
 ### Statistical Arbitrage
 ```python
-from cryptobot.strategies.stat_arb import StatArbStrategy, StatArbConfig
+from kestrel.strategies.stat_arb import StatArbStrategy, StatArbConfig
 
 config = StatArbConfig(
     lookback=60,           # Rolling window for hedge ratio
@@ -100,7 +100,7 @@ strategy = StatArbStrategy(config)
 
 ### Funding Arbitrage
 ```python
-from cryptobot.strategies.funding_arb import FundingArbStrategy, FundingArbConfig
+from kestrel.strategies.funding_arb import FundingArbStrategy, FundingArbConfig
 
 config = FundingArbConfig(
     min_funding_rate=0.0001,
@@ -121,9 +121,9 @@ strategy = FundingArbStrategy(config)
 
 ## ML Strategy
 ```python
-from cryptobot.backtest.data import load_bars
-from cryptobot.strategies.ml_strategy import MLStrategy, MLStrategyConfig
-from cryptobot.ml.models.direction import DirectionConfig
+from kestrel.backtest.data import load_bars
+from kestrel.strategies.ml_strategy import MLStrategy, MLStrategyConfig
+from kestrel.ml.models.direction import DirectionConfig
 
 config = MLStrategyConfig(
     direction_config=DirectionConfig(threshold=0.55, horizon=5),

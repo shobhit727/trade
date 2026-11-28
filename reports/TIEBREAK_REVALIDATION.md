@@ -392,7 +392,7 @@ batch and aborts on an unexpected engine fingerprint.
 
 `.venv/bin/ruff check research/revalidation/` → clean. `pytest tests/unit` → 1604 passed;
 the 3 failures in that file (`test_utils_logging`, `test_web_backtest`) are pre-existing in
-`cryptobot`, reproduce with this directory removed, and are unrelated to this work.
+`kestrel`, reproduce with this directory removed, and are unrelated to this work.
 
 **Nothing was committed. `src/`, `tests/`, and every `research/agent_*/REPORT.md` are
 untouched.**

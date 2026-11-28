@@ -5,12 +5,12 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import OrderEvent, OrderSide
-from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
-from cryptobot.risk.limits import RiskLimits
-from cryptobot.risk.manager import RiskManager
-from cryptobot.risk.rate_limit import RateLimiter
-from cryptobot.risk.strategy_tracker import StrategyRiskTracker
+from kestrel.core.events import OrderEvent, OrderSide
+from kestrel.core.portfolio import PortfolioManager, PortfolioMode
+from kestrel.risk.limits import RiskLimits
+from kestrel.risk.manager import RiskManager
+from kestrel.risk.rate_limit import RateLimiter
+from kestrel.risk.strategy_tracker import StrategyRiskTracker
 
 
 def _limits(**kwargs) -> RiskLimits:
@@ -104,7 +104,7 @@ def test_risk_manager_rejects_excess_leverage():
 
 
 def test_risk_manager_rejects_excess_open_positions(monkeypatch):
-    from cryptobot.core import state as state_mod
+    from kestrel.core import state as state_mod
     pm = _pm()
     rm = RiskManager(portfolio=pm, limits=_limits(max_open_positions=1))
     class _Pos:
@@ -237,7 +237,7 @@ def test_risk_manager_compute_position_size_all_methods():
     pm = _pm()
     rm = RiskManager(portfolio=pm)
 
-    import cryptobot.config as cfg_mod
+    import kestrel.config as cfg_mod
     original = cfg_mod.settings.risk.position_sizing
     try:
         for method in ("fixed", "volatility_target", "kelly_fraction"):

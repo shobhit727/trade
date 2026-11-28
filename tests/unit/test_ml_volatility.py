@@ -1,10 +1,10 @@
-"""Tests for cryptobot.ml.models.volatility"""
+"""Tests for kestrel.ml.models.volatility"""
 
 from __future__ import annotations
 
 import numpy as np
 
-from cryptobot.ml.models.volatility import (
+from kestrel.ml.models.volatility import (
     VolatilityConfig,
     VolatilityModel,
     ewma_volatility,

@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.backtest.runner import make_strategy
+from kestrel.backtest.runner import make_strategy
 from tools.maker_replay import collect_signal_targets, maker_replay
 
 

@@ -5,13 +5,13 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.backtest.engine import BacktestEngine
-from cryptobot.core.bus import EventBus
-from cryptobot.core.events import Event, EventType, OrderEvent, OrderSide, OrderType
-from cryptobot.execution.engine import ExecutionEngine
-from cryptobot.execution.venue.simulated import SimulatedVenue
-from cryptobot.risk.manager import RiskManager
-from cryptobot.utils.decorators import retry
+from kestrel.backtest.engine import BacktestEngine
+from kestrel.core.bus import EventBus
+from kestrel.core.events import Event, EventType, OrderEvent, OrderSide, OrderType
+from kestrel.execution.engine import ExecutionEngine
+from kestrel.execution.venue.simulated import SimulatedVenue
+from kestrel.risk.manager import RiskManager
+from kestrel.utils.decorators import retry
 
 
 @pytest.mark.asyncio
@@ -52,7 +52,7 @@ async def test_retry_decorator():
 @pytest.mark.asyncio
 async def test_execution_engine_simulated_fill():
     # Use fresh portfolio with equity to avoid kill switch
-    from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
+    from kestrel.core.portfolio import PortfolioManager, PortfolioMode
     pm = PortfolioManager(PortfolioMode.BACKTEST)
     await pm.update_equity(Decimal("10000"))
 

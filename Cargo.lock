@@ -406,182 +406,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 
 [[package]]
-name = "cryptobot-backtest"
-version = "0.2.0"
-dependencies = [
- "anyhow",
- "bincode",
- "chrono",
- "criterion",
- "cryptobot-core",
- "dashmap",
- "nalgebra",
- "parking_lot",
- "proptest",
- "pyo3",
- "rand 0.8.7",
- "rand_distr",
- "rmp-serde",
- "rust_decimal",
- "rust_decimal_macros",
- "serde",
- "serde_json",
- "statrs",
- "thiserror",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "cryptobot-core"
-version = "0.2.0"
-dependencies = [
- "anyhow",
- "bincode",
- "chrono",
- "config",
- "criterion",
- "dashmap",
- "nalgebra",
- "parking_lot",
- "proptest",
- "pyo3",
- "rmp-serde",
- "rust_decimal",
- "rust_decimal_macros",
- "serde",
- "serde_json",
- "thiserror",
- "toml 0.8.23",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "cryptobot-features"
-version = "0.2.0"
-dependencies = [
- "anyhow",
- "bincode",
- "chrono",
- "criterion",
- "cryptobot-core",
- "dashmap",
- "nalgebra",
- "parking_lot",
- "proptest",
- "pyo3",
- "rand 0.8.7",
- "rand_distr",
- "rmp-serde",
- "rust_decimal",
- "rust_decimal_macros",
- "serde",
- "serde_json",
- "statrs",
- "thiserror",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "cryptobot-orderbook"
-version = "0.2.0"
-dependencies = [
- "anyhow",
- "bincode",
- "chrono",
- "criterion",
- "cryptobot-core",
- "dashmap",
- "nalgebra",
- "parking_lot",
- "proptest",
- "pyo3",
- "rand 0.8.7",
- "rand_distr",
- "rmp-serde",
- "rust_decimal",
- "rust_decimal_macros",
- "serde",
- "serde_json",
- "statrs",
- "thiserror",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "cryptobot-py"
-version = "0.2.0"
-dependencies = [
- "criterion",
- "cryptobot-backtest",
- "cryptobot-core",
- "cryptobot-features",
- "cryptobot-orderbook",
- "cryptobot-risk",
- "cryptobot-stats",
- "proptest",
- "pyo3",
- "rust_decimal",
- "rust_decimal_macros",
-]
-
-[[package]]
-name = "cryptobot-risk"
-version = "0.2.0"
-dependencies = [
- "anyhow",
- "bincode",
- "chrono",
- "criterion",
- "cryptobot-core",
- "dashmap",
- "nalgebra",
- "parking_lot",
- "proptest",
- "pyo3",
- "rand 0.8.7",
- "rand_distr",
- "rmp-serde",
- "rust_decimal",
- "rust_decimal_macros",
- "serde",
- "serde_json",
- "statrs",
- "thiserror",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "cryptobot-stats"
-version = "0.2.0"
-dependencies = [
- "anyhow",
- "bincode",
- "chrono",
- "criterion",
- "cryptobot-core",
- "dashmap",
- "nalgebra",
- "parking_lot",
- "proptest",
- "rand 0.8.7",
- "rand_distr",
- "rmp-serde",
- "rust_decimal",
- "rust_decimal_macros",
- "serde",
- "serde_json",
- "statrs",
- "thiserror",
- "tracing",
- "uuid",
-]
-
-[[package]]
 name = "dashmap"
 version = "6.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -830,6 +654,182 @@ dependencies = [
  "pest",
  "pest_derive",
  "serde",
+]
+
+[[package]]
+name = "kestrel-backtest"
+version = "0.2.0"
+dependencies = [
+ "anyhow",
+ "bincode",
+ "chrono",
+ "criterion",
+ "dashmap",
+ "kestrel-core",
+ "nalgebra",
+ "parking_lot",
+ "proptest",
+ "pyo3",
+ "rand 0.8.7",
+ "rand_distr",
+ "rmp-serde",
+ "rust_decimal",
+ "rust_decimal_macros",
+ "serde",
+ "serde_json",
+ "statrs",
+ "thiserror",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "kestrel-core"
+version = "0.2.0"
+dependencies = [
+ "anyhow",
+ "bincode",
+ "chrono",
+ "config",
+ "criterion",
+ "dashmap",
+ "nalgebra",
+ "parking_lot",
+ "proptest",
+ "pyo3",
+ "rmp-serde",
+ "rust_decimal",
+ "rust_decimal_macros",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "toml 0.8.23",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "kestrel-features"
+version = "0.2.0"
+dependencies = [
+ "anyhow",
+ "bincode",
+ "chrono",
+ "criterion",
+ "dashmap",
+ "kestrel-core",
+ "nalgebra",
+ "parking_lot",
+ "proptest",
+ "pyo3",
+ "rand 0.8.7",
+ "rand_distr",
+ "rmp-serde",
+ "rust_decimal",
+ "rust_decimal_macros",
+ "serde",
+ "serde_json",
+ "statrs",
+ "thiserror",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "kestrel-orderbook"
+version = "0.2.0"
+dependencies = [
+ "anyhow",
+ "bincode",
+ "chrono",
+ "criterion",
+ "dashmap",
+ "kestrel-core",
+ "nalgebra",
+ "parking_lot",
+ "proptest",
+ "pyo3",
+ "rand 0.8.7",
+ "rand_distr",
+ "rmp-serde",
+ "rust_decimal",
+ "rust_decimal_macros",
+ "serde",
+ "serde_json",
+ "statrs",
+ "thiserror",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "kestrel-py"
+version = "0.2.0"
+dependencies = [
+ "criterion",
+ "kestrel-backtest",
+ "kestrel-core",
+ "kestrel-features",
+ "kestrel-orderbook",
+ "kestrel-risk",
+ "kestrel-stats",
+ "proptest",
+ "pyo3",
+ "rust_decimal",
+ "rust_decimal_macros",
+]
+
+[[package]]
+name = "kestrel-risk"
+version = "0.2.0"
+dependencies = [
+ "anyhow",
+ "bincode",
+ "chrono",
+ "criterion",
+ "dashmap",
+ "kestrel-core",
+ "nalgebra",
+ "parking_lot",
+ "proptest",
+ "pyo3",
+ "rand 0.8.7",
+ "rand_distr",
+ "rmp-serde",
+ "rust_decimal",
+ "rust_decimal_macros",
+ "serde",
+ "serde_json",
+ "statrs",
+ "thiserror",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "kestrel-stats"
+version = "0.2.0"
+dependencies = [
+ "anyhow",
+ "bincode",
+ "chrono",
+ "criterion",
+ "dashmap",
+ "kestrel-core",
+ "nalgebra",
+ "parking_lot",
+ "proptest",
+ "rand 0.8.7",
+ "rand_distr",
+ "rmp-serde",
+ "rust_decimal",
+ "rust_decimal_macros",
+ "serde",
+ "serde_json",
+ "statrs",
+ "thiserror",
+ "tracing",
+ "uuid",
 ]
 
 [[package]]

@@ -4,7 +4,7 @@
 
 | Field | Value |
 |-------|-------|
-| **Strategy** | `time_series` — `src/cryptobot/strategies/catalog/time_series_strategy.py` |
+| **Strategy** | `time_series` — `src/kestrel/strategies/catalog/time_series_strategy.py` |
 | **Engine SHA** | `970713f3eecf` |
 | **Engine version note** | `BacktestResult.engine_sha` = hash of `src/nsealgo/backtest/engine.py` with docstrings stripped. Taken at run time from `nsealgo.backtest.engine.ENGINE_SHA`, not copied by hand. |
 | **Run date** | 2026-10-10 |

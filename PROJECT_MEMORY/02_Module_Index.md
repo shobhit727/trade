@@ -6,7 +6,7 @@
 ## Actual project tree (Python)
 
 ```
-src/cryptobot/
+src/kestrel/
   config.py                       # Pydantic v2 BaseSettings; _flatten_yaml + from_yaml_safe
   __init__.py
   core/
@@ -20,7 +20,7 @@ src/cryptobot/
     ingestion.py                  # OHLCV/Tick/TradeData, BinanceDataIngestion, _ensure_session reuse
     storage.py                    # TimescaleDBStorage, ParquetStorage, HybridStorage
     cleaning.py                   # DataCleaner + validate_ohlcv + detect_outliers_zscore + fill_missing_bars
-    features.py                   # re-export of cryptobot.ml.features (B056)
+    features.py                   # re-export of kestrel.ml.features (B056)
     __init__.py
   strategies/
     base.py                       # BaseStrategy + StrategyRegistry
@@ -89,7 +89,7 @@ src/cryptobot/
     __init__.py
 
 tests/unit/                        # 22 test files
-crates/                            # Workspace lists 7; only cryptobot-core has Cargo.toml
+crates/                            # Workspace lists 7; only kestrel-core has Cargo.toml
 ```
 
 ## Verified approximate LOC (recent audit)
@@ -138,7 +138,7 @@ crates/                            # Workspace lists 7; only cryptobot-core has 
 ## Highest-impact remaining gaps (post-fix)
 
 - ~~`crates/*` empty member crates — `cargo build` fails~~ → **resolved 2026-08-04** (7 real crates, PyO3 0.29).
-- 6 dead empty dirs under `src/cryptobot/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/` → **resolved 2026-07-31** (dirs removed).
+- 6 dead empty dirs under `src/kestrel/`: `allocator/`, `altdata/`, `api/`, `exchanges/`, `funding/`, `xmr/` → **resolved 2026-07-31** (dirs removed).
 - ~~`ml/models/{volatility,regime,ensemble}.py` missing~~ → **resolved** (all three implemented; disabled in YAML pending validation).
 - Live Binance runtime credentials; integration tests for TimescaleDB/Redis/Prometheus.
 - Live `live/paper_harness.py`, `execution/costs.py`, `ml/optimizer.py`, `execution/venue/realistic.py` are new additions — see `12_Feature_Status.md`.

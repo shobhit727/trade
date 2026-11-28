@@ -4,9 +4,9 @@ from pathlib import Path
 from decimal import Decimal
 from datetime import datetime, timezone
 
-from cryptobot.risk.limits import RiskLimits
-from cryptobot.risk.sizing import kelly_size, volatility_target_size, fixed_fraction_size
-from cryptobot.risk.kill_switch import KillSwitch
+from kestrel.risk.limits import RiskLimits
+from kestrel.risk.sizing import kelly_size, volatility_target_size, fixed_fraction_size
+from kestrel.risk.kill_switch import KillSwitch
 
 
 def test_risk_limits_checks(tmp_path: Path):
@@ -43,7 +43,7 @@ def test_sizing_functions():
 def test_kill_switch_trip(tmp_path: Path):
     ks = KillSwitch()
     # simulate portfolio that should trip
-    from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
+    from kestrel.core.portfolio import PortfolioManager, PortfolioMode
     pm = PortfolioManager(PortfolioMode.BACKTEST)
     import asyncio
     async def _setup():

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.cmf_strategy import CmfStrategy
+from kestrel.strategies.catalog.cmf_strategy import CmfStrategy
 
 
 def _flow(up: bool):

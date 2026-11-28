@@ -6,9 +6,9 @@ is touched.
 
 ## The strategy
 
-`src/cryptobot/strategies/catalog/keltner_channel.py` delegates to
-`cryptobot.strategies.indicators.keltner_mid` (an EMA of closes) and
-`cryptobot.strategies.indicators.atr` (simple mean of the last `period` true ranges):
+`src/kestrel/strategies/catalog/keltner_channel.py` delegates to
+`kestrel.strategies.indicators.keltner_mid` (an EMA of closes) and
+`kestrel.strategies.indicators.atr` (simple mean of the last `period` true ranges):
 
 ```
 mid = ema(closes, period)                       # prefix-stable recursion, seeded at bar 0

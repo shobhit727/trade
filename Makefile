@@ -6,7 +6,7 @@ DOCKER ?= docker
 CARGO ?= cargo
 
 help:
-	@echo "cryptobot make targets"
+	@echo "kestrel make targets"
 	@echo "  make install      install production deps"
 	@echo "  make install-test install test + dev deps"
 	@echo "  make test         run pytest"
@@ -44,13 +44,13 @@ cargo-build:
 	cd crates && $(CARGO) build --workspace --release
 
 compose-build:
-	$(DOCKER) compose --profile test build cryptobot-test
+	$(DOCKER) compose --profile test build kestrel-test
 
 compose-test:
-	$(DOCKER) compose --profile test run --rm cryptobot-test
+	$(DOCKER) compose --profile test run --rm kestrel-test
 
 compose-shell:
-	$(DOCKER) compose --profile test run --rm cryptobot-test bash
+	$(DOCKER) compose --profile test run --rm kestrel-test bash
 
 ship:
 	./scripts/build_multiarch.sh

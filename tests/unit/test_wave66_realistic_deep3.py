@@ -2,13 +2,13 @@
 from pathlib import Path
 def test_realistic_deep3(tmp_path: Path):
     try:
-        from cryptobot.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
+        from kestrel.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
         cfg = RealisticVenueConfig()
         v = RealisticVenue(cfg)
         assert v is not None
         import asyncio
         from decimal import Decimal
-        from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+        from kestrel.core.events import OrderEvent, OrderSide, OrderType
         async def _run():
             try:
                 p = await v.get_price("BTCUSDT")

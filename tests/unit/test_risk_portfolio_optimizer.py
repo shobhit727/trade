@@ -7,9 +7,9 @@ from decimal import Decimal
 import numpy as np
 import pytest
 
-from cryptobot.core.portfolio import PortfolioManager, PortfolioMode
-from cryptobot.risk.manager import RiskManager
-from cryptobot.risk.portfolio_optimizer import hrp_weights, mean_cvar_weights
+from kestrel.core.portfolio import PortfolioManager, PortfolioMode
+from kestrel.risk.manager import RiskManager
+from kestrel.risk.portfolio_optimizer import hrp_weights, mean_cvar_weights
 
 
 def _two_asset_returns() -> np.ndarray:

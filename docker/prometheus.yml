@@ -2,7 +2,7 @@ global:
   scrape_interval: 15s
   evaluation_interval: 15s
   external_labels:
-    cluster: 'cryptobot'
+    cluster: 'kestrel'
     environment: 'development'
 
 alerting:
@@ -18,10 +18,10 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
 
-  # Cryptobot application metrics
-  - job_name: 'cryptobot'
+  # Kestrel application metrics
+  - job_name: 'kestrel'
     static_configs:
-      - targets: ['cryptobot:8080']
+      - targets: ['kestrel:8080']
     metrics_path: '/metrics'
     scrape_interval: 10s
 

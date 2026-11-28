@@ -28,7 +28,7 @@ Append-only. Sections 1–4 and the provenance header were written **before any 
 |---|---|
 | Agent | `agent_zscore` |
 | Assigned strategy | `zscore_strategy` |
-| Source | `src/cryptobot/strategies/catalog/zscore_strategy.py` |
+| Source | `src/kestrel/strategies/catalog/zscore_strategy.py` |
 | Strategy class | `ZscoreStrategy` (`name = "zscore"`) |
 | Repo HEAD | `2825d03` |
 | **`BacktestResult.engine_sha`** | **`970713f3eecf`** |
@@ -50,7 +50,7 @@ Append-only. Sections 1–4 and the provenance header were written **before any 
 
 ## 1. What the strategy actually is
 
-Source (`src/cryptobot/strategies/catalog/zscore_strategy.py`, 36 lines):
+Source (`src/kestrel/strategies/catalog/zscore_strategy.py`, 36 lines):
 
 ```python
 @dataclass
@@ -88,7 +88,7 @@ full work proceeds.
 
 **(a) The advertised lookback is not the executed lookback.**
 `ZscoreConfig.period` (default 20) is used *only* by `warmup()` and the `len(closes)` guard.
-`zscore(closes)` (`src/cryptobot/strategies/indicators.py:217`) computes mean and stdev over
+`zscore(closes)` (`src/kestrel/strategies/indicators.py:217`) computes mean and stdev over
 **every element of the array it is handed**. The array handed over is the streaming buffer in
 `SignalStrategy.__init__`, which is `deque(maxlen=self._maxlen)` with `maxlen=300`, and
 `ZscoreStrategy.__init__` does **not** override it:
@@ -308,7 +308,7 @@ One **source-level discrepancy in the strategy itself** (not a crash, but a real
 anyone reusing this strategy):
 
 * **`ZscoreConfig.period` is documented-by-name as the lookback but is not the lookback.**
-  `zscore(closes)` (`src/cryptobot/strategies/indicators.py:217`) computes mean and stdev
+  `zscore(closes)` (`src/kestrel/strategies/indicators.py:217`) computes mean and stdev
   over **every element of the array it is handed**, and `ZscoreStrategy.__init__` does not
   pass `maxlen`, so `SignalStrategy`'s default `maxlen=300` applies. On live crypto the
   z-score is therefore measured against a trailing **300-bar** buffer, not the 20 the

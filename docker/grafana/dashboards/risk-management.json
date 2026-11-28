@@ -1,7 +1,7 @@
 {
   "dashboard": {
-    "title": "Cryptobot - Risk Management",
-    "tags": ["cryptobot", "risk"],
+    "title": "Kestrel - Risk Management",
+    "tags": ["kestrel", "risk"],
     "timezone": "utc",
     "refresh": "10s",
     "panels": [
@@ -11,7 +11,7 @@
         "type": "gauge",
         "targets": [
           {
-            "expr": "cryptobot_risk_exposure_pct{strategy=\"portfolio\"} * 100",
+            "expr": "kestrel_risk_exposure_pct{strategy=\"portfolio\"} * 100",
             "legendFormat": "Exposure"
           }
         ],
@@ -39,7 +39,7 @@
         "type": "gauge",
         "targets": [
           {
-            "expr": "cryptobot_risk_daily_loss_pct{strategy=\"portfolio\"} * 100",
+            "expr": "kestrel_risk_daily_loss_pct{strategy=\"portfolio\"} * 100",
             "legendFormat": "Daily Loss"
           }
         ],
@@ -67,7 +67,7 @@
         "type": "gauge",
         "targets": [
           {
-            "expr": "cryptobot_risk_drawdown_pct * 100",
+            "expr": "kestrel_risk_drawdown_pct * 100",
             "legendFormat": "Drawdown"
           }
         ],
@@ -95,7 +95,7 @@
         "type": "stat",
         "targets": [
           {
-            "expr": "cryptobot_risk_kill_switch_active",
+            "expr": "kestrel_risk_kill_switch_active",
             "legendFormat": "Kill Switch"
           }
         ],
@@ -114,7 +114,7 @@
         "type": "bargauge",
         "targets": [
           {
-            "expr": "cryptobot_risk_exposure_pct * 100",
+            "expr": "kestrel_risk_exposure_pct * 100",
             "legendFormat": "{{strategy}}"
           }
         ],
@@ -133,7 +133,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "cryptobot_position_concentration_pct * 100",
+            "expr": "kestrel_position_concentration_pct * 100",
             "legendFormat": "{{strategy}}"
           }
         ],
@@ -158,7 +158,7 @@
         "type": "table",
         "targets": [
           {
-            "expr": "cryptobot_risk_correlation",
+            "expr": "kestrel_risk_correlation",
             "legendFormat": "{{strategy_a}} x {{strategy_b}}",
             "format": "table"
           }
@@ -184,7 +184,7 @@
         "type": "timeseries",
         "targets": [
           {
-            "expr": "cryptobot_daily_pnl_usd",
+            "expr": "kestrel_daily_pnl_usd",
             "legendFormat": "{{strategy}}"
           }
         ],
@@ -201,7 +201,7 @@
         "type": "table",
         "targets": [
           {
-            "expr": "cryptobot_position_size_usd",
+            "expr": "kestrel_position_size_usd",
             "legendFormat": "{{strategy}} {{symbol}} {{side}}",
             "format": "table"
           }
@@ -219,7 +219,7 @@
         "type": "table",
         "targets": [
           {
-            "expr": "cryptobot_position_pnl_unrealized_usd",
+            "expr": "kestrel_position_pnl_unrealized_usd",
             "legendFormat": "{{strategy}} {{symbol}}",
             "format": "table"
           }
@@ -237,22 +237,22 @@
         "type": "table",
         "targets": [
           {
-            "expr": "cryptobot_risk_exposure_pct{strategy=\"portfolio\"}",
+            "expr": "kestrel_risk_exposure_pct{strategy=\"portfolio\"}",
             "legendFormat": "Max Total Exposure",
             "format": "table"
           },
           {
-            "expr": "cryptobot_position_concentration_pct{strategy=\"portfolio\"}",
+            "expr": "kestrel_position_concentration_pct{strategy=\"portfolio\"}",
             "legendFormat": "Max Single Position",
             "format": "table"
           },
           {
-            "expr": "cryptobot_risk_daily_loss_pct{strategy=\"portfolio\"}",
+            "expr": "kestrel_risk_daily_loss_pct{strategy=\"portfolio\"}",
             "legendFormat": "Max Daily Loss",
             "format": "table"
           },
           {
-            "expr": "cryptobot_risk_drawdown_pct",
+            "expr": "kestrel_risk_drawdown_pct",
             "legendFormat": "Max Drawdown",
             "format": "table"
           }

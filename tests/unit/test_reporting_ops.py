@@ -2,8 +2,8 @@
 
 from decimal import Decimal
 
-from cryptobot.monitoring.email_digest import EmailConfig, format_digest, send_digest
-from cryptobot.utils.audit import ActionAudit
+from kestrel.monitoring.email_digest import EmailConfig, format_digest, send_digest
+from kestrel.utils.audit import ActionAudit
 
 # ------------------------------------------------------------------- audit
 
@@ -100,7 +100,7 @@ def test_send_success_path(monkeypatch):
         def send_message(self, msg):
             sent["msg"] = msg
 
-    monkeypatch.setattr("cryptobot.monitoring.email_digest.smtplib.SMTP_SSL", FakeSMTP)
+    monkeypatch.setattr("kestrel.monitoring.email_digest.smtplib.SMTP_SSL", FakeSMTP)
     ok = send_digest(stats_fixture(), cfg)
     assert ok is True
     assert sent["user"] == "me@gmail.com"
@@ -114,7 +114,7 @@ def test_send_failure_returns_false(monkeypatch):
     def boom(*a, **kw):
         raise OSError("network down")
 
-    monkeypatch.setattr("cryptobot.monitoring.email_digest.smtplib.SMTP_SSL", boom)
+    monkeypatch.setattr("kestrel.monitoring.email_digest.smtplib.SMTP_SSL", boom)
     assert send_digest(stats_fixture(), cfg) is False
 
 

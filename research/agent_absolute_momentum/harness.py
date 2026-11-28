@@ -1,7 +1,7 @@
 """Shared harness for the `absolute_momentum` NSE agent run.
 
 Signal definition comes verbatim from the catalog strategy
-`src/cryptobot/strategies/catalog/absolute_momentum.py`:
+`src/kestrel/strategies/catalog/absolute_momentum.py`:
 
     m = roc(closes, period)
     return 1 if m > threshold else (-1 if m < -threshold else 0)
@@ -95,7 +95,7 @@ VARIANTS: tuple[Variant, ...] = (
 
 
 def roc_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
-    """`cryptobot.strategies.indicators.roc` == close/close.shift(period) - 1."""
+    """`kestrel.strategies.indicators.roc` == close/close.shift(period) - 1."""
     return panel / panel.shift(period) - 1.0
 
 

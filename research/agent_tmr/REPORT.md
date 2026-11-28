@@ -36,7 +36,7 @@
 |---|---|
 | Agent | `agent_tmr` |
 | Assigned strategy | `trend_mean_reversion` |
-| Source | `src/cryptobot/strategies/catalog/trend_mean_reversion.py` |
+| Source | `src/kestrel/strategies/catalog/trend_mean_reversion.py` |
 | Strategy class | `TrendMrStrategy` (`name = "trend_mr"`) |
 | Repo HEAD | `92d2581` |
 | **`provenance()["engine"]`** | **`d93815344bd3`** |
@@ -94,7 +94,7 @@ on this strategy would observe **zero** effect. I reproduce the real behaviour, 
 declared intent.
 
 ### F2 — the z-score window is 300 days, not 20
-`cryptobot.strategies.indicators.zscore(values)` takes the **whole array** it is given
+`kestrel.strategies.indicators.zscore(values)` takes the **whole array** it is given
 (`(a[-1] - a.mean()) / a.std()`, `ddof=0`). `SignalStrategy` feeds it a
 `deque(maxlen=300)`, so the array is the trailing **300** closes once warm. My harness
 therefore uses a **300-day trailing z**, and a growing window for the first 300 bars

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import yaml
 
-from cryptobot.config import Settings, _flatten_yaml
+from kestrel.config import Settings, _flatten_yaml
 
 
 def _write_yaml(tmp_path: Path, body: dict) -> Path:

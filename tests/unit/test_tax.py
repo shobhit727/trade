@@ -5,7 +5,7 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.tax import TaxEngine
+from kestrel.core.tax import TaxEngine
 
 T0 = datetime(2026, 1, 1, tzinfo=UTC)
 T1 = datetime(2026, 2, 1, tzinfo=UTC)

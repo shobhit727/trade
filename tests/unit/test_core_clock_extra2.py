@@ -5,7 +5,7 @@ from datetime import datetime, timezone, timedelta
 import asyncio
 
 def test_clock_extra2(tmp_path: Path):
-    from cryptobot.core.clock import SimulatedClock, ClockFactory, ClockConfig, ClockMode
+    from kestrel.core.clock import SimulatedClock, ClockFactory, ClockConfig, ClockMode
     start = datetime(2024,1,1, tzinfo=timezone.utc)
     sc = SimulatedClock(start_time=start, end_time=start+timedelta(hours=1))
     # test pause/resume

@@ -35,8 +35,8 @@ import pandas as pd
 
 logging.disable(logging.CRITICAL)
 
-from cryptobot.backtest.metrics import PerformanceMetrics  # noqa: E402
-from cryptobot.backtest.runner import OhlcvBar, make_strategy  # noqa: E402
+from kestrel.backtest.metrics import PerformanceMetrics  # noqa: E402
+from kestrel.backtest.runner import OhlcvBar, make_strategy  # noqa: E402
 
 TAKER_COST_BPS = Decimal("8")  # 5 fee + 3 slip per side
 MAKER_COST_BPS = Decimal("1")
@@ -44,7 +44,7 @@ MAKER_COST_BPS = Decimal("1")
 
 def collect_signal_targets(bars: list[OhlcvBar], strategy) -> list[int]:
     """Raw -1/0/+1 target per bar for SignalStrategy subclasses."""
-    from cryptobot.strategies.signal_base import SignalStrategy
+    from kestrel.strategies.signal_base import SignalStrategy
 
     assert isinstance(strategy, SignalStrategy), "maker_replay supports SignalStrategy algos"
     sym = "S"

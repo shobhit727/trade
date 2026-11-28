@@ -21,7 +21,7 @@ sys.path.insert(0, "research/agent_correlation_gate")
 
 from common import load  # noqa: E402
 
-from cryptobot.strategies.catalog.correlation_gate import (  # noqa: E402
+from kestrel.strategies.catalog.correlation_gate import (  # noqa: E402
     CorrGateConfig,
     CorrGateStrategy,
 )

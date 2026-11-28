@@ -19,7 +19,7 @@ sys.path.insert(0, "src")
 import numpy as np
 from common import keltner_depth, load_ohlc, load_panel  # noqa: E402
 
-from cryptobot.strategies.catalog.keltner_channel import (  # noqa: E402
+from kestrel.strategies.catalog.keltner_channel import (  # noqa: E402
     KeltnerConfig,
     KeltnerStrategy,
 )

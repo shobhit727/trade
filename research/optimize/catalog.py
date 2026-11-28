@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 
 log = logging.getLogger(__name__)
 
-CATALOG_DIR = pathlib.Path(__file__).resolve().parents[2] / "src" / "cryptobot" / "strategies" / "catalog"
+CATALOG_DIR = pathlib.Path(__file__).resolve().parents[2] / "src" / "kestrel" / "strategies" / "catalog"
 
 #: Sampling bounds by field name, where a generic range would be absurd. Keys are matched
 #: case-insensitively as substrings. Anything unmatched falls through to the type defaults.
@@ -202,7 +202,7 @@ def _spec_for(name: str, annotation) -> ParamSpec | None:
 
 def load_strategy(module_name: str) -> StrategySpec:
     """Import one catalog module and derive its search space."""
-    mod = importlib.import_module(f"cryptobot.strategies.catalog.{module_name}")
+    mod = importlib.import_module(f"kestrel.strategies.catalog.{module_name}")
 
     cfg_cls = _pick_class(mod, "Config")
     if cfg_cls is None or not dataclasses.is_dataclass(cfg_cls):

@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 def test_powerhour_deep2(tmp_path: Path):
-    from cryptobot.live.nse_powerhour import PowerHourTrader, PowerHourState
+    from kestrel.live.nse_powerhour import PowerHourTrader, PowerHourState
     tem = tmp_path / "tem" / "ph3.json"
     tem.parent.mkdir(parents=True, exist_ok=True)
     trader = PowerHourTrader(symbols=["T"], capital=100000, state_file=tem)

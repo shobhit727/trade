@@ -4,8 +4,8 @@ from pathlib import Path
 
 def test_market_data_manager_extra3(tmp_path: Path):
     try:
-        from cryptobot.market_data.manager import BinanceWSClient
-        from cryptobot.config import get_settings
+        from kestrel.market_data.manager import BinanceWSClient
+        from kestrel.config import get_settings
         ws = get_settings().external_services.binance_data_ws_url
         c = BinanceWSClient(symbols=["BTCUSDT", "ETHUSDT"], timeframes=["1m"])
         assert len(c.symbols) == 2

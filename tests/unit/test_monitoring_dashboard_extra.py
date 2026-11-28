@@ -1,7 +1,7 @@
 """Monitoring dashboard extra (tem/ path)."""
 
 from pathlib import Path
-from cryptobot.monitoring.dashboard import save_dashboards
+from kestrel.monitoring.dashboard import save_dashboards
 
 def test_save_dashboards_tem(tmp_path: Path):
     out = tmp_path / "tem" / "grafana" / "dashboards"

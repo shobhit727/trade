@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from cryptobot.execution.venue.binance import BinanceVenue
+from kestrel.execution.venue.binance import BinanceVenue
 
 
 def test_binance_venue_init_defaults():
@@ -31,7 +31,7 @@ def test_binance_venue_init_custom():
 
 
 def test_binance_venue_map_order_type():
-    from cryptobot.core.events import OrderType
+    from kestrel.core.events import OrderType
     v = BinanceVenue()
     assert v._map_order_type(OrderType.MARKET) == "market"
     assert v._map_order_type(OrderType.LIMIT) == "limit"
@@ -42,7 +42,7 @@ def test_binance_venue_map_order_type():
 
 
 def test_binance_venue_map_side():
-    from cryptobot.core.events import OrderSide
+    from kestrel.core.events import OrderSide
     v = BinanceVenue()
     assert v._map_side(OrderSide.BUY) == "buy"
     assert v._map_side(OrderSide.SELL) == "sell"
@@ -58,7 +58,7 @@ def test_binance_venue_has_credentials():
 
 def test_binance_venue_reject():
 
-    from cryptobot.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
+    from kestrel.core.events import OrderEvent, OrderSide, OrderStatus, OrderType
     v = BinanceVenue()
     order = OrderEvent(
         symbol="BTCUSDT",
@@ -81,7 +81,7 @@ def test_binance_venue_close_without_exchange():
 
 
 def test_binance_venue_ensure_exchange_no_ccxt(monkeypatch):
-    from cryptobot.execution.venue import ccxt_venue as ccxt_mod
+    from kestrel.execution.venue import ccxt_venue as ccxt_mod
 
     monkeypatch.setattr(ccxt_mod, "ccxt_async", None)
     v = BinanceVenue()

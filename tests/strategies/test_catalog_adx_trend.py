@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.adx_trend import AdxTrendStrategy
+from kestrel.strategies.catalog.adx_trend import AdxTrendStrategy
 
 
 def _series(up: bool):

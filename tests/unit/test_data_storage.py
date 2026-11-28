@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 import pandas as pd
 import pytest
 
-from cryptobot.data.storage import (
+from kestrel.data.storage import (
     HybridStorage,
     ParquetDataFrameStorage,
     ParquetStorage,
@@ -509,7 +509,7 @@ async def test_hybrid_read_tickers_recent(monkeypatch):
 
 
 def test_get_storage_singleton(monkeypatch):
-    import cryptobot.data.storage as storage_mod
+    import kestrel.data.storage as storage_mod
     monkeypatch.setattr(storage_mod, "_storage", None)
     first = storage_mod.get_storage(StorageConfig())
     second = storage_mod.get_storage()
@@ -517,7 +517,7 @@ def test_get_storage_singleton(monkeypatch):
 
 
 def test_get_storage_uses_settings_when_no_config(monkeypatch):
-    import cryptobot.data.storage as storage_mod
+    import kestrel.data.storage as storage_mod
     monkeypatch.setattr(storage_mod, "_storage", None)
     storage = storage_mod.get_storage()
     assert isinstance(storage, HybridStorage)
@@ -525,7 +525,7 @@ def test_get_storage_uses_settings_when_no_config(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_init_and_shutdown_storage(monkeypatch):
-    import cryptobot.data.storage as storage_mod
+    import kestrel.data.storage as storage_mod
     monkeypatch.setattr(storage_mod, "_storage", None)
     cfg = StorageConfig()
     init_calls = []
@@ -550,7 +550,7 @@ async def test_init_and_shutdown_storage(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_shutdown_storage_when_none(monkeypatch):
-    import cryptobot.data.storage as storage_mod
+    import kestrel.data.storage as storage_mod
     monkeypatch.setattr(storage_mod, "_storage", None)
     await storage_mod.shutdown_storage()
     assert storage_mod._storage is None

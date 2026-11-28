@@ -2,7 +2,7 @@
 
 What the source strategy actually does
 --------------------------------------
-`cryptobot.strategies.catalog.adx_trend.AdxTrendStrategy.signal` computes an ATR
+`kestrel.strategies.catalog.adx_trend.AdxTrendStrategy.signal` computes an ATR
 (`period`, default 14) and then **throws it away** -- `a` is used only for a NaN
 warmup guard. The returned signal is:
 
@@ -290,7 +290,7 @@ def row_for_variant(label: str, set_name: str, variant: str, panel, start, end) 
 def verify_source_signal() -> dict:
     """Mechanically confirm the source signal is sign(1-bar return) and that the
     ATR it computes is discarded. Guards against mis-reading the source."""
-    from cryptobot.strategies.catalog.adx_trend import (
+    from kestrel.strategies.catalog.adx_trend import (
         AdxTrendConfig,
         AdxTrendStrategy,
     )

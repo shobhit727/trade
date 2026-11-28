@@ -1,4 +1,4 @@
-"""Tests for cryptobot.risk.* helpers.
+"""Tests for kestrel.risk.* helpers.
 
 Covers every module that ships in the risk package but lacks direct
 test coverage. Touches:
@@ -15,10 +15,10 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.risk.correlation import max_abs_correlation
-from cryptobot.risk.kill_switch import KillSwitch
-from cryptobot.risk.limits import RiskLimits
-from cryptobot.risk.sizing import fixed_fraction_size, kelly_size, volatility_target_size
+from kestrel.risk.correlation import max_abs_correlation
+from kestrel.risk.kill_switch import KillSwitch
+from kestrel.risk.limits import RiskLimits
+from kestrel.risk.sizing import fixed_fraction_size, kelly_size, volatility_target_size
 
 # --- RiskLimits ---------------------------------------------------------
 
@@ -41,7 +41,7 @@ def test_risk_limits_is_frozen():
 
 
 def test_kill_switch_disabled_in_settings_returns_false(monkeypatch):
-    import cryptobot.config as cfg_mod
+    import kestrel.config as cfg_mod
 
     class _FakeSettings:
         class risk:
@@ -52,8 +52,8 @@ def test_kill_switch_disabled_in_settings_returns_false(monkeypatch):
     import os
     os.environ["RISK_KILL_SWITCH_ENABLED"] = "false"
     # Need to reload or patch - easier: just test the logic directly
-    from cryptobot.core.portfolio import PortfolioManager
-    from cryptobot.risk.kill_switch import KillSwitch
+    from kestrel.core.portfolio import PortfolioManager
+    from kestrel.risk.kill_switch import KillSwitch
 
     pm = PortfolioManager()
     ks = KillSwitch()
@@ -151,7 +151,7 @@ def test_kelly_size_zero_price_returns_zero():
 
 
 def test_kelly_size_caps_position_with_max_single_position_pct():
-    from cryptobot.config import settings
+    from kestrel.config import settings
 
     qty = kelly_size(Decimal("10000"), Decimal("1"), Decimal("100"), Decimal("100"))
     assert qty <= Decimal(str(settings.risk.max_single_position_pct)) * Decimal("100")

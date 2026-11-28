@@ -1,6 +1,6 @@
 """Tests for the read-only family dashboard endpoint."""
 
-from cryptobot.utils.health_server import render_dashboard_html
+from kestrel.utils.health_server import render_dashboard_html
 
 
 def snap_fixture() -> dict:

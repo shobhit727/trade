@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.funding_trend_strategy import FundingTrendStrategy
+from kestrel.strategies.catalog.funding_trend_strategy import FundingTrendStrategy
 
 
 def _series(up: bool):

@@ -5,7 +5,7 @@ import numpy as np
 
 def test_ensemble_extra(tmp_path: Path):
     try:
-        from cryptobot.ml.models.ensemble import EnsembleModel, EnsembleConfig
+        from kestrel.ml.models.ensemble import EnsembleModel, EnsembleConfig
         cfg = EnsembleConfig(models=["a","b"], weights=[0.5,0.5], meta_learner="weighted_vote")
         em = EnsembleModel(cfg)
         # try fit/predict with dummy
@@ -26,7 +26,7 @@ def test_ensemble_extra(tmp_path: Path):
 
 def test_ml_training_extra2(tmp_path: Path):
     try:
-        from cryptobot.ml.training import TrainingConfig
+        from kestrel.ml.training import TrainingConfig
         cfg = TrainingConfig(n_splits=5, embargo_pct=0.02)
         assert cfg.n_splits == 5
         tem = tmp_path / "tem" / "training2.txt"

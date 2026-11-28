@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from decimal import Decimal
-from cryptobot.execution.costs import TransactionCostModel, TransactionCostConfig, FeeSchedule, SlippageConfig, SlippageModel
+from kestrel.execution.costs import TransactionCostModel, TransactionCostConfig, FeeSchedule, SlippageConfig, SlippageModel
 
 def test_costs_all_models(tmp_path: Path):
     for model in [SlippageModel.FIXED_BPS, SlippageModel.VOLATILITY_ADJUSTED, SlippageModel.VOLUME_WEIGHTED, SlippageModel.SQUARE_ROOT, SlippageModel.ALMGREN_CHRISS]:

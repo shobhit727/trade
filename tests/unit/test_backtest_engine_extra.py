@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 
 def test_carry_and_funding_extra(tmp_path: Path):
     try:
-        from cryptobot.backtest.carry import FixedFundingProvider
-        from cryptobot.backtest.funding import FixedFundingProvider as FFP2
+        from kestrel.backtest.carry import FixedFundingProvider
+        from kestrel.backtest.funding import FixedFundingProvider as FFP2
         fp = FixedFundingProvider(Decimal("0.0001"))
         rate = fp.rate("BTCUSDT", datetime.now(timezone.utc))
         assert isinstance(rate, Decimal)
@@ -22,7 +22,7 @@ def test_carry_and_funding_extra(tmp_path: Path):
 
 def test_simulator_extra(tmp_path: Path):
     try:
-        from cryptobot.backtest.simulator import FillSimulator, FillParams
+        from kestrel.backtest.simulator import FillSimulator, FillParams
         sim = FillSimulator(FillParams())
         assert sim is not None
         from decimal import Decimal

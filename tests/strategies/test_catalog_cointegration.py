@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from cryptobot.strategies.catalog.cointegration_strategy import CointegrationStrategy
+from kestrel.strategies.catalog.cointegration_strategy import CointegrationStrategy
 
 
 def _pair(seed: int = 4, n: int = 800):

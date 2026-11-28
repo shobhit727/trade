@@ -11,7 +11,7 @@ judgement calls yourself and record them.
 ## 1. Your assignment
 
 Your strategy is named in your task prompt, e.g. `supertrend_strategy`.
-Its source: `src/cryptobot/strategies/catalog/<name>.py`
+Its source: `src/kestrel/strategies/catalog/<name>.py`
 
 ---
 
@@ -171,7 +171,7 @@ This work may be interrupted. Structure your output so nothing is lost:
 ## 9. Rules
 
 - Write scratch scripts under `research/agent_<yourstrategy>/`. Do not modify
-  `src/nsealgo/**`, `src/cryptobot/**`, or any test file.
+  `src/nsealgo/**`, `src/kestrel/**`, or any test file.
 - Lint with `.venv/bin/ruff check <your files>`.
 - Do NOT commit or push.
 - Do not modify `GOAL.md` or anything in `reports/`.

@@ -43,7 +43,7 @@ _FILES: dict[str, list] = {}
 
 
 def load(path: str):
-    from cryptobot.backtest.runner import OhlcvBar
+    from kestrel.backtest.runner import OhlcvBar
 
     if path not in _FILES:
         df = pd.read_csv(path)
@@ -59,7 +59,7 @@ def load(path: str):
 def run_one(job):
     name, params, path, fee_bps = job
     try:
-        from cryptobot.backtest.runner import make_strategy, run_backtest
+        from kestrel.backtest.runner import make_strategy, run_backtest
 
         strat = make_strategy(name, **params)
         res = asyncio.run(run_backtest(load(path), strategy=strat,

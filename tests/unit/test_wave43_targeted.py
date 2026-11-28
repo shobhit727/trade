@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 
 def test_wave_powerhour(tmp_path: Path):
-    from cryptobot.live.nse_powerhour import PowerHourState, PowerHourTrader
+    from kestrel.live.nse_powerhour import PowerHourState, PowerHourTrader
     from datetime import datetime, timezone
     tem = tmp_path / "tem" / "ph2.json"
     s = PowerHourState(capital=100000)

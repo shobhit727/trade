@@ -15,7 +15,7 @@ echo "  Data: $DATA_SOURCE"
 echo "  Symbol: $SYMBOL"
 echo "  Timeframe: $TIMEFRAME"
 
-python3 -m cryptobot.cli.main validate \
+python3 -m kestrel.cli.main validate \
     --source "$DATA_SOURCE" \
     --symbol "$SYMBOL" \
     --timeframe "$TIMEFRAME" \

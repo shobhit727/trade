@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from cryptobot.utils.audit import ActionAudit
+from kestrel.utils.audit import ActionAudit
 
 
 def test_audit_log_and_tail(tmp_path: Path):

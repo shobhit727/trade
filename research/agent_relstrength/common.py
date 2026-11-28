@@ -73,7 +73,7 @@ def symbols() -> list[str]:
 
 
 def roc_panel(px: pd.DataFrame, period: int) -> pd.DataFrame:
-    """``roc()`` from ``cryptobot.strategies.indicators``, vectorised.
+    """``roc()`` from ``kestrel.strategies.indicators``, vectorised.
 
     The catalog function is ``(closes[-1] - closes[-period-1]) / closes[-period-1]``,
     i.e. exactly ``px / px.shift(period) - 1``. It returns NaN when the history is

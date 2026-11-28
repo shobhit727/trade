@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | Strategy | `anchored_vwap` |
-| Source | `src/cryptobot/strategies/catalog/anchored_vwap.py` |
+| Source | `src/kestrel/strategies/catalog/anchored_vwap.py` |
 | Line | — |
 
 ## Signal definition (verbatim from the catalog)
@@ -477,7 +477,7 @@ agent's numbers, so it needs to be an owner decision, not mine.
   truncating the panel at T, and a 3× price / 7× volume shock applied to everything after
   2021 leaves every pre-2021 score bit-identical. The engine decides weights from close t
   and earns from t+1.
-* **No files modified** under `src/nsealgo/**`, `src/cryptobot/**`, `tests/`, `GOAL.md` or
+* **No files modified** under `src/nsealgo/**`, `src/kestrel/**`, `tests/`, `GOAL.md` or
   `reports/`. No commit made.
 * **Lint:** `.venv/bin/ruff check research/agent_anchored_vwap/` → all checks passed.
 * **Files:** `00_audit.py` (harness verification) · `01_liveness.py` · `02_train_select.py`

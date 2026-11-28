@@ -21,9 +21,9 @@ import pandas as pd
 
 logging.disable(logging.CRITICAL)
 
-from cryptobot.backtest.funding import FixedFundingProvider
-from cryptobot.backtest.metrics import PerformanceMetrics
-from cryptobot.backtest.runner import OhlcvBar, make_strategy, run_backtest
+from kestrel.backtest.funding import FixedFundingProvider
+from kestrel.backtest.metrics import PerformanceMetrics
+from kestrel.backtest.runner import OhlcvBar, make_strategy, run_backtest
 
 ASSETS = {
     "BTC": ("data/btcusdt_1d.csv", {"fast": 5, "slow": 50}),

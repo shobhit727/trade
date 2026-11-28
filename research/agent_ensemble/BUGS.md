@@ -64,7 +64,7 @@ and it makes the replica bit-faithful.
 
 ## BUG 2 (LOW, cosmetic) — dead code in `ensemble_signals_strategy.py`
 
-`src/cryptobot/strategies/catalog/ensemble_signals_strategy.py:31-32`
+`src/kestrel/strategies/catalog/ensemble_signals_strategy.py:31-32`
 
 ```python
 if sma(closes, self.config.period) != sma(closes, self.config.period):

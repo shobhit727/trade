@@ -26,12 +26,12 @@ import pandas as pd
 
 logging.disable(logging.CRITICAL)
 
-CATALOG_DIR = Path(__file__).resolve().parent.parent / "src" / "cryptobot" / "strategies" / "catalog"
+CATALOG_DIR = Path(__file__).resolve().parent.parent / "src" / "kestrel" / "strategies" / "catalog"
 CATALOG = sorted({p.stem for p in CATALOG_DIR.glob("*.py") if p.stem != "__init__"})
 
 
 def load_bars(path: str):
-    from cryptobot.backtest.runner import OhlcvBar
+    from kestrel.backtest.runner import OhlcvBar
 
     df = pd.read_csv(path)
     return [
@@ -58,7 +58,7 @@ def init_worker(path: str) -> None:
 def run_one(job):
     name, risk = job
     try:
-        from cryptobot.backtest.runner import make_strategy, run_backtest
+        from kestrel.backtest.runner import make_strategy, run_backtest
 
         strat = make_strategy(name)
         result = asyncio.run(

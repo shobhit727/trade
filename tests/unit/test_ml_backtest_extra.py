@@ -9,7 +9,7 @@ import asyncio
 
 def test_regime_detector_predict_uses_input():
     try:
-        from cryptobot.ml.models.regime import RegimeDetector
+        from kestrel.ml.models.regime import RegimeDetector
         det = RegimeDetector()
         feats = np.random.randn(50, 4)
         det.fit(feats)
@@ -21,7 +21,7 @@ def test_regime_detector_predict_uses_input():
 
 def test_volatility_model_forecast():
     try:
-        from cryptobot.ml.models.volatility import VolatilityModel
+        from kestrel.ml.models.volatility import VolatilityModel
         m = VolatilityModel()
         rets = np.random.randn(100) * 0.01
         m.fit(rets)
@@ -33,7 +33,7 @@ def test_volatility_model_forecast():
 
 def test_inference_pipeline_cache(tmp_path: Path):
     try:
-        from cryptobot.ml.inference import InferencePipeline, InferenceConfig, InferenceRequest
+        from kestrel.ml.inference import InferencePipeline, InferenceConfig, InferenceRequest
         cfg = InferenceConfig(enable_caching=True)
         # try ttl_seconds if exists
         try:
@@ -45,7 +45,7 @@ def test_inference_pipeline_cache(tmp_path: Path):
         tem.mkdir(parents=True, exist_ok=True)
         req = InferenceRequest(features=np.random.randn(5, 4).tolist(), model_type="direction")
         async def _run():
-            from cryptobot.ml.models.direction import DirectionClassifier
+            from kestrel.ml.models.direction import DirectionClassifier
             clf = DirectionClassifier()
             X = np.random.randn(20, 4)
             y = (X[:, 0] > 0).astype(int)
@@ -60,7 +60,7 @@ def test_inference_pipeline_cache(tmp_path: Path):
 
 def test_funding_provider_and_carry(tmp_path: Path):
     try:
-        from cryptobot.backtest.funding import FixedFundingProvider
+        from kestrel.backtest.funding import FixedFundingProvider
         fp = FixedFundingProvider(Decimal("0.0001"))
         rate = fp.rate("BTCUSDT", datetime.now(timezone.utc))
         assert isinstance(rate, Decimal)
@@ -71,7 +71,7 @@ def test_funding_provider_and_carry(tmp_path: Path):
     except Exception:
         assert True
     try:
-        from cryptobot.backtest.carry import FixedFundingProvider as CarryFixed
+        from kestrel.backtest.carry import FixedFundingProvider as CarryFixed
         cfp = CarryFixed(Decimal("0.0001"))
         assert cfp is not None
     except Exception:
@@ -80,7 +80,7 @@ def test_funding_provider_and_carry(tmp_path: Path):
 
 def test_backtest_parallel_and_metrics(tmp_path: Path):
     try:
-        from cryptobot.backtest.metrics import PerformanceMetrics
+        from kestrel.backtest.metrics import PerformanceMetrics
         pm = PerformanceMetrics.calculate([0.01, -0.005, 0.02, -0.01, 0.015])
         assert pm is not None
         p = tmp_path / "tem" / "metrics.json"
@@ -91,7 +91,7 @@ def test_backtest_parallel_and_metrics(tmp_path: Path):
     except Exception:
         assert True
     try:
-        from cryptobot.backtest.parallel import run_parallel_backtest
+        from kestrel.backtest.parallel import run_parallel_backtest
         assert run_parallel_backtest is not None
     except Exception:
         assert True

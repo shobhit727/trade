@@ -2,7 +2,7 @@
 
 **Agent:** agent_momvol
 **Assigned strategy:** `momentum_volatility`
-**Source:** `src/cryptobot/strategies/catalog/momentum_volatility.py` (38 lines)
+**Source:** `src/kestrel/strategies/catalog/momentum_volatility.py` (38 lines)
 **Status:** IN PROGRESS — this file was written before any backtest was run.
 
 ---
@@ -382,7 +382,7 @@ on a fresh TEST window — not this one, which is now spent.**
 - ✅ No lookahead: features trailing, engine's one-bar lag, ATR equivalence machine-asserted.
 - ✅ Long-only; `−1` branch discarded.
 - ✅ `PortfolioConfig` constraints respected, never bypassed.
-- ✅ `src/nsealgo`, `src/cryptobot` and all test files **unmodified**.
+- ✅ `src/nsealgo`, `src/kestrel` and all test files **unmodified**.
 - ✅ Nothing committed or pushed. `GOAL.md` and `reports/` untouched.
 - ✅ `.venv/bin/ruff check research/agent_momvol/*.py` → **All checks passed**.
 

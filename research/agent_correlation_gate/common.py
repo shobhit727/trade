@@ -1,6 +1,6 @@
 """Shared plumbing for the correlation_gate NSE validation run.
 
-Strategy under test (src/cryptobot/strategies/catalog/correlation_gate.py):
+Strategy under test (src/kestrel/strategies/catalog/correlation_gate.py):
 
     m = sma(closes, period);  r = roc(closes, period)
     +1 if r >  threshold and close > m

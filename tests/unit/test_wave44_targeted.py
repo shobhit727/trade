@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 
 def test_wave_optimizer(tmp_path: Path):
-    from cryptobot.ml.optimizer import WalkForwardOptimizer, DEFAULT_SEARCH_SPACES
+    from kestrel.ml.optimizer import WalkForwardOptimizer, DEFAULT_SEARCH_SPACES
     import numpy as np
     assert "direction" in DEFAULT_SEARCH_SPACES
     opt = WalkForwardOptimizer()

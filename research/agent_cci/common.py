@@ -4,7 +4,7 @@ Everything here reuses `nsealgo` infrastructure: the same loader, the same cost
 model, the same portfolio engine, the same metrics. Nothing in `src/` is modified.
 
 The only thing implemented locally is a *vectorised* CCI, because the catalog
-indicator `cryptobot.strategies.indicators.cci` is a streaming function over a
+indicator `kestrel.strategies.indicators.cci` is a streaming function over a
 window and the panel needs one value per bar. `validate_cci_matches_catalog`
 proves the vectorised version is numerically identical to the catalog original.
 """
@@ -160,7 +160,7 @@ def typical_price(p: Panels) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- #
-# Vectorised CCI — identical maths to cryptobot.strategies.indicators.cci
+# Vectorised CCI — identical maths to kestrel.strategies.indicators.cci
 # --------------------------------------------------------------------------- #
 
 
@@ -204,7 +204,7 @@ def validate_cci_matches_catalog(p: Panels, period: int = 20, n_probe: int = 60)
     This is the check that matters: if the two disagree, every downstream number is
     about a different indicator than the one the catalog strategy trades.
     """
-    from cryptobot.strategies.indicators import cci as catalog_cci
+    from kestrel.strategies.indicators import cci as catalog_cci
 
     tp = typical_price(p)
     vec = cci_panel(tp, period)

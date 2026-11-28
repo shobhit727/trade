@@ -5,7 +5,7 @@ from decimal import Decimal
 
 def test_algorithms_extra(tmp_path: Path):
     try:
-        from cryptobot.execution.algorithms import twap_slices, vwap_slices, pov_quantity, ArrivalPriceBenchmark
+        from kestrel.execution.algorithms import twap_slices, vwap_slices, pov_quantity, ArrivalPriceBenchmark
         slices = twap_slices(Decimal("10"), 5)
         assert sum(slices) == Decimal("10")
         slices2 = vwap_slices(Decimal("10"), [Decimal("100"), Decimal("200")])

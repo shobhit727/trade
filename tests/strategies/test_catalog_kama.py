@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.kama_strategy import KamaStrategy
+from kestrel.strategies.catalog.kama_strategy import KamaStrategy
 
 
 def _series(up: bool):

@@ -5,7 +5,7 @@ from decimal import Decimal
 
 def test_allocator_extra(tmp_path: Path):
     try:
-        from cryptobot.core.allocator import CapitalAllocator, default_tiers, AllocationTier
+        from kestrel.core.allocator import CapitalAllocator, default_tiers, AllocationTier
         tiers = default_tiers()
         alloc = CapitalAllocator(tiers)
         # test tier_for, allocate

@@ -22,9 +22,9 @@ from nsealgo.provenance import provenance; provenance()
 | Field | Value |
 |---|---|
 | Assigned strategy | `mfi_strategy` |
-| Source file | `src/cryptobot/strategies/catalog/mfi_strategy.py` |
+| Source file | `src/kestrel/strategies/catalog/mfi_strategy.py` |
 | Class | `MfiStrategy` (`name = "mfi"`) |
-| Indicator | `cryptobot.strategies.indicators.mfi` |
+| Indicator | `kestrel.strategies.indicators.mfi` |
 | Harness | `nsealgo.backtest.engine.run_backtest` |
 | **`engine_sha`** | **`d93815344bd3`** |
 | **`loader_sha`** | **`c1badf5f7df8`** |
@@ -56,7 +56,7 @@ run proceeds.
 | `m < lower` (default 20) | **+1** (long) |
 | otherwise | 0 |
 
-The indicator (`src/cryptobot/strategies/indicators.py:251`) is the textbook Money Flow
+The indicator (`src/kestrel/strategies/indicators.py:251`) is the textbook Money Flow
 Index: typical price `tp = (h+l+c)/3`, money flow `flow = tp * vol` classified by the
 sign of `tp[t] - tp[t-1]`, then
 
@@ -499,7 +499,7 @@ this report: **`lower` should be re-defaulted upward (~40) for cross-sectional u
 is the V3 setting — and V3 still fails the random control.** So the fix improves the book
 without creating an edge.
 
-I did not modify `src/cryptobot/**` (brief §9), so B2 and B3 are reported, not fixed.
+I did not modify `src/kestrel/**` (brief §9), so B2 and B3 are reported, not fixed.
 
 **Data caveat — 6.51% of symbol-days have no H/L/V bar** (symbols listed later than
 2008, plus halts), and **0.24% carry zero volume**. A missing bar inside the MFI window

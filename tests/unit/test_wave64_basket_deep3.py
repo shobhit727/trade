@@ -2,7 +2,7 @@
 from pathlib import Path
 def test_basket_deep3(tmp_path: Path):
     try:
-        from cryptobot.live.nse_basket import NseBasket, BasketState
+        from kestrel.live.nse_basket import NseBasket, BasketState
         from datetime import datetime, timezone
         from unittest.mock import patch
         tem = tmp_path / "tem" / "basket3.json"

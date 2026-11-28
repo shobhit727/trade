@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 def test_wave_realistic(tmp_path: Path):
     try:
-        from cryptobot.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
+        from kestrel.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
         from decimal import Decimal
         cfg = RealisticVenueConfig()
         v = RealisticVenue(cfg)

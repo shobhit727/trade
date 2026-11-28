@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build cryptobot multi-arch images (linux/amd64, linux/arm64) using buildx.
+# Build kestrel multi-arch images (linux/amd64, linux/arm64) using buildx.
 #
 # Usage:
 #   REQUIREMENTS=requirements/prod.txt REGISTRY=ghcr.io/<you>/trade \
@@ -23,7 +23,7 @@ PLATFORMS=${PLATFORMS:-"linux/amd64,linux/arm64"}
 GIT_SHA=$(git rev-parse --short HEAD 2>/dev/null || echo "dev")
 BUILD_DATE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
-echo "==> building cryptobot image"
+echo "==> building kestrel image"
 echo "    registry = ${REGISTRY}"
 echo "    tag      = ${TAG}"
 echo "    target   = ${TARGET}"

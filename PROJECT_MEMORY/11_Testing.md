@@ -75,9 +75,9 @@ test_utils_types.py
 
 ## Container execution
 
-- `docker compose --profile test run --rm cryptobot-test` runs the unit suite inside a `python:3.14-slim` image.
+- `docker compose --profile test run --rm kestrel-test` runs the unit suite inside a `python:3.14-slim` image.
 - Dockerfile test target: `pytest -q tests/unit/`.
-- CI `unit` job: `pytest -q --tb=short --cov=cryptobot --cov-report=term-missing --timeout=60` (749 passed, 18 skipped across `tests/unit/` + `tests/strategies/` + integration). CI runs `-m not integration` (integration tests need the compose stack).
+- CI `unit` job: `pytest -q --tb=short --cov=kestrel --cov-report=term-missing --timeout=60` (749 passed, 18 skipped across `tests/unit/` + `tests/strategies/` + integration). CI runs `-m not integration` (integration tests need the compose stack).
 
 ## Coverage gaps
 

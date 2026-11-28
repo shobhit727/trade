@@ -4,8 +4,8 @@ from decimal import Decimal
 import asyncio
 def test_realistic_breach(tmp_path: Path):
     try:
-        from cryptobot.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
-        from cryptobot.core.events import OrderEvent, OrderSide, OrderType
+        from kestrel.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
+        from kestrel.core.events import OrderEvent, OrderSide, OrderType
         cfg = RealisticVenueConfig()
         venue = RealisticVenue(cfg)
         async def _run():

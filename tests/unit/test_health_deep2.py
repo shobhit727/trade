@@ -4,7 +4,7 @@ from pathlib import Path
 
 def test_health_server_extra_branches(tmp_path: Path):
     try:
-        from cryptobot.utils.health_server import _sparkline_svg, _price_chart_svg, render_dashboard_html
+        from kestrel.utils.health_server import _sparkline_svg, _price_chart_svg, render_dashboard_html
         # sparkline with flat, rising, falling
         assert "collecting data" in _sparkline_svg([])
         assert "polyline" in _sparkline_svg([1,2,3,2,1])
@@ -18,7 +18,7 @@ def test_health_server_extra_branches(tmp_path: Path):
         for status in ["running","starting","degraded"]:
             snap = {"status": status, "global_fund": {"fund_balance":"10","frozen": False}, "paper_gate":{"days_elapsed":10,"window_days":60},"breaker":{"tripped": False},"tax_summary":{},"equity_curve":[],"price_history":hist}
             html = render_dashboard_html(snap)
-            assert status in html or "Cryptobot" in html
+            assert status in html or "Kestrel" in html
         tem = tmp_path / "tem" / "health.txt"
         tem.parent.mkdir(parents=True, exist_ok=True)
         tem.write_text("ok")
@@ -28,7 +28,7 @@ def test_health_server_extra_branches(tmp_path: Path):
 
 def test_health_checker_extra(tmp_path: Path):
     try:
-        from cryptobot.monitoring.health import HealthMonitor, ComponentType, HealthCheck, HealthStatus
+        from kestrel.monitoring.health import HealthMonitor, ComponentType, HealthCheck, HealthStatus
         hm = HealthMonitor()
         hm.register_check(HealthCheck(name="test", component=ComponentType.CACHE, check_fn=lambda: True))
         assert len(hm.get_all_health()) >= 0

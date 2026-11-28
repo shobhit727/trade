@@ -3,7 +3,7 @@
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
-from cryptobot.core.gate import GateConfig, GateStatus, PaperGateTracker
+from kestrel.core.gate import GateConfig, GateStatus, PaperGateTracker
 
 
 class FakeClock:

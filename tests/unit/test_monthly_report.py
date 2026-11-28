@@ -6,7 +6,7 @@ import pytest
 
 fpdf = pytest.importorskip("fpdf")
 
-from cryptobot.monitoring.monthly_report import build_monthly_report  # noqa: E402
+from kestrel.monitoring.monthly_report import build_monthly_report  # noqa: E402
 
 
 def stats_fixture() -> dict:

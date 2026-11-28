@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from cryptobot.data.cleaning import DataCleaner, validate_ohlcv
+from kestrel.data.cleaning import DataCleaner, validate_ohlcv
 
 
 def test_validate_ohlcv_handles_none_and_missing_columns():

@@ -18,27 +18,27 @@ from pathlib import Path
 
 sys.path.insert(0, "src")
 
-from cryptobot.strategies.catalog.basket import BasketConfig, BasketStrategy
-from cryptobot.strategies.catalog.funding_basis_strategy import (
+from kestrel.strategies.catalog.basket import BasketConfig, BasketStrategy
+from kestrel.strategies.catalog.funding_basis_strategy import (
     FundingBasisConfig,
     FundingBasisStrategy,
 )
-from cryptobot.strategies.catalog.funding_trend_strategy import (
+from kestrel.strategies.catalog.funding_trend_strategy import (
     FundingTrendConfig,
     FundingTrendStrategy,
 )
-from cryptobot.strategies.catalog.meta_strategy import MetaStrategy, MetaStrategyConfig
-from cryptobot.strategies.catalog.nse_intraday_trading import (
+from kestrel.strategies.catalog.meta_strategy import MetaStrategy, MetaStrategyConfig
+from kestrel.strategies.catalog.nse_intraday_trading import (
     NseOrbConfig,
     NseOrbStrategy,
     VwapRevertConfig,
     VwapRevertStrategy,
 )
-from cryptobot.strategies.catalog.spot_futures_arbitrage import (
+from kestrel.strategies.catalog.spot_futures_arbitrage import (
     SpotFuturesConfig,
     SpotFuturesStrategy,
 )
-from cryptobot.strategies.catalog.stablecoin_peg_strategy import (
+from kestrel.strategies.catalog.stablecoin_peg_strategy import (
     StablecoinPegConfig,
     StablecoinPegStrategy,
 )

@@ -520,7 +520,7 @@ capital. Per §6.7 this leads:
 
 #### What is already in this repo beats none of it — now tested properly
 
-The ~85 crypto strategies in `src/cryptobot/strategies/catalog/` were ported to NSE daily
+The ~85 crypto strategies in `src/kestrel/strategies/catalog/` were ported to NSE daily
 bars through a `SignalStrategy` adapter and run through **the same engine, same cost
 stack, same constraints**.
 

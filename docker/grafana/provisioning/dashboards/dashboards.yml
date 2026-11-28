@@ -1,9 +1,9 @@
 apiVersion: 1
 
 providers:
-  - name: 'Cryptobot Dashboards'
+  - name: 'Kestrel Dashboards'
     orgId: 1
-    folder: 'Cryptobot'
+    folder: 'Kestrel'
     type: file
     disableDeletion: false
     updateIntervalSeconds: 10

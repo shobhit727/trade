@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from cryptobot.strategies.mean_reversion import (
+from kestrel.strategies.mean_reversion import (
     MeanReversionConfig,
     MeanReversionStrategy,
 )

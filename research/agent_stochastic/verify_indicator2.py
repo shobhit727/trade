@@ -5,7 +5,7 @@ and EVERY declared variant, and requires byte-equality with the panel used by th
 backtest. If this fails, the backtest is testing something other than the assigned
 strategy.
 
-Warmup convention (verified against `src/cryptobot/strategies/signal_base.py:102`):
+Warmup convention (verified against `src/kestrel/strategies/signal_base.py:102`):
 a signal is actionable once `len(closes) >= warmup`, so the first actionable bar is
 index `warmup - 1` (0-based). Masking index `warmup` as well would wrongly blank one
 good bar.
@@ -21,7 +21,7 @@ import pandas as pd
 
 sys.path.insert(0, "src")
 
-from cryptobot.strategies.catalog.stochastic_strategy import (  # noqa: E402
+from kestrel.strategies.catalog.stochastic_strategy import (  # noqa: E402
     StochasticConfig,
     StochasticStrategy,
 )

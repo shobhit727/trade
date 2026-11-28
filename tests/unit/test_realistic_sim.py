@@ -6,8 +6,8 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import OrderEvent, OrderSide, OrderType
-from cryptobot.execution.venue.realistic_sim import RealisticConfig, RealisticSimVenue
+from kestrel.core.events import OrderEvent, OrderSide, OrderType
+from kestrel.execution.venue.realistic_sim import RealisticConfig, RealisticSimVenue
 
 
 def _order(side=OrderSide.BUY, qty="100", otype=OrderType.MARKET, price=None):

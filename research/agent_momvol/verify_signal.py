@@ -1,7 +1,7 @@
 """Verify the two load-bearing claims made in REPORT.md §1 BEFORE trusting the harness.
 
 Claim A: my vectorised `roc_panel` is bit-identical to the source
-        `cryptobot.strategies.indicators.roc` applied to a trailing window.
+        `kestrel.strategies.indicators.roc` applied to a trailing window.
 Claim B: the `atr(...) > 0` predicate in `MomentumVolStrategy.signal` is a
         tautology on real NSE daily bars, so the "volatility" half of the
         strategy contributes nothing and the strategy reduces to a ROC filter.
@@ -18,8 +18,8 @@ sys.path.insert(0, "src")
 
 from common import roc_panel  # noqa: E402
 
-from cryptobot.strategies.indicators import atr as src_atr  # noqa: E402
-from cryptobot.strategies.indicators import roc as src_roc  # noqa: E402
+from kestrel.strategies.indicators import atr as src_atr  # noqa: E402
+from kestrel.strategies.indicators import roc as src_roc  # noqa: E402
 from nsealgo.data.loader import load_symbol  # noqa: E402
 
 DATA_DIR = "data/nse"

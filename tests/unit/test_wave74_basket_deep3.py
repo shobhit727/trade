@@ -5,7 +5,7 @@ from unittest.mock import patch
 from decimal import Decimal
 
 def test_basket_deep3(tmp_path: Path):
-    from cryptobot.live.nse_basket import NseBasket, BasketState
+    from kestrel.live.nse_basket import NseBasket, BasketState
     tem = tmp_path / "tem" / "basket3.json"
     tem.parent.mkdir(parents=True, exist_ok=True)
     basket = NseBasket(symbols=["A"], capital=10000, state_file=tem)
@@ -35,7 +35,7 @@ def test_basket_deep3(tmp_path: Path):
     basket.state.cash = 10000
     basket.state.positions["D"] = {"qty": 10, "entry": 100}
     basket.state.tax.on_buy("D", 10, 100, datetime.now(timezone.utc))
-    with patch("cryptobot.live.nse_basket.fetch_bars", side_effect=lambda sym: [{"ts": int(datetime(2024,1,1, tzinfo=timezone.utc).timestamp()*1000)+i*86400000, "date": f"2024-01-{i+1:02d}", "open": 100, "high": 101, "low": 99, "close": 50, "volume": 1000} for i in range(40)]):
+    with patch("kestrel.live.nse_basket.fetch_bars", side_effect=lambda sym: [{"ts": int(datetime(2024,1,1, tzinfo=timezone.utc).timestamp()*1000)+i*86400000, "date": f"2024-01-{i+1:02d}", "open": 100, "high": 101, "low": 99, "close": 50, "volume": 1000} for i in range(40)]):
         basket.state.peak_equity = 20000
         basket.state.cash = 5000
         res = basket.run_once()

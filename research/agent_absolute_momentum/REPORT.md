@@ -1,6 +1,6 @@
 # `absolute_momentum` on NSE NIFTY-50 — validation report
 
-**Strategy:** `src/cryptobot/strategies/catalog/absolute_momentum.py`
+**Strategy:** `src/kestrel/strategies/catalog/absolute_momentum.py`
 **Date of run:** 2026-10-07 · **Data:** `data/nse` via `load_universe` (48 symbols, 4,629 daily bars, 2008-01-01 → 2026-10-01)
 **Costs:** full Indian delivery stack, `CostModel(segment="delivery", slippage_bps=5)` → 21.9 bps all-in round trip (11.9 statutory + 10 slippage)
 

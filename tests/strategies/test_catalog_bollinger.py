@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from cryptobot.strategies.catalog.bollinger_bands import BollingerBandsStrategy
+from kestrel.strategies.catalog.bollinger_bands import BollingerBandsStrategy
 
 
 def _series(up: bool):

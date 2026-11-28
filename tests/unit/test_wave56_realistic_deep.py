@@ -3,7 +3,7 @@ from pathlib import Path
 from decimal import Decimal
 def test_realistic_deep(tmp_path: Path):
     try:
-        from cryptobot.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
+        from kestrel.execution.venue.realistic import RealisticVenue, RealisticVenueConfig
         cfg = RealisticVenueConfig()
         v = RealisticVenue(cfg)
         assert v is not None

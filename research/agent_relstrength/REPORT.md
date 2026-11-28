@@ -16,7 +16,7 @@ and losing to a random coin flip **20 times out of 20**.
 | item | value |
 |------|-------|
 | **Assigned strategy** | `relative_strength` |
-| **Source** | `src/cryptobot/strategies/catalog/relative_strength_strategy.py` |
+| **Source** | `src/kestrel/strategies/catalog/relative_strength_strategy.py` |
 | **Symbol** | `RelativeStrengthStrategy` |
 | **Agent dir** | `research/agent_relstrength/` |
 | **Data** | `data/nse/<symbol>_1d.csv` via `nsealgo.data.loader.load_universe` |
@@ -48,7 +48,7 @@ Despite the name `relative_strength`, **nothing in the file compares one symbol 
 another.** `roc()` is a pure per-symbol time-series function. This is a *time-series*
 momentum gate mislabelled as a relative-strength strategy. It is therefore **not**
 the classic cross-sectional "RS vs NIFTY-50" strategy. I will evaluate the shipped
-code as-is (I am not permitted to modify `src/cryptobot/**`), and I will *additionally*
+code as-is (I am not permitted to modify `src/kestrel/**`), and I will *additionally*
 measure whether a genuinely cross-sectional reading of the same idea — ROC relative to
 the universe median — adds anything, clearly labelled as a construction change with
 its own budget.
@@ -99,7 +99,7 @@ literally true rather than approximately true.
 3 extreme events, and 2 symbols (`adanient`, `jiofin`).
 
 **Fidelity — my vectorised ROC *is* the catalog's ROC.** 124 probes per period on the
-longest clean symbol, compared bar-by-bar against `cryptobot.strategies.indicators.roc`:
+longest clean symbol, compared bar-by-bar against `kestrel.strategies.indicators.roc`:
 
 | period | probes | max abs diff vs catalog `roc()` |
 |--------|--------|-------------------------------|
@@ -357,11 +357,11 @@ Written up in full in **`BUGS.md`**. Summary of the four that matter:
 - **B1 (pandas trap, HIGH)** — `df - df.median(axis=1)` silently aligns the Series index
   against the DataFrame' **columns** and returns a 4,625 × 4,673 all-NaN frame instead of
   raising. Compounding hazard with B2.
-- **B4 (src/cryptobot, MEDIUM)** — a NaN at *today* or at *exactly `period` days ago*
+- **B4 (src/kestrel, MEDIUM)** — a NaN at *today* or at *exactly `period` days ago*
   makes `RelativeStrengthStrategy.signal()` return `0` (flat), indistinguishable from a
   deliberate flat. In a long-only book that is the difference between "sell it" and "no
   idea", from one vendor gap.
-- **B3 (src/cryptobot, LOW)** — `warmup()` returns `period` but `roc()` needs
+- **B3 (src/kestrel, LOW)** — `warmup()` returns `period` but `roc()` needs
   `period + 1`, so one bar emits a real flat where it should emit no signal.
 - **B5 (observation)** — `relative_strength` contains no cross-sectional comparison at
   all, and its shipped default flags 53.7% of bars, leaving the `0` branch near-dead. This
@@ -433,5 +433,5 @@ cd research/agent_relstrength
 Order matters: `02` reads `selected` out of `train_result.json`, so it is impossible to run
 before the TRAIN selection exists.
 
-Nothing under `src/nsealgo/**`, `src/cryptobot/**`, `tests/`, `GOAL.md` or `reports/` was
+Nothing under `src/nsealgo/**`, `src/kestrel/**`, `tests/`, `GOAL.md` or `reports/` was
 modified. Nothing was committed.

@@ -10,7 +10,7 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]
 
 from common import fisher_panel, fisher_signal, load  # noqa: E402
 
-from cryptobot.strategies.indicators import fisher_transform as scalar  # noqa: E402
+from kestrel.strategies.indicators import fisher_transform as scalar  # noqa: E402
 
 
 def main() -> None:
@@ -43,7 +43,7 @@ def main() -> None:
         print(f"period={period}: scalar==vectorised over {n} bars -> {ok}")
 
     # Signal rule check against FisherStrategy.signal
-    from cryptobot.strategies.catalog.fisher_transform import FisherConfig, FisherStrategy
+    from kestrel.strategies.catalog.fisher_transform import FisherConfig, FisherStrategy
 
     strat = FisherStrategy(FisherConfig(period=10, entry=0.5))
     f = fisher_panel(pd_df(series, "X"), 10)

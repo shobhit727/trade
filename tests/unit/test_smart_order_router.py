@@ -4,8 +4,8 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import OrderEvent, OrderSide, OrderType
-from cryptobot.execution.router import (
+from kestrel.core.events import OrderEvent, OrderSide, OrderType
+from kestrel.execution.router import (
     RouterConfig,
     SmartOrderRouter,
     VenueScore,
@@ -13,7 +13,7 @@ from cryptobot.execution.router import (
     best_price_ranker,
     latency_aware_ranker,
 )
-from cryptobot.execution.venue.simulated import SimulatedVenue
+from kestrel.execution.venue.simulated import SimulatedVenue
 
 
 class _RecordingVenue:
@@ -30,7 +30,7 @@ class _RecordingVenue:
         self.submits.append(order)
         order.filled_quantity = order.quantity
         order.avg_fill_price = self._price
-        order.status = __import__("cryptobot.core.events", fromlist=["OrderStatus"]).OrderStatus.FILLED
+        order.status = __import__("kestrel.core.events", fromlist=["OrderStatus"]).OrderStatus.FILLED
         order.__post_init__()
         return order
 

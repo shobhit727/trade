@@ -1,10 +1,10 @@
-"""Tests for cryptobot.ml.models.ensemble"""
+"""Tests for kestrel.ml.models.ensemble"""
 
 from __future__ import annotations
 
 import numpy as np
 
-from cryptobot.ml.models.ensemble import (
+from kestrel.ml.models.ensemble import (
     EnsembleConfig,
     EnsembleModel,
     create_ensemble,

@@ -55,7 +55,7 @@ import time
 from typing import Any
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
-# `research` is an implicit namespace package and `cryptobot` is installed from `src/`,
+# `research` is an implicit namespace package and `kestrel` is installed from `src/`,
 # so running this file as `python research/validate_fastpath.py` puts `research/` --
 # not the repo root -- on sys.path. Put the root back.
 if str(REPO) not in sys.path:
@@ -71,7 +71,7 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from cryptobot.strategies import indicators as I  # noqa: E402
+from kestrel.strategies import indicators as I  # noqa: E402
 from research.optimize import fastpath  # noqa: E402
 from research.optimize import splitter as S  # noqa: E402
 from research.optimize.backtest import BacktestError, run_single_stock  # noqa: E402

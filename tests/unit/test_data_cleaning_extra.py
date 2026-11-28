@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 def test_clean_klines_edge(tmp_path: Path):
     try:
-        from cryptobot.data.cleaning import clean_klines, validate_ohlcv
+        from kestrel.data.cleaning import clean_klines, validate_ohlcv
         import numpy as np
         df = pd.DataFrame({
             "open_time": [datetime.now(timezone.utc)]*4,
@@ -34,7 +34,7 @@ def test_clean_klines_edge(tmp_path: Path):
 
 def test_clean_trades_extra(tmp_path: Path):
     try:
-        from cryptobot.data.cleaning import clean_trades
+        from kestrel.data.cleaning import clean_trades
         df = pd.DataFrame({
             "price": [100, 0, -10, "bad"],
             "quantity": [1, 0, 2, 3],

@@ -13,7 +13,7 @@ import numpy as np
 
 sys.path.insert(0, "src")
 
-from cryptobot.strategies.catalog.triple_moving_average import (  # noqa: E402
+from kestrel.strategies.catalog.triple_moving_average import (  # noqa: E402
     TripleMaConfig,
     TripleMaStrategy,
 )

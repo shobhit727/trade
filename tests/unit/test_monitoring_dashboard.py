@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 
-from cryptobot.monitoring.dashboard import (
+from kestrel.monitoring.dashboard import (
     create_all_dashboards,
     create_execution_dashboard,
     create_ml_dashboard,
@@ -27,7 +27,7 @@ def test_dashboard_serializes_to_json():
         out = builder()
         encoded = json.dumps(out)
         decoded = json.loads(encoded)
-        assert decoded["dashboard"]["title"].startswith("Cryptobot")
+        assert decoded["dashboard"]["title"].startswith("Kestrel")
 
 
 def test_create_all_dashboards_returns_six():
@@ -60,6 +60,6 @@ def test_risk_dashboard_exposure_ratio_uses_unlabeled_equity():
     dash = create_risk_dashboard()
     exprs = _collect_exprs(dash["dashboard"]["panels"])
     assert any(
-        "cryptobot_position_size_usd / on() group_left() cryptobot_total_equity_usd * 100" in e
+        "kestrel_position_size_usd / on() group_left() kestrel_total_equity_usd * 100" in e
         for e in exprs
     )

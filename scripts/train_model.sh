@@ -9,9 +9,9 @@ DATA_PATH="${2:-data/btc_1h.csv}"
 
 echo "Training $MODEL_TYPE model on $DATA_PATH..."
 python3 -c "
-from cryptobot.ml.training import WalkForwardTrainer
-from cryptobot.ml.features import build_features
-from cryptobot.backtest.data import load_bars
+from kestrel.ml.training import WalkForwardTrainer
+from kestrel.ml.features import build_features
+from kestrel.backtest.data import load_bars
 
 bars = load_bars(source='csv', path='$DATA_PATH')
 features = build_features(bars)

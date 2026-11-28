@@ -27,7 +27,7 @@ OUT = {}
 
 def catalog_roc_fidelity(px) -> dict:
     """Re-implement the catalog's streaming roc() and compare, bar by bar."""
-    from cryptobot.strategies.indicators import roc as cat_roc
+    from kestrel.strategies.indicators import roc as cat_roc
 
     # Probe the longest clean history so the rolling window is never NaN-contaminated.
     col = px.notna().sum().idxmax()

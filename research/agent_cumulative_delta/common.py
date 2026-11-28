@@ -1,12 +1,12 @@
 """Shared harness for the `cumulative_delta` NSE agent run.
 
 Signal definition comes verbatim from
-`src/cryptobot/strategies/catalog/cumulative_delta_strategy.py`:
+`src/kestrel/strategies/catalog/cumulative_delta_strategy.py`:
 
     d = cumulative_delta(closes, volumes, window)
     return 1 if d > 0 else (-1 if d < 0 else 0)
 
-and `cumulative_delta` (src/cryptobot/strategies/indicators.py:375) is
+and `cumulative_delta` (src/kestrel/strategies/indicators.py:375) is
 
     sum over the last `window` bars of  +volume if close[i] > close[i-1]
                                        -volume if close[i] < close[i-1]

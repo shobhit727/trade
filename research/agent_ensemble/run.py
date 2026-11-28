@@ -57,7 +57,7 @@ ZERO_COST = CostModel(segment="delivery", slippage_bps=0)
 # --------------------------------------------------------------------------- #
 
 def rsi_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
-    """cryptobot's `rsi()`: simple (NOT Wilder) RSI over the last `period+1` closes."""
+    """kestrel's `rsi()`: simple (NOT Wilder) RSI over the last `period+1` closes."""
     d = panel.diff()
     gains = d.clip(lower=0.0).rolling(period).sum() / period
     losses = (-d.clip(upper=0.0)).rolling(period).sum() / period
@@ -68,7 +68,7 @@ def rsi_panel(panel: pd.DataFrame, period: int) -> pd.DataFrame:
 def ensemble_signal(panel: pd.DataFrame, period: int, rsip: int, min_votes: int) -> pd.DataFrame:
     """Per-symbol +1/0/-1 exactly as the catalog strategy emits it."""
     sma_p = panel.rolling(period).mean()
-    ema_p = panel.ewm(span=period, adjust=False).mean()   # seeded at first bar == cryptobot ema()
+    ema_p = panel.ewm(span=period, adjust=False).mean()   # seeded at first bar == kestrel ema()
     r = rsi_panel(panel, rsip)
 
     v_sma = np.where(panel > sma_p, 1, -1)
@@ -77,7 +77,7 @@ def ensemble_signal(panel: pd.DataFrame, period: int, rsip: int, min_votes: int)
 
     votes = pd.DataFrame(v_sma + v_ema + v_rsi, index=panel.index, columns=panel.columns)
     sig = np.where(votes >= min_votes, 1, np.where(votes <= -min_votes, -1, 0))
-    # `if r != r: return 0` IS the catalog warmup guard: cryptobot rsi() is NaN
+    # `if r != r: return 0` IS the catalog warmup guard: kestrel rsi() is NaN
     # for exactly the bars with index < rsip. No extra mask -- adding one would
     # wrongly zero the first bar on which RSI becomes valid.
     sig = np.where(r.isna(), 0, sig)
@@ -168,7 +168,7 @@ VERIFY_DENSE = 250
 
 
 def verify_against_catalog(panel: pd.DataFrame) -> dict:
-    from cryptobot.strategies.catalog.ensemble_signals_strategy import (
+    from kestrel.strategies.catalog.ensemble_signals_strategy import (
         EnsembleSignalsConfig,
         EnsembleSignalsStrategy,
     )

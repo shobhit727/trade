@@ -5,9 +5,9 @@ import numpy as np
 from datetime import datetime, timezone
 
 def test_ml_features_extra(tmp_path: Path):
-    from cryptobot.ml.features import build_features, FeatureConfig
-    from cryptobot.backtest.data import OhlcvDataset
-    from cryptobot.backtest.runner import generate_synthetic_ohlcv, OhlcvBar
+    from kestrel.ml.features import build_features, FeatureConfig
+    from kestrel.backtest.data import OhlcvDataset
+    from kestrel.backtest.runner import generate_synthetic_ohlcv, OhlcvBar
     # synthetic with volume
     bars = generate_synthetic_ohlcv(start=datetime(2024,1,1, tzinfo=timezone.utc), n_bars=50, freq_minutes=15)
     ds = OhlcvDataset(bars=bars, symbol="BTCUSDT")
@@ -24,7 +24,7 @@ def test_ml_features_extra(tmp_path: Path):
     assert "tem" in str(tem)
 
 def test_ml_features_edge(tmp_path: Path):
-    from cryptobot.ml.features import realized_volatility, ewma_volatility, rolling_regime_labels
+    from kestrel.ml.features import realized_volatility, ewma_volatility, rolling_regime_labels
     close = np.array([100+ i*0.1 + np.random.randn()*0.5 for i in range(50)], dtype=float)
     vol = realized_volatility(close, window=20)
     assert len(vol) == len(close)

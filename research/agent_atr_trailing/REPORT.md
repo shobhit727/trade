@@ -2,7 +2,7 @@
 
 **Status: IN PROGRESS (written early, per brief §8, before any run in this session)**
 **Agent:** assigned strategy `atr_trailing_stop`
-**Source:** `src/cryptobot/strategies/catalog/atr_trailing_stop.py`
+**Source:** `src/kestrel/strategies/catalog/atr_trailing_stop.py`
 **Date of this session:** 2026-10-08 (resuming an interrupted prior run — see §Provenance)
 
 ---
@@ -298,7 +298,7 @@ P&L, and it is the most useful single fact in this report.
 |---|-------|----------|---------|
 | B1 | `research/agent_atr_trailing/common.py` (inherited scratch) | Medium | `buy_and_hold` reported **gross CAGR < net CAGR** (18.11% vs 21.50%) — impossible. Gross-up formula wrong. Fixed in my scratch copy; benchmark reporting only, never affected a strategy row |
 | B2 | `src/nsealgo/backtest/engine.py` — observation, not a bug | Low | `n_positions=22` with `max_names=30` plus turnover-budget blending parks the book at the 30-name ceiling on 70% of TEST bars, with ~98% of the excess names holding <2% each. Correct per design, but the nominal name count overstates the real book (18.2 names ≥1%) and the dust costs turnover. Worth knowing when reading `avg_names` in any nsealgo report |
-| B3 | `src/cryptobot/strategies/catalog/atr_trailing_stop.py` — **naming defect** | Medium | The file is named `atr_trailing_stop` but implements a **volatility-normalised breakout band around an SMA**. It holds no peak, never trails, has no stop. Anyone triaging the catalog by filename will mis-attribute this result. A trailing stop is a genuinely different object and should be evaluated separately |
+| B3 | `src/kestrel/strategies/catalog/atr_trailing_stop.py` — **naming defect** | Medium | The file is named `atr_trailing_stop` but implements a **volatility-normalised breakout band around an SMA**. It holds no peak, never trails, has no stop. Anyone triaging the catalog by filename will mis-attribute this result. A trailing stop is a genuinely different object and should be evaluated separately |
 | B4 | data | Info | 7 of ~222,000 `high/low` cells violate `high>=close>=low`, all sub-0.001% rounding artifacts; **zero** occur in TEST. No impact |
 
 No bug was found in `src/nsealgo`'s signal, cost, or metrics code. Costs were verified
@@ -357,9 +357,9 @@ threshold was tuned against an equity curve. TEST was opened once by the interru
 prior run and its numbers were reproduced bit-identically here without any intervening
 tuning — see §6.
 
-> Note: importing `cryptobot.strategies` (needed by `verify_port.py`) instantiates a
-> SQLite file in the CWD. A stray `research/agent_atr_trailing/cryptobot.db` was
+> Note: importing `kestrel.strategies` (needed by `verify_port.py`) instantiates a
+> SQLite file in the CWD. A stray `research/agent_atr_trailing/kestrel.db` was
 > created by that import and has been deleted; it is not part of the deliverable.
 
-*Not committed, per brief §9. `src/nsealgo/**`, `src/cryptobot/**`, `GOAL.md` and
+*Not committed, per brief §9. `src/nsealgo/**`, `src/kestrel/**`, `GOAL.md` and
 `reports/` were not modified (verified with `git status`).*

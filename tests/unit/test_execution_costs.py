@@ -6,7 +6,7 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.execution.costs import (
+from kestrel.execution.costs import (
     FeeSchedule,
     FundingConfig,
     FundingModel,
@@ -194,7 +194,7 @@ def test_market_impact_calculation():
     """Test market impact calculation."""
     from decimal import Decimal
 
-    from cryptobot.execution.costs import TransactionCostConfig, TransactionCostModel
+    from kestrel.execution.costs import TransactionCostConfig, TransactionCostModel
 
     config = TransactionCostConfig()
     model = TransactionCostModel(config)
@@ -215,7 +215,7 @@ def test_funding_cost_calculation():
     """Test funding cost calculation."""
     from decimal import Decimal
 
-    from cryptobot.execution.costs import FundingConfig, TransactionCostConfig, TransactionCostModel
+    from kestrel.execution.costs import FundingConfig, TransactionCostConfig, TransactionCostModel
 
     config = TransactionCostConfig(
         funding=FundingConfig(
@@ -242,7 +242,7 @@ def test_maker_rebate():
     """Test maker rebate calculation."""
     from decimal import Decimal
 
-    from cryptobot.execution.costs import TransactionCostConfig, TransactionCostModel
+    from kestrel.execution.costs import TransactionCostConfig, TransactionCostModel
 
     config = TransactionCostConfig(
         rebate=RebateConfig(enabled=True, rebate_bps=Decimal("1"))
@@ -258,7 +258,7 @@ def test_bounds_enforcement():
     """Test cost bounds enforcement."""
     from decimal import Decimal
 
-    from cryptobot.execution.costs import TransactionCostConfig, TransactionCostModel
+    from kestrel.execution.costs import TransactionCostConfig, TransactionCostModel
 
     config = TransactionCostConfig(
         min_cost_bps=Decimal("1"),
@@ -286,7 +286,7 @@ def test_estimate_total_cost_bps_helper():
     """Test helper function."""
     from decimal import Decimal
 
-    from cryptobot.execution.costs import estimate_total_cost_bps
+    from kestrel.execution.costs import estimate_total_cost_bps
 
     cost_bps = estimate_total_cost_bps(
         symbol="BTCUSDT",

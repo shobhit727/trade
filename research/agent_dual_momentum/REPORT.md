@@ -7,7 +7,7 @@ the nsealgo composite, and — decisively — to a coin flip with the same % of 
 
 ## 1. What the strategy is
 
-`src/cryptobot/strategies/catalog/dual_momentum_strategy.py` → `DualMomentumStrategy`,
+`src/kestrel/strategies/catalog/dual_momentum_strategy.py` → `DualMomentumStrategy`,
 `name = "dual_momentum"`.
 
 Per-symbol time-series signal, +1/0/−1:
@@ -262,5 +262,5 @@ cd research/agent_dual_momentum
 ../../.venv/bin/python 04_verify.py         # EMA fidelity, no-lookahead, sanity
 ```
 
-Nothing under `src/nsealgo/**`, `src/cryptobot/**`, `tests/`, `GOAL.md` or `reports/`
+Nothing under `src/nsealgo/**`, `src/kestrel/**`, `tests/`, `GOAL.md` or `reports/`
 was modified. Nothing was committed.

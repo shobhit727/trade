@@ -1,4 +1,4 @@
-"""Tests for cryptobot.data.ingestion."""
+"""Tests for kestrel.data.ingestion."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import OrderSide
-from cryptobot.data.ingestion import (
+from kestrel.core.events import OrderSide
+from kestrel.data.ingestion import (
     OHLCV,
     BinanceDataIngestion,
     DataIngestionManager,
@@ -489,7 +489,7 @@ async def test_fetch_all_historical_bad_venue(monkeypatch):
 
 
 def test_get_ingestion_manager_singleton(monkeypatch):
-    import cryptobot.data.ingestion as ing_mod
+    import kestrel.data.ingestion as ing_mod
     monkeypatch.setattr(ing_mod, "_ingestion_manager", None)
     first = get_ingestion_manager()
     second = get_ingestion_manager()
@@ -549,7 +549,7 @@ async def test_binance_data_ingestion_start_stop():
 def test_data_ingestion_abstract_methods():
     import inspect
 
-    from cryptobot.data.ingestion import DataIngestion
+    from kestrel.data.ingestion import DataIngestion
     assert inspect.isabstract(DataIngestion)
     for method in ["start", "stop", "fetch_historical", "subscribe_realtime"]:
         assert hasattr(DataIngestion, method)

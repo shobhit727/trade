@@ -1,6 +1,6 @@
 """MACD signal reproduction, vectorised, prefix-stable, bit-compatible with the catalog.
 
-The catalog lives in `src/cryptobot/strategies/indicators.py`:
+The catalog lives in `src/kestrel/strategies/indicators.py`:
 
     macd(closes, fast, slow)            -> ema(closes, fast) - ema(closes, slow)
     macd_signal(closes, fast, slow, sig) -> mean(macd_line[-sig:])
@@ -23,7 +23,7 @@ import pandas as pd
 
 
 def _ema_series(a: np.ndarray, period: int) -> np.ndarray:
-    """`cryptobot.strategies.indicators._ema_series`, reproduced exactly."""
+    """`kestrel.strategies.indicators._ema_series`, reproduced exactly."""
     k = 2.0 / (period + 1)
     out = np.empty(len(a), dtype=float)
     out[0] = a[0]
@@ -106,7 +106,7 @@ def verify_against_catalog(
     a number, and NaN exactly over the warmup prefix where the catalog returns NaN.
     O(n^2) per symbol, so deliberately bounded.
     """
-    from cryptobot.strategies.catalog.macd_strategy import MacdConfig, MacdStrategy
+    from kestrel.strategies.catalog.macd_strategy import MacdConfig, MacdStrategy
 
     out: dict = {}
     for fast, slow, sig in params:

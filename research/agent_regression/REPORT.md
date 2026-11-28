@@ -1,6 +1,6 @@
 # Agent report — `regression_strategy`
 
-**Assigned strategy:** `src/cryptobot/strategies/catalog/regression_strategy.py`
+**Assigned strategy:** `src/kestrel/strategies/catalog/regression_strategy.py`
 (`RegressionStrategy`, `name = "regression"`)
 
 **Status:** IN PROGRESS — header written before any backtest was run, per brief §8.
@@ -445,7 +445,7 @@ TRAIN Sharpe only, once, before TEST was run.
 
 | # | finding | where |
 |---|---------|-------|
-| F1 | `regression_strategy` computes an SMA filter, **not** a linear regression. Docstring and code disagree. | `src/cryptobot/strategies/catalog/regression_strategy.py:1,27-31` |
+| F1 | `regression_strategy` computes an SMA filter, **not** a linear regression. Docstring and code disagree. | `src/kestrel/strategies/catalog/regression_strategy.py:1,27-31` |
 | F2 | A random-signal control built from a bare 0/1 mask is **not random**: `run_backtest` breaks score ties with a stable argsort, so the "random" book becomes the alphabetically-first live names. Needs a second independent uniform for the score. | `src/nsealgo/backtest/engine.py` (`build_rebalance_weights`, stable sort) |
 | F3 | The engine's `cost_drag_annual` is in linear equity units and is **not** comparable across strategies; only the CAGR difference is. On a 13.5% book, 2.78%/y linear = 0.85 pp CAGR. | `src/nsealgo/backtest/engine.py` |
 | F4 | `price > SMA(n)` is a **significantly negative** 21-day forward-return predictor on NIFTY-50 2016–2026 (t = −5 to −19 on both sub-windows). Any catalog strategy built on it should be expected to lose. | this report §5.5, §5.10 |

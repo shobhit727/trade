@@ -10,7 +10,7 @@ Append-only. Nothing below the header existed when the budget was declared.
 | Field | Value |
 |-------|-------|
 | Assigned strategy | `flag_pattern` |
-| Source | `src/cryptobot/strategies/catalog/flag_pattern.py` |
+| Source | `src/kestrel/strategies/catalog/flag_pattern.py` |
 | Class | `FlagStrategy(SignalStrategy)`, `name = "flag"` |
 | Docstring | `"""Flag breakout"""` |
 | Mission | make one catalog strategy work on NSE NIFTY-50, honestly |
@@ -457,7 +457,7 @@ re-allocating them, per the budget rule.
 | **Plausibility** | CAGR 0.73% — far below the 40–50% ceiling; no compounding/lookahead bug |
 | **Determinism** | Re-running TEST reproduces CAGR 0.0073108178 / Sharpe −0.7623451599 exactly |
 | **Lint** | `ruff check research/agent_flag_pattern/` — all checks passed; all 4 scripts exit 0 |
-| **src/ untouched** | No file under `src/nsealgo/`, `src/cryptobot/` or any test was modified. Nothing committed. |
+| **src/ untouched** | No file under `src/nsealgo/`, `src/kestrel/` or any test was modified. Nothing committed. |
 
 ---
 

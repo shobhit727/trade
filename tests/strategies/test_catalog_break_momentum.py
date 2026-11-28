@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.breakout_momentum_strategy import BreakoutMomentumStrategy
+from kestrel.strategies.catalog.breakout_momentum_strategy import BreakoutMomentumStrategy
 
 
 def _series(up: bool):

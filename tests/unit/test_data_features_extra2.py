@@ -5,9 +5,9 @@ import numpy as np
 from datetime import datetime, timezone
 
 def test_features_extra2(tmp_path: Path):
-    from cryptobot.ml.features import FeatureConfig, build_features
-    from cryptobot.backtest.data import OhlcvDataset
-    from cryptobot.backtest.runner import generate_synthetic_ohlcv
+    from kestrel.ml.features import FeatureConfig, build_features
+    from kestrel.backtest.data import OhlcvDataset
+    from kestrel.backtest.runner import generate_synthetic_ohlcv
     bars = generate_synthetic_ohlcv(start=datetime(2024,1,1, tzinfo=timezone.utc), n_bars=60, freq_minutes=15)
     ds = OhlcvDataset(bars=bars, symbol="ETHUSDT")
     # edge: tiny horizon

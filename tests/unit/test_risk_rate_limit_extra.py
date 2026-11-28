@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import time
-from cryptobot.risk.rate_limit import RateLimiter
+from kestrel.risk.rate_limit import RateLimiter
 
 def test_rate_limit_extra(tmp_path: Path):
     rl = RateLimiter(max_events=2, window_seconds=0.1)

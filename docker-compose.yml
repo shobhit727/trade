@@ -1,5 +1,5 @@
 services:
-  cryptobot-test:
+  kestrel-test:
     build:
       context: .
       dockerfile: Dockerfile
@@ -7,7 +7,7 @@ services:
       args:
         REQUIREMENTS: requirements/test.txt
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-test
+    container_name: kestrel-test
     environment:
       - APP_ENV=test
       - APP_LOG_LEVEL=DEBUG
@@ -16,7 +16,7 @@ services:
       - .:/app
     command: pytest -q tests/unit/test_core_foundation.py
     networks:
-      - cryptobot-network
+      - kestrel-network
     profiles:
       - test
 
@@ -25,18 +25,18 @@ services:
   # =============================================================================
   timescaledb:
     image: timescale/timescaledb:latest-pg16
-    container_name: cryptobot-timescaledb
+    container_name: kestrel-timescaledb
     environment:
-      POSTGRES_DB: ${DB_NAME:-cryptobot}
-      POSTGRES_USER: ${DB_USER:-cryptobot}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-cryptobot}
+      POSTGRES_DB: ${DB_NAME:-kestrel}
+      POSTGRES_USER: ${DB_USER:-kestrel}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-kestrel}
     volumes:
       - timescaledb_data:/var/lib/postgresql/data
       - ./migrations:/docker-entrypoint-initdb.d:ro
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cryptobot} -d ${DB_NAME:-cryptobot}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-kestrel} -d ${DB_NAME:-kestrel}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -47,14 +47,14 @@ services:
         reservations:
           memory: 512M
     networks:
-      - cryptobot-network
+      - kestrel-network
 
   # =============================================================================
   # Redis - Cache and message bus
   # =============================================================================
   redis:
     image: redis:7-alpine
-    container_name: cryptobot-redis
+    container_name: kestrel-redis
     command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
     volumes:
       - redis_data:/data
@@ -72,14 +72,14 @@ services:
         reservations:
           memory: 256M
     networks:
-      - cryptobot-network
+      - kestrel-network
 
   # =============================================================================
   # Prometheus - Metrics collection
   # =============================================================================
   prometheus:
     image: prom/prometheus:v2.48.0
-    container_name: cryptobot-prometheus
+    container_name: kestrel-prometheus
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'
@@ -105,14 +105,14 @@ services:
         reservations:
           memory: 512M
     networks:
-      - cryptobot-network
+      - kestrel-network
 
   # =============================================================================
   # Alertmanager - Alert routing and deduplication
   # =============================================================================
   alertmanager:
     image: prom/alertmanager:v0.27.0
-    container_name: cryptobot-alertmanager
+    container_name: kestrel-alertmanager
     command:
       - '--config.file=/etc/alertmanager/alertmanager.yml'
       - '--storage.path=/alertmanager'
@@ -134,14 +134,14 @@ services:
         reservations:
           memory: 128M
     networks:
-      - cryptobot-network
+      - kestrel-network
 
   # =============================================================================
   # Grafana - Visualization and dashboards
   # =============================================================================
   grafana:
     image: grafana/grafana:10.2.2
-    container_name: cryptobot-grafana
+    container_name: kestrel-grafana
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
@@ -168,14 +168,14 @@ services:
         reservations:
           memory: 256M
     networks:
-      - cryptobot-network
+      - kestrel-network
 
   # =============================================================================
   # Loki - Log aggregation
   # =============================================================================
   loki:
     image: grafana/loki:2.9.2
-    container_name: cryptobot-loki
+    container_name: kestrel-loki
     command: -config.file=/etc/loki/local-config.yaml
     volumes:
       - ./monitoring/loki/local-config.yaml:/etc/loki/local-config.yaml:ro
@@ -194,18 +194,18 @@ services:
         reservations:
           memory: 256M
     networks:
-      - cryptobot-network
+      - kestrel-network
 
   # =============================================================================
   # Promtail - Log collector for Loki
   # =============================================================================
   promtail:
     image: grafana/promtail:2.9.2
-    container_name: cryptobot-promtail
+    container_name: kestrel-promtail
     command: -config.file=/etc/promtail/config.yml
     volumes:
       - ./monitoring/promtail/config.yml:/etc/promtail/config.yml:ro
-      - ./logs:/var/log/cryptobot:ro
+      - ./logs:/var/log/kestrel:ro
       - /var/log:/var/log/host:ro
     depends_on:
       - loki
@@ -216,20 +216,20 @@ services:
         reservations:
           memory: 64M
     networks:
-      - cryptobot-network
+      - kestrel-network
 
   # =============================================================================
-  # Cryptobot Application - Main trading bot
+  # Kestrel Application - Main trading bot
   # =============================================================================
-  cryptobot:
+  kestrel:
     build:
       context: .
       dockerfile: Dockerfile
       target: production
       args:
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-app
-    # ENTRYPOINT is `python -m cryptobot.cli.main`; these tokens are arguments.
+    container_name: kestrel-app
+    # ENTRYPOINT is `python -m kestrel.cli.main`; these tokens are arguments.
     # Override via env: BOT_STRATEGY / BOT_SYMBOL / BOT_TIMEFRAME /
     # BOT_PROFILE / BOT_PARAMS (JSON) / BOT_MODE.
     command:
@@ -261,9 +261,9 @@ services:
       - RISK_MAX_ORDER_SIZE_USD=${RISK_MAX_ORDER:-100000}
       - DB_HOST=timescaledb
       - DB_PORT=5432
-      - DB_NAME=${DB_NAME:-cryptobot}
-      - DB_USER=${DB_USER:-cryptobot}
-      - DB_PASSWORD=${DB_PASSWORD:-cryptobot}
+      - DB_NAME=${DB_NAME:-kestrel}
+      - DB_USER=${DB_USER:-kestrel}
+      - DB_PASSWORD=${DB_PASSWORD:-kestrel}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - MARKET_DATA_REDIS_HOST=redis
@@ -304,20 +304,20 @@ services:
           memory: 1G
           cpus: '1'
     networks:
-      - cryptobot-network
+      - kestrel-network
     restart: unless-stopped
 
   # =============================================================================
   # Gate process 2: ETH time-series momentum (WF PASS 1d + PASS on 2026 window)
   # =============================================================================
-  cryptobot-eth:
+  kestrel-eth:
     build:
       context: .
       dockerfile: Dockerfile
       target: production
       args:
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-eth
+    container_name: kestrel-eth
     command:
       - "bot"
       - "--host=0.0.0.0"
@@ -348,19 +348,19 @@ services:
       - "${ETH_PORT:-8082}:8080"
     restart: unless-stopped
     networks:
-      - cryptobot-network
+      - kestrel-network
 
   # =============================================================================
   # Gate process 3: ETH open-range breakout on 4h (WF PASS, OOS sharpe 0.63)
   # =============================================================================
-  cryptobot-eth-or:
+  kestrel-eth-or:
     build:
       context: .
       dockerfile: Dockerfile
       target: production
       args:
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-eth-or
+    container_name: kestrel-eth-or
     command:
       - "bot"
       - "--host=0.0.0.0"
@@ -391,7 +391,7 @@ services:
       - "${OR_PORT:-8083}:8080"
     restart: unless-stopped
     networks:
-      - cryptobot-network
+      - kestrel-network
 
   # =============================================================================
   # NSE basket - daily-bar paper gate, all 50 Nifty50 (trend_following)
@@ -403,8 +403,8 @@ services:
       target: production
       args:
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-nse-basket
-    entrypoint: ["python", "-m", "cryptobot.live.nse_basket"]
+    container_name: kestrel-nse-basket
+    entrypoint: ["python", "-m", "kestrel.live.nse_basket"]
     command:
       - "--symbols-file=/app/tmp/nifty50.csv"
       - "--capital=${NSE_CAPITAL:-2100000}"
@@ -435,8 +435,8 @@ services:
       target: production
       args:
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-nse-powerhour
-    entrypoint: ["python", "-m", "cryptobot.live.nse_powerhour"]
+    container_name: kestrel-nse-powerhour
+    entrypoint: ["python", "-m", "kestrel.live.nse_powerhour"]
     command:
       - "--symbols-file=/app/tmp/nifty50.csv"
       - "--capital=${PH_CAPITAL:-100000}"
@@ -466,7 +466,7 @@ services:
       target: production
       args:
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-control-room
+    container_name: kestrel-control-room
     entrypoint: ["python"]
     environment:
       - APP_ENV=production
@@ -488,16 +488,16 @@ services:
     restart: unless-stopped
 
   # =============================================================================
-  # Cryptobot Paper Trading - Paper trading mode
+  # Kestrel Paper Trading - Paper trading mode
   # =============================================================================
-  cryptobot-paper:
+  kestrel-paper:
     build:
       context: .
       dockerfile: Dockerfile
       target: production
       args:
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-paper
+    container_name: kestrel-paper
     command:
       - "bot"
       - "--host=0.0.0.0"
@@ -514,9 +514,9 @@ services:
       - EXECUTION_MODE=paper
       - DB_HOST=timescaledb
       - DB_PORT=5432
-      - DB_NAME=${DB_NAME:-cryptobot_paper}
-      - DB_USER=${DB_USER:-cryptobot}
-      - DB_PASSWORD=${DB_PASSWORD:-cryptobot}
+      - DB_NAME=${DB_NAME:-kestrel_paper}
+      - DB_USER=${DB_USER:-kestrel}
+      - DB_PASSWORD=${DB_PASSWORD:-kestrel}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
     volumes:
@@ -541,30 +541,30 @@ services:
         reservations:
           memory: 512M
     networks:
-      - cryptobot-network
+      - kestrel-network
     restart: unless-stopped
     profiles:
       - paper
 
   # =============================================================================
-  # Cryptobot Backtest - Backtesting worker
+  # Kestrel Backtest - Backtesting worker
   # =============================================================================
-  cryptobot-backtest:
+  kestrel-backtest:
     build:
       context: .
       dockerfile: Dockerfile
       target: production
       args:
         PYTHON_TAG: 3.14-slim
-    container_name: cryptobot-backtest
+    container_name: kestrel-backtest
     environment:
       - APP_ENV=backtest
       - APP_LOG_LEVEL=INFO
       - DB_HOST=timescaledb
       - DB_PORT=5432
-      - DB_NAME=${DB_NAME:-cryptobot}
-      - DB_USER=${DB_USER:-cryptobot}
-      - DB_PASSWORD=${DB_PASSWORD:-cryptobot}
+      - DB_NAME=${DB_NAME:-kestrel}
+      - DB_USER=${DB_USER:-kestrel}
+      - DB_PASSWORD=${DB_PASSWORD:-kestrel}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
     volumes:
@@ -585,7 +585,7 @@ services:
           memory: 2G
           cpus: '2'
     networks:
-      - cryptobot-network
+      - kestrel-network
     profiles:
       - backtest
 
@@ -594,7 +594,7 @@ services:
   # =============================================================================
   nginx:
     image: nginx:alpine
-    container_name: cryptobot-nginx
+    container_name: kestrel-nginx
     volumes:
       - ./monitoring/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./monitoring/nginx/conf.d:/etc/nginx/conf.d:ro
@@ -617,7 +617,7 @@ services:
         reservations:
           memory: 32M
     networks:
-      - cryptobot-network
+      - kestrel-network
 
 volumes:
   timescaledb_data:
@@ -634,7 +634,7 @@ volumes:
     driver: local
 
 networks:
-  cryptobot-network:
+  kestrel-network:
     driver: bridge
     ipam:
       config:

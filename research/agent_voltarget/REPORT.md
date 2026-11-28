@@ -6,7 +6,7 @@ buy-and-hold by 5.59pp/yr and to the existing nsealgo composite by 3.45pp/yr, wi
 sample it is **significantly worse than random** at the name-day level
 (−5.86 bps/day vs everything else, Welch p = 0.0014).
 
-Source: `src/cryptobot/strategies/catalog/volatility_target.py`
+Source: `src/kestrel/strategies/catalog/volatility_target.py`
 Scripts: `research/agent_voltarget/` — `harness.py`, `step0_audit.py`,
 `step1_train.py`, `step2_test.py`, `step3_controls.py`, `step4_signal_power.py`
 Data: `load_universe("data/nse")` — 48 symbols, 4,625 daily bars, 2008-01-01 →
@@ -87,7 +87,7 @@ structural hazard for this strategy, and it is disclosed here before the results
 Held constant: monthly rebalance; `PortfolioConfig()` defaults (22 target / 30 max
 names, 12% single name, 25% sector, 10% cash, 35% turnover budget);
 `CostModel(segment="delivery", slippage_bps=5)`; ATR = SMA of trailing true ranges,
-matching `cryptobot.strategies.indicators.atr` exactly.
+matching `kestrel.strategies.indicators.atr` exactly.
 
 Selection rule fixed in advance: **highest TRAIN Sharpe**, tie-break Calmar. The winner
 is frozen to `frozen.txt` and read once.

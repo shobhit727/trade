@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from common import signal_panel  # noqa: E402
 
-from cryptobot.strategies.catalog.stochastic_strategy import (  # noqa: E402
+from kestrel.strategies.catalog.stochastic_strategy import (  # noqa: E402
     StochasticConfig,
     StochasticStrategy,
 )

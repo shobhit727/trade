@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 
 def test_wave_trader(tmp_path: Path):
-    from cryptobot.live.trader import LiveTraderConfig
+    from kestrel.live.trader import LiveTraderConfig
     cfg = LiveTraderConfig(symbol="BTCUSDT", timeframe="1m")
     assert cfg.symbol == "BTCUSDT"
     assert cfg.data_ws_url is not None or True

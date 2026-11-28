@@ -46,7 +46,7 @@ _CACHE: dict = {}
 
 
 def load_bars(path, t0=None, t1=None):
-    from cryptobot.backtest.runner import OhlcvBar
+    from kestrel.backtest.runner import OhlcvBar
 
     df = pd.read_csv(path)
     if t0 is not None:
@@ -69,7 +69,7 @@ def run_one(job):
     name, params, key, split = job
     path = FILES[key]
     try:
-        from cryptobot.backtest.runner import make_strategy, run_backtest
+        from kestrel.backtest.runner import make_strategy, run_backtest
 
         if (path, split) not in _CACHE:
             if split == "full":
@@ -100,7 +100,7 @@ def run_one(job):
                 rets.append((c - p) / p)
         wf = mc_p = None
         if len(rets) >= 30:
-            from cryptobot.backtest.validation import run_validation
+            from kestrel.backtest.validation import run_validation
             v = run_validation(rets, n_splits=5, n_permutations=100)
             wf = v["walk_forward"]["oos_sharpe"]
             mc = v["monte_carlo"]["p_value"]

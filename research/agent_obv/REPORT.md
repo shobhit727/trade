@@ -9,9 +9,9 @@
 | Field | Value |
 |---|---|
 | Assigned strategy | `on_balance_volume` |
-| Source file | `src/cryptobot/strategies/catalog/on_balance_volume.py` |
+| Source file | `src/kestrel/strategies/catalog/on_balance_volume.py` |
 | Class | `ObvStrategy` (`name = "obv"`) |
-| Indicator | `cryptobot.strategies.indicators.obv` |
+| Indicator | `kestrel.strategies.indicators.obv` |
 | Harness | `nsealgo.backtest.engine.run_backtest` |
 | **`engine_sha`** | `970713f3eecf` |
 | Cost model | `CostModel(segment="delivery", slippage_bps=5)` |
@@ -228,7 +228,7 @@ only meaningful bar.
 
 ## 8. Bugs found
 
-**B1 — `ObvStrategy` in `src/cryptobot/strategies/catalog/on_balance_volume.py`:
+**B1 — `ObvStrategy` in `src/kestrel/strategies/catalog/on_balance_volume.py`:
 `ObvConfig.period` is dead code, and the shipped signal is a 1-bar coin flip.**
 `warmup()` reads `config.period`; `signal()` never does. The strategy therefore emits
 `sign(c[t] - c[t-1])` — a one-day price tick — with a measured daily flip rate of

@@ -12,7 +12,7 @@ Rebalance freq (monthly) and momentum lookback (126d) are fixed harness settings
 Selection rule, fixed in advance: max TRAIN Calmar.
 
 Signal: close > KAMA(period) -> +1 else -1, KAMA replicated EXACTLY from
-cryptobot.strategies.indicators.kama (verified bit-identical in verify_kama.py).
+kestrel.strategies.indicators.kama (verified bit-identical in verify_kama.py).
 
 Costs: CostModel(delivery, slippage_bps=5) -> run_backtest charges all_in = 21.92 bps
 round trip on Rs 1,00,000. EVERY number below is net of 21.92 bps unless the row is
@@ -55,7 +55,7 @@ RT_BPS = float(COST.all_in_round_trip_bps(100_000))
 # Indicator (verified against the catalog in verify_kama.py)
 # --------------------------------------------------------------------------- #
 def kama_panel(x: pd.DataFrame, period: int, fast: int = 2, slow: int = 30) -> pd.DataFrame:
-    """Vectorised-across-symbols equivalent of cryptobot.strategies.indicators.kama."""
+    """Vectorised-across-symbols equivalent of kestrel.strategies.indicators.kama."""
     a = x.to_numpy(dtype=float)
     T, _ = a.shape
     out = np.full(a.shape, np.nan)

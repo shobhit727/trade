@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.allocator import (
+from kestrel.core.allocator import (
     AllocationTier,
     CapitalAllocator,
     StrategyAllocation,

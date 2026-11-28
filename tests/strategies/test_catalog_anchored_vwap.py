@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from cryptobot.strategies.catalog.anchored_vwap import AnchoredVwapStrategy
+from kestrel.strategies.catalog.anchored_vwap import AnchoredVwapStrategy
 
 
 def _series(up: bool):

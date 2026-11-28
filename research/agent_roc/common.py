@@ -70,7 +70,7 @@ def load():
 
 
 def roc_panel(close: pd.DataFrame, period: int) -> pd.DataFrame:
-    """Vectorised twin of `cryptobot.strategies.indicators.roc`.
+    """Vectorised twin of `kestrel.strategies.indicators.roc`.
 
     roc(c, n) = (c[-1] - c[-n-1]) / c[-n-1]  ==  c / c.shift(n) - 1
     """

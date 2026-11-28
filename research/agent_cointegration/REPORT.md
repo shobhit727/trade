@@ -1,7 +1,7 @@
 # Cointegration Strategy — NSE NIFTY-50 Validation Report
 
 **Agent:** `cointegration`
-**Assigned strategy:** `src/cryptobot/strategies/catalog/cointegration_strategy.py`
+**Assigned strategy:** `src/kestrel/strategies/catalog/cointegration_strategy.py`
 **Class:** `CointegrationStrategy` (catalog `name = "cointegration"`)
 **Status:** IN PROGRESS — results appended below as they are obtained.
 **Date of run:** 2026-10-08
@@ -516,7 +516,7 @@ the book's realised holding period is ~4 months.
 
 `.venv/bin/ruff check research/agent_cointegration/` → **All checks passed**.
 Every script re-runs to identical numbers after the lint pass.
-`src/nsealgo/**`, `src/cryptobot/**` and all test files were **not modified**. Nothing committed.
+`src/nsealgo/**`, `src/kestrel/**` and all test files were **not modified**. Nothing committed.
 
 ---
 

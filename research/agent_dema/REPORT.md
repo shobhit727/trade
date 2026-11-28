@@ -48,13 +48,13 @@ would have said so loudly rather than re-running.
 
 | Field | Value |
 |-------|-------|
-| Strategy | `DemaStrategy` (`src/cryptobot/strategies/catalog/dema_strategy.py`) |
+| Strategy | `DemaStrategy` (`src/kestrel/strategies/catalog/dema_strategy.py`) |
 | Class / `name` | `DemaStrategy` / `"dema"` |
 | Signal | `+1 if close[-1] > DEMA(close, period) else -1` (0 during warmup) |
 | Free parameters | **one**: `period` (`DemaConfig.period`, default 20). `quantity` is unused by the signal. |
 | Crypto-specific? | **No.** A double-exponential moving average is a plain price-trend filter. It has direct meaning on NSE daily bars, so the brief's §9 "no NSE meaning → stop" clause does not apply. Proceeding. |
 
-Indicator definition used (replicated from `cryptobot.strategies.indicators.dema`):
+Indicator definition used (replicated from `kestrel.strategies.indicators.dema`):
 `DEMA = 2·EMA₁ − EMA(EMA₁, period)`, `k = 2/(period+1)`, EMA recursion seeded at the
 first valid close.
 
@@ -120,7 +120,7 @@ from scratch by this session.
 | # | Check | Result |
 |---|-------|--------|
 | 1 | Cost model sanity (`.venv/bin/python -m nsealgo.cli costs`) | 11.92 bps round trip at ₹1,00,000 — matches published reference 11.65–11.66. ✅ |
-| 2 | DEMA **exactness** vs `cryptobot.strategies.indicators.dema`, 5 periods × 240 stratified bars | **1,200 comparisons, max relative error 0.000e+00** (bit-identical). ✅ |
+| 2 | DEMA **exactness** vs `kestrel.strategies.indicators.dema`, 5 periods × 240 stratified bars | **1,200 comparisons, max relative error 0.000e+00** (bit-identical). ✅ |
 | 3 | DEMA **no-lookahead** vs truncated-history reference, 2 periods × 3 symbols × 3 dates | all 18 rel diffs `0.0e+00`. ✅ |
 | 4 | Seed washout at the TRAIN start | 7.19e-08 — the EMA seed cannot influence any traded bar. ✅ |
 | 5 | DEMA liveness | finite on 93.7% of cells (rest is pre-listing). ✅ |
@@ -375,5 +375,5 @@ fix to the shared methodology.
 | `audit.log`, `variant_diagnostic.log`, `test_run.VERIFY.log` | full stdout |
 | `audit.json`, `all_variants.json` | machine-readable results |
 
-**Not committed, per brief §9.** No file under `src/nsealgo/**`, `src/cryptobot/**`, or
+**Not committed, per brief §9.** No file under `src/nsealgo/**`, `src/kestrel/**`, or
 any test file was modified. `ruff check research/agent_dema/*.py` → clean.

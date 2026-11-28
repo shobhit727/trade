@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from cryptobot.strategies.catalog.absolute_momentum import AbsoluteMomentumStrategy
+from kestrel.strategies.catalog.absolute_momentum import AbsoluteMomentumStrategy
 
 
 def _series(up: bool):

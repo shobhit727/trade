@@ -1,7 +1,7 @@
 """Shared helpers for the keltner_channel NSE study.
 
 Signal is a faithful vectorised port of
-`src/cryptobot/strategies/catalog/keltner_channel.py`:
+`src/kestrel/strategies/catalog/keltner_channel.py`:
 
     mid = ema(closes, period)                       # indicators.ema -> prefix recursion
     b   = atr(highs, lows, closes, period)          # indicators.atr -> mean of last N TRs
@@ -98,7 +98,7 @@ def load_ohlc() -> dict[str, pd.DataFrame]:
 # Indicator port
 # --------------------------------------------------------------------------- #
 def _ema_col(s: pd.Series, period: int) -> pd.Series:
-    """Exact vectorised `cryptobot.strategies.indicators.ema` over the valid history.
+    """Exact vectorised `kestrel.strategies.indicators.ema` over the valid history.
 
     The catalog seeds the recursion at `values[0]` and is not a windowed function, so
     the value at bar t equals `ewm(span=period, adjust=False)` read at t, provided the

@@ -95,7 +95,7 @@ def test_slice(df: pd.DataFrame) -> pd.DataFrame:
 def z300(panel: pd.DataFrame, window: int = Z_WINDOW) -> pd.DataFrame:
     """Catalog z-score per symbol over its own trailing `window` closes.
 
-    Reproduces ``cryptobot.strategies.indicators.zscore``:
+    Reproduces ``kestrel.strategies.indicators.zscore``:
         z = (last - mean(window)) / stdev(window)
     Population stdev (ddof=0) -- that is what ``np.std()`` returns in the catalog,
     and what the indicator calls.

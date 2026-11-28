@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from cryptobot.live.paper_harness import FundingPaperHarness
-from cryptobot.strategies.funding_arb import FundingArbConfig, FundingArbStrategy
+from kestrel.live.paper_harness import FundingPaperHarness
+from kestrel.strategies.funding_arb import FundingArbConfig, FundingArbStrategy
 
 
 def _harness(symbols=("BTCUSDT",), tmp_path=None):
@@ -132,7 +132,7 @@ def test_sample_and_signal_rows_coexist(tmp_path):
 def test_to_live_row_includes_basis_and_funding():
     from decimal import Decimal
 
-    from cryptobot.live.paper_harness import PaperState
+    from kestrel.live.paper_harness import PaperState
 
     st = PaperState(symbol="BTCUSDT")
     row = st.to_live_row(spot=Decimal("100"), perp=Decimal("100.06"), rate=0.0008)
@@ -141,7 +141,7 @@ def test_to_live_row_includes_basis_and_funding():
 
 
 def test_no_signal_basis_when_leg_missing():
-    from cryptobot.live.paper_harness import PaperState
+    from kestrel.live.paper_harness import PaperState
 
     st = PaperState(symbol="BTCUSDT")
     row = st.to_live_row(spot=None, perp=None, rate=None)

@@ -1,4 +1,4 @@
-# Cryptobot - Complete Technical Documentation
+# Kestrel - Complete Technical Documentation
 
 > **Elite Quantitative Trading System** — Production-grade algorithmic trading platform with backtesting, live trading, ML pipeline, risk management, and multi-arch deployment.
 
@@ -36,11 +36,11 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Cryptobot Architecture                       │
+│                    Kestrel Architecture                       │
 ├─────────────────────────────────────────────────────────────────┤
 │  Python 3.14+ (src-layout)          Rust Workspace (PyO3)      │
 │  ┌─────────────────────┐          ┌─────────────────────┐       │
-│  │ Async-first Python  │  ◄──►   │  cryptobot-core      │       │
+│  │ Async-first Python  │  ◄──►   │  kestrel-core      │       │
 │  │  - Strategies       │  PyO3    │  - Events, Math    │       │
 │  │  - Risk Mgmt        │          │  - Order Book      │       │
 │  │  - Execution        │          │  - Feature Eng     │       │
@@ -67,7 +67,7 @@
 
 ## 🧩 Core Modules
 
-### `src/cryptobot/core/`
+### `src/kestrel/core/`
 
 | Module | Purpose | Key Classes |
 |--------|---------|-------------|
@@ -78,7 +78,7 @@
 | `state.py` | SQLite persistence (orders, positions, account) | `StateManager`, `AccountState`, `Position` |
 | `bus.py` | Event bus with pub/sub, history, replay | `EventBus` |
 
-### `src/cryptobot/config.py`
+### `src/kestrel/config.py`
 - Pydantic v2 Settings with YAML + environment variable overrides
 - Nested config: `ExchangeConfig`, `RiskConfig`, `ExecutionConfig`, `BinanceConfig`, `MarketDataConfig`, `MonitoringConfig`, `DatabaseConfig`, `MLConfig`, `BacktestConfig`, `XMRConfig`
 - `Settings.from_yaml_safe()` flattens nested YAML keys
@@ -136,8 +136,8 @@ _STRATEGY_REGISTRY_MAP = {
 
 ### `run_backtest()` API
 ```python
-from cryptobot.backtest.data import load_bars
-from cryptobot.backtest.runner import run_backtest
+from kestrel.backtest.data import load_bars
+from kestrel.backtest.runner import run_backtest
 
 ds = load_bars(source="synthetic", symbol="BTCUSDT", timeframe="1h", n_bars=500)
 result = await run_backtest(
@@ -304,7 +304,7 @@ record_execution_latency(venue="binance", symbol="BTCUSDT", latency=0.045)
 
 ### Logging
 ```python
-from cryptobot.utils.logging import get_logger, configure_logging
+from kestrel.utils.logging import get_logger, configure_logging
 
 configure_logging(level="INFO", json_output=True)
 logger = get_logger(__name__)
@@ -442,25 +442,25 @@ export RISK_MAX_POSITION_USD=50000
 ## 🖥️ CLI Reference
 
 ```bash
-cryptobot --help
+kestrel --help
 
 # Backtest (synthetic/CSV/parquet; logs to stderr with --json)
-python -m cryptobot.cli.main backtest --strategy trend_following --bars 500 --json
+python -m kestrel.cli.main backtest --strategy trend_following --bars 500 --json
 
 # Parallel parameter sweep
-python -m cryptobot.cli.main backtest --algorithms jobs.json --workers 8 --json
+python -m kestrel.cli.main backtest --algorithms jobs.json --workers 8 --json
 
 # Paper dry-run over synthetic bars
-python -m cryptobot.cli.main paper --symbol ETHUSDT --bars 500
+python -m kestrel.cli.main paper --symbol ETHUSDT --bars 500
 
 # Health/metrics server (bot = serve + keepalive loop)
-python -m cryptobot.cli.main bot --host 0.0.0.0 --port 8080
-python -m cryptobot.cli.main serve --host 0.0.0.0 --port 8080
+python -m kestrel.cli.main bot --host 0.0.0.0 --port 8080
+python -m kestrel.cli.main serve --host 0.0.0.0 --port 8080
 
 # Validation / funding monitor / carry backtest
-python -m cryptobot.cli.main validate --bars 200 --json
-python -m cryptobot.cli.main paper-funder --symbols BTCUSDT --hours 6
-python -m cryptobot.cli.main carry --spot spot.csv --perp perp.csv --funding funding.csv
+python -m kestrel.cli.main validate --bars 200 --json
+python -m kestrel.cli.main paper-funder --symbols BTCUSDT --hours 6
+python -m kestrel.cli.main carry --spot spot.csv --perp perp.csv --funding funding.csv
 ```
 
 > Note: there are no `ingest`, `health`, or `config show/validate` subcommands, no `--validate`
@@ -473,7 +473,7 @@ python -m cryptobot.cli.main carry --spot spot.csv --perp perp.csv --funding fun
 [{"strategy": "trend_following", "params": {"fast": 8, "slow": 21}}]  # jobs.json
 
 # Programmatic equivalent:
-#   from cryptobot.backtest.runner import make_strategy
+#   from kestrel.backtest.runner import make_strategy
 #   strat = make_strategy("market_making", gamma=0.5, kappa=1.5)
 ```
 
@@ -487,7 +487,7 @@ export INITIAL_CAPITAL=10000
 export COMMISSION_BPS=5
 export SLIPPAGE_BPS=3
 
-cryptobot backtest
+kestrel backtest
 ```
 
 ### Priority
@@ -510,7 +510,7 @@ cryptobot backtest
 ### Build Commands
 ```bash
 # Test image
-docker build --target test --build-arg REQUIREMENTS=requirements/test.txt -t cryptobot:test .
+docker build --target test --build-arg REQUIREMENTS=requirements/test.txt -t kestrel:test .
 
 # Production
 docker build --target production -t ghcr.io/shobhit727/trade:latest .
@@ -527,9 +527,9 @@ services:
   timescaledb:
     image: timescale/timescaledb:latest-pg15
     environment:
-      POSTGRES_DB: cryptobot
-      POSTGRES_USER: cryptobot
-      POSTGRES_PASSWORD: cryptobot
+      POSTGRES_DB: kestrel
+      POSTGRES_USER: kestrel
+      POSTGRES_PASSWORD: kestrel
     volumes:
       - timescaledb_data:/var/lib/postgresql/data
     ports: ["5432:5432"]
@@ -556,7 +556,7 @@ services:
     image: grafana/promtail
     volumes: ["./logs:/var/log", "./monitoring/promtail/config.yml:/etc/promtail/config.yml"]
 
-  cryptobot:
+  kestrel:
     build:
       context: .
       target: production
@@ -567,7 +567,7 @@ services:
     depends_on: [timescaledb, redis]
     ports: ["8080:8080"]
 
-  cryptobot-paper:
+  kestrel-paper:
     build:
       context: .
       target: production
@@ -576,7 +576,7 @@ services:
     profiles: ["paper"]
     depends_on: [timescaledb, redis]
 
-  cryptobot-backtest:
+  kestrel-backtest:
     build:
       context: .
       target: test
@@ -584,8 +584,8 @@ services:
     profiles: ["backtest"]
 
 profiles:
-  paper: [cryptobot-paper]
-  backtest: [cryptobot-backtest]
+  paper: [kestrel-paper]
+  backtest: [kestrel-backtest]
 
 volumes:
   timescaledb_data:
@@ -600,15 +600,15 @@ docker compose up -d
 docker compose --profile paper up -d
 
 # Backtest
-docker compose --profile backtest run --rm cryptobot-backtest
+docker compose --profile backtest run --rm kestrel-backtest
 
 # Tests
-docker compose --profile test run --rm cryptobot-test
+docker compose --profile test run --rm kestrel-test
 ```
 
 ### Multi-arch Build
 ```bash
-docker buildx create --name cryptobot --use
+docker buildx create --name kestrel --use
 docker buildx build --platform linux/amd64,linux/arm64 --target production --push -t ghcr.io/shobhit727/trade:latest .
 ```
 
@@ -661,7 +661,7 @@ pytest tests/unit/test_core_foundation.py -v
 pytest tests/unit/test_ml_volatility.py -v
 
 # With coverage
-pytest -q --cov=cryptobot --cov-report=term-missing --timeout=60
+pytest -q --cov=kestrel --cov-report=term-missing --timeout=60
 ```
 
 ### Test Structure
@@ -738,7 +738,7 @@ cargo test --workspace
 
 | Problem | Solution |
 |---------|----------|
-| `ModuleNotFoundError: cryptobot` | Run `pip install -e .` |
+| `ModuleNotFoundError: kestrel` | Run `pip install -e .` |
 | `sqlite3` missing | Install `sqlite3` package |
 | `ccxt` not installed | `pip install ccxt` |
 | `prometheus_client` missing | `pip install prometheus-client` |
@@ -770,8 +770,8 @@ cargo test --workspace
 ## 📁 Project Structure
 
 ```
-cryptobot/
-├── src/cryptobot/
+kestrel/
+├── src/kestrel/
 │   ├── backtest/          # Backtesting engine
 │   ├── cli/               # CLI entrypoint
 │   ├── core/              # Events, bus, clock, portfolio, state
@@ -783,7 +783,7 @@ cryptobot/
 │   ├── risk/              # Manager, limits, sizing, kill switch
 │   ├── strategies/        # Base + 6 implementations
 │   └── utils/             # Logging, decorators, types, health server
-├── crates/cryptobot-core/  # Rust workspace (lib.rs stub)
+├── crates/kestrel-core/  # Rust workspace (lib.rs stub)
 ├── deploy/k8s/            # K8s manifests
 ├── docker/                # Docker configs (Prometheus, Grafana, etc.)
 ├── monitoring/            # Grafana dashboards, Prometheus rules
@@ -818,15 +818,15 @@ cryptobot/
 
 | Task | File |
 |------|------|
-| Run backtest | `src/cryptobot/backtest/runner.py` |
-| Add strategy | `src/cryptobot/strategies/` |
-| Add venue | `src/cryptobot/execution/venue/` |
-| Add risk check | `src/cryptobot/risk/manager.py` |
-| Add metric | `src/cryptobot/monitoring/metrics.py` |
-| Add health check | `src/cryptobot/monitoring/health.py` |
-| Add alert | `src/cryptobot/monitoring/alerting.py` |
-| Config schema | `src/cryptobot/config.py` |
-| CLI commands | `src/cryptobot/cli/main.py` |
+| Run backtest | `src/kestrel/backtest/runner.py` |
+| Add strategy | `src/kestrel/strategies/` |
+| Add venue | `src/kestrel/execution/venue/` |
+| Add risk check | `src/kestrel/risk/manager.py` |
+| Add metric | `src/kestrel/monitoring/metrics.py` |
+| Add health check | `src/kestrel/monitoring/health.py` |
+| Add alert | `src/kestrel/monitoring/alerting.py` |
+| Config schema | `src/kestrel/config.py` |
+| CLI commands | `src/kestrel/cli/main.py` |
 
 ---
 
@@ -839,7 +839,7 @@ cd trade
 make install-test
 
 # 2. Run backtest
-python -m cryptobot.cli.main backtest --strategy trend_following --bars 500 --validate --json
+python -m kestrel.cli.main backtest --strategy trend_following --bars 500 --validate --json
 
 # 3. Paper trading
 docker compose --profile paper up -d
@@ -851,4 +851,4 @@ curl http://localhost:8080/metrics
 
 ---
 
-*Generated from Cryptobot codebase analysis. For architectural decisions, see `plan.md`. For operational knowledge, see `PROJECT_MEMORY/`.*
+*Generated from Kestrel codebase analysis. For architectural decisions, see `plan.md`. For operational knowledge, see `PROJECT_MEMORY/`.*

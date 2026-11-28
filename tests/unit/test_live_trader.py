@@ -1,4 +1,4 @@
-"""Tests for the live trading loop (cryptobot.live.trader)."""
+"""Tests for the live trading loop (kestrel.live.trader)."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ from decimal import Decimal
 
 import pytest
 
-from cryptobot.core.events import KlineEvent, OrderSide, OrderStatus
-from cryptobot.live.trader import LiveTrader, LiveTraderConfig
+from kestrel.core.events import KlineEvent, OrderSide, OrderStatus
+from kestrel.live.trader import LiveTrader, LiveTraderConfig
 
 
 def _kline(close: float, open_ms: int, *, closed: bool = True) -> KlineEvent:
@@ -105,7 +105,7 @@ async def test_rejections_are_counted(tmp_path):
 @pytest.mark.asyncio
 async def test_run_starts_ws_stops_cleanly(monkeypatch, tmp_path):
     """run() wires the kline callback through a stubbed WS client and exits on max_bars."""
-    import cryptobot.live.trader as mod
+    import kestrel.live.trader as mod
 
     pushed: list = []
 
