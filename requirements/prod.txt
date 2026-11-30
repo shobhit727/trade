@@ -13,7 +13,7 @@ redis>=5.2
 ccxt>=4.4
 
 # Data
-pandas>=2.2
+pandas>=3.1.1
 numpy>=2.2
 # Database / storage (lazy imports in data/storage.py: asyncpg for TimescaleDB, pyarrow for Parquet)
 asyncpg>=0.31.0
