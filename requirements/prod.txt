@@ -34,7 +34,7 @@ structlog>=24.4
 
 # CLI/Utils
 
-click>=8.1
+click>=8.5.1
 rich>=15.0.0
 orjson>=3.13.0
 
