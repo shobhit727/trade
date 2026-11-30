@@ -41,7 +41,7 @@ orjson>=3.13.0
 requests>=2.34.2
 
 # Security: CVE-2025-47273 (Path Traversal) fixed in setuptools 78.1.1
-setuptools>=78.1.1
+setuptools>=84.2.1
 
 # Security: GHSA-6v7p-g79w-8964 (msgpack OOB read/crash) fixed in 1.2.1
 msgpack>=1.2.3
