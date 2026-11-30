@@ -10,7 +10,7 @@ websockets>=14.0
 redis>=5.2
 
 # Exchange
-ccxt>=4.4
+ccxt>=4.5.94
 
 # Data
 pandas>=2.2
