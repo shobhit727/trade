@@ -6,7 +6,7 @@ python-dotenv>=1.2.4
 
 # Async/Networking
 aiohttp>=3.11
-websockets>=14.0
+websockets>=17.4
 redis>=5.2
 
 # Exchange

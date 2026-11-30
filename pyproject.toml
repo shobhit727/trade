@@ -17,7 +17,7 @@ dependencies = [
     "pandas>=2.2",
     "prometheus-client>=0.21",
     "aiohttp>=3.11",
-    "websockets>=14.0",
+    "websockets>=17.4",
     "redis>=5.2",
 ]
 
