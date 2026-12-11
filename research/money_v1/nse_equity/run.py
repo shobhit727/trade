@@ -12,8 +12,11 @@ OUT = "research/money_v1/nse_equity"
 
 panel, syms, _ = load_universe("data/nse")
 panel.index = panel.index.tz_localize(None) if panel.index.tz is not None else panel.index
-bees = pd.read_csv("data/nse_proxies/niftybees_1d.csv")
-bees.index = pd.to_datetime(bees.ts, unit="ms").dt.normalize(); bees = bees.close[~bees.index.duplicated()]
+def _px(fn):
+    d = pd.read_csv(fn); d.index = pd.to_datetime(d.ts, unit="ms").dt.normalize(); return d.close[~d.index.duplicated()]
+bees = _px("data/nse_proxies/niftybees_1d.csv")
+bees.loc["2019-12-19":"2019-12-20"] *= 10   # vendor bars off by 10x (verified vs ^NSEI); unfixed gives fake -90% DD
+nsei = _px("data/nse_proxies/nsei_1d.csv")
 
 def scores(P):
     R = P.pct_change(fill_method=None)
@@ -101,6 +104,10 @@ if __name__ == "__main__":
     br = bees.reindex(R.index).pct_change(fill_method=None).fillna(0.0)
     bw = pd.DataFrame({"b": 1.0}, index=R.index); bres = backtest(bw, pd.DataFrame({"b": br}), None, COST)
     test["NIFTYBEES_BH"] = summ(bres, *TE)
+    nr = nsei.reindex(R.index).ffill().pct_change(fill_method=None).fillna(0.0)
+    test["NSEI_price_index_BH"] = summ(backtest(bw, pd.DataFrame({"b": nr}), None, COST), *TE)
+    wp = f_pick = make_weights(R, kt[1], kt[2], 20 if kt[1] == "annual" else 0)(S[kt[0]])
+    test["_pick_ever_holds_techm"] = bool((wp["techm"] > 0).any())
     ew = pd.DataFrame(1.0, index=R.index, columns=["x"]); ewr = R.mean(axis=1, skipna=True).to_frame("x")
     test["EW47_dailyrebal_survivor"] = summ(backtest(ew, ewr, None, 0.0), *TE)
     bm_tr = summ(bres, *TR)
@@ -115,5 +122,7 @@ if __name__ == "__main__":
                "runner": runner, "n_train": ntrain,
                "test_all_grid_FYI_not_selected": {"|".join(map(str, k)): summ(r, *TE) for k, r in rows.items()}},
               open(f"{OUT}/results.json", "w"), indent=1, default=str)
-    for k, v in test.items(): print(k, {a: v[a] for a in ("cagr", "cagr_after_tax", "sharpe", "max_dd", "worst_year", "worst_yr", "turnover_per_yr")})
+    for k, v in test.items():
+        if not isinstance(v, dict): print(k, v); continue
+        print(k, {a: v[a] for a in ("cagr", "cagr_after_tax", "sharpe", "max_dd", "worst_year", "worst_yr", "turnover_per_yr")})
     print("null", nul); print("bench train", bm_tr["cagr"], bm_tr["sharpe"])
