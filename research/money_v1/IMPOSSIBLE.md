@@ -1,0 +1,2 @@
+
+**nse_equity / PIT NIFTY membership (2026-12-11):** `data/nse_membership/` is absent and `tools/build_pit_membership.py` needs `tem/datagap/` (vishalvx/nifty-indices-datasets + archive.org snapshots), also absent; raw.githubusercontent paths guessed 404 and the GitHub API is blocked in-session. Rebuild impossible here, so all NSE equity results use today's NIFTY-50 survivors (47 usable) and carry a 1.6-7.2 pp/yr survivorship haircut at minimum.
