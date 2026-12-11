@@ -1,4 +1,4 @@
-# Baseline ledger (consolidated 2026-12-11 from groups 1,3,4,5,6,7,8; group 2 pending)
+# Baseline ledger (consolidated 2026-12-11 from all 8 groups)
 
 Per-group detail: ledger/group{1,3,4,7,8}.md (groups 5,6 were returned as text and summarised here).
 **No prior result is HIGH credibility.** Every NSE agent result used 21.92 bp (true 32.32), a survivor
@@ -8,6 +8,7 @@ universe, and often a pre-fix engine. Benchmarks for the same window disagree by
 | market | result | cred | note |
 |---|---|---|---|
 | NSE | top-20 dist>200dma, annual, +20 buffer, PIT: **+16.9%/yr**, Sharpe 1.04, MaxDD −33.8% | MED | 32.32 bp; no edge vs scrambled null (p=0.386); return = being invested |
+| NSE | PHASE8 top-20 PIT book TEST 2024–26: +7.7%, Sharpe 0.56, MaxDD −21.0% (vs universe p=0.240) | MED | group2 |
 | NSE | composite walk-forward 9.52%, Sharpe 0.32, MaxDD −14.92% | MED | stale costs; −7.6 pp vs EW B&H |
 | NSE | 55 catalog variants post-fix: 0/55 beat B&H 8.26% (TEST 2024–26) | MED | technical single-name gates are dead |
 | NSE | reversal control 10.05% beat production; 20d reversal alone 11.47% | MED | never null-tested; short side never tested |
