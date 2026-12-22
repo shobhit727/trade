@@ -1,0 +1,91 @@
+{
+ "cfg": [
+  7,
+  0,
+  50,
+  "D",
+  "ew",
+  "ls",
+  "dollar"
+ ],
+ "TRAIN": {
+  "start": "2020-06-01",
+  "end": "2023-12-31",
+  "years": 3.59,
+  "cagr": 0.2165,
+  "cagr_after_tax": 0.1256,
+  "sharpe": 0.768,
+  "sortino": 1.233,
+  "max_dd": -0.5127,
+  "calmar": 0.422,
+  "turnover_per_yr": 236.5,
+  "avg_gross": 1.0,
+  "cost_drag_per_yr": 0.2565,
+  "funding_per_yr": 0.0394,
+  "total_return": 1.0196,
+  "worst_month": -0.1295,
+  "avg_net_exposure": -0.0,
+  "beta_btc": -0.051,
+  "beta_ew50": -0.047,
+  "btc_bh_cagr": 0.5191,
+  "ew50_cagr": 0.4704,
+  "top3_pnl_share": 0.096,
+  "top3_names": [
+   "TRBUSDT",
+   "SANDUSDT",
+   "SOLUSDT"
+  ],
+  "cagr_2x_cost": -0.059,
+  "sharpe_2x_cost": -0.027,
+  "per_year": {
+   "2020": 0.9494,
+   "2021": 0.4327,
+   "2022": -0.3112,
+   "2023": 0.0498
+  },
+  "tot_pnl_sum": 1.809
+ },
+ "TEST": {
+  "start": "2024-01-01",
+  "end": "2026-11-30",
+  "years": 2.92,
+  "cagr": -0.2677,
+  "cagr_after_tax": -0.2677,
+  "sharpe": -0.481,
+  "sortino": -0.622,
+  "max_dd": -0.6605,
+  "calmar": -0.405,
+  "turnover_per_yr": 238.47,
+  "avg_gross": 1.0,
+  "cost_drag_per_yr": 0.2588,
+  "funding_per_yr": 0.0203,
+  "total_return": -0.597,
+  "worst_month": -0.2717,
+  "avg_net_exposure": 0.0,
+  "beta_btc": -0.121,
+  "beta_ew50": -0.082,
+  "btc_bh_cagr": 0.1245,
+  "ew50_cagr": -0.4248,
+  "top3_pnl_share": 0.1,
+  "top3_names": [
+   "RIVERUSDT",
+   "AKEUSDT",
+   "MYXUSDT"
+  ],
+  "cagr_2x_cost": -0.4348,
+  "sharpe_2x_cost": -1.062,
+  "per_year": {
+   "2024": -0.2542,
+   "2025": -0.3531,
+   "2026": -0.1648
+  },
+  "tot_pnl_sum": 0.133
+ },
+ "null_TEST": {
+  "real": -0.481,
+  "null_mean": -2.342265,
+  "null_p95": -1.3372000000000004,
+  "p": 0.004975124378109453,
+  "n": 200
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "reversal": {
+  "config": {
+   "name": "rev lb7 H5 U100 raw all",
+   "n": 17,
+   "sharpe": -1.231,
+   "cagr": -0.2685,
+   "dd": -0.6853,
+   "gross_ann": -0.171,
+   "turn": 105.0,
+   "be_bps": -16.28,
+   "kind": "rev",
+   "lb": 7,
+   "H": 5,
+   "U": 100,
+   "mode": "raw",
+   "vol": "all"
+  },
+  "train": {
+   "name": "reversal_TRAIN",
+   "start": "2020-06-01",
+   "end": "2023-12-31",
+   "years": 3.59,
+   "cagr": -0.2685,
+   "cagr_after_tax": -0.2685,
+   "sharpe": -1.231,
+   "sortino": -1.541,
+   "max_dd": -0.6853,
+   "calmar": -0.392,
+   "turnover_per_yr": 105.04,
+   "avg_gross": 0.915,
+   "cost_drag_per_yr": 0.1146,
+   "funding_per_yr": -0.0288,
+   "total_return": -0.6742,
+   "cagr_2x_cost": -0.3478,
+   "sharpe_2x": -1.726,
+   "gross_ann_nocost": -0.171,
+   "breakeven_bps_per_side": -16.28,
+   "avg_net_exposure": 0.0042,
+   "beta_btc": 0.041,
+   "beta_ew50": 0.043,
+   "worst_month": -0.1665,
+   "per_year": {
+    "2020": -0.464,
+    "2021": -0.312,
+    "2022": -0.057,
+    "2023": -0.064
+   },
+   "top3_names": [
+    [
+     "VETUSDT",
+     -0.12
+    ],
+    [
+     "THETAUSDT",
+     -0.112
+    ],
+    [
+     "AXSUSDT",
+     -0.097
+    ]
+   ],
+   "total_pnl_sum": -0.51,
+   "worst_day": "2022-06-07",
+   "worst_day_ret": -0.089,
+   "worst_day_movers": [
+    [
+     "UNFIUSDT",
+     -0.015,
+     4.5
+    ],
+    [
+     "BELUSDT",
+     -0.015,
+     0.714
+    ],
+    [
+     "RSRUSDT",
+     -0.015,
+     0.369
+    ]
+   ],
+   "names_traded": 206,
+   "min_med_qv_musd": 38.7
+  },
+  "test": {
+   "name": "reversal_TEST",
+   "start": "2024-01-01",
+   "end": "2026-11-30",
+   "years": 2.92,
+   "cagr": -0.3169,
+   "cagr_after_tax": -0.3169,
+   "sharpe": -1.351,
+   "sortino": -2.175,
+   "max_dd": -0.7693,
+   "calmar": -0.412,
+   "turnover_per_yr": 102.53,
+   "avg_gross": 0.91,
+   "cost_drag_per_yr": 0.112,
+   "funding_per_yr": -0.013,
+   "total_return": -0.6712,
+   "cagr_2x_cost": -0.3894,
+   "sharpe_2x": -1.787,
+   "gross_ann_nocost": -0.236,
+   "breakeven_bps_per_side": -23.02,
+   "avg_net_exposure": -0.0001,
+   "beta_btc": 0.063,
+   "beta_ew50": 0.066,
+   "worst_month": -0.1412,
+   "per_year": {
+    "2024": -0.241,
+    "2025": -0.449,
+    "2026": -0.213
+   },
+   "top3_names": [
+    [
+     "BEATUSDT",
+     -0.124
+    ],
+    [
+     "LABUSDT",
+     -0.095
+    ],
+    [
+     "EVAAUSDT",
+     0.093
+    ]
+   ],
+   "total_pnl_sum": -0.651,
+   "worst_day": "2024-03-04",
+   "worst_day_ret": -0.0557,
+   "worst_day_movers": [
+    [
+     "1000SHIBUSDT",
+     -0.025,
+     0.593
+    ],
+    [
+     "1000BONKUSDT",
+     -0.025,
+     0.386
+    ],
+    [
+     "1000RATSUSDT",
+     -0.02,
+     0.424
+    ]
+   ],
+   "names_traded": 535,
+   "min_med_qv_musd": 29.8,
+   "null": {
+    "real": -1.351,
+    "null_mean": -1.5699450000000001,
+    "null_p95": -0.6338000000000008,
+    "p": 0.39303482587064675,
+    "n": 200
+   }
+  }
+ },
+ "lottery": {
+  "config": {
+   "name": "lottery MAX30 U50 H21",
+   "n": 23,
+   "sharpe": 0.065,
+   "cagr": -0.0208,
+   "dd": -0.3964,
+   "gross_ann": 0.051,
+   "turn": 30.6,
+   "be_bps": 16.66,
+   "kind": "lot",
+   "U": 50,
+   "H": 21
+  },
+  "train": {
+   "name": "lottery_TRAIN",
+   "start": "2020-06-01",
+   "end": "2023-12-31",
+   "years": 3.59,
+   "cagr": -0.0208,
+   "cagr_after_tax": -0.052,
+   "sharpe": 0.065,
+   "sortino": 0.076,
+   "max_dd": -0.3964,
+   "calmar": -0.053,
+   "turnover_per_yr": 30.58,
+   "avg_gross": 0.96,
+   "cost_drag_per_yr": 0.0331,
+   "funding_per_yr": -0.0314,
+   "total_return": -0.0727,
+   "cagr_2x_cost": -0.0527,
+   "sharpe_2x": -0.055,
+   "gross_ann_nocost": 0.0509,
+   "breakeven_bps_per_side": 16.66,
+   "avg_net_exposure": 0.0065,
+   "beta_btc": -0.084,
+   "beta_ew50": -0.113,
+   "worst_month": -0.227,
+   "per_year": {
+    "2020": 0.108,
+    "2021": -0.334,
+    "2022": 0.355,
+    "2023": -0.073
+   },
+   "top3_names": [
+    [
+     "DOGEUSDT",
+     -0.187
+    ],
+    [
+     "XRPUSDT",
+     0.158
+    ],
+    [
+     "BNBUSDT",
+     0.137
+    ]
+   ],
+   "total_pnl_sum": 0.295,
+   "worst_day": "2021-01-28",
+   "worst_day_ret": -0.2077,
+   "worst_day_movers": [
+    [
+     "DOGEUSDT",
+     -0.05,
+     3.898
+    ],
+    [
+     "XLMUSDT",
+     -0.05,
+     0.236
+    ],
+    [
+     "CRVUSDT",
+     -0.031,
+     0.15
+    ]
+   ],
+   "names_traded": 170,
+   "min_med_qv_musd": 64.5
+  },
+  "test": {
+   "name": "lottery_TEST",
+   "start": "2024-01-01",
+   "end": "2026-11-30",
+   "years": 2.92,
+   "cagr": -0.0711,
+   "cagr_after_tax": -0.0789,
+   "sharpe": -0.027,
+   "sortino": -0.029,
+   "max_dd": -0.4919,
+   "calmar": -0.145,
+   "turnover_per_yr": 30.98,
+   "avg_gross": 0.981,
+   "cost_drag_per_yr": 0.0336,
+   "funding_per_yr": -0.1777,
+   "total_return": -0.1936,
+   "cagr_2x_cost": -0.1018,
+   "sharpe_2x": -0.121,
+   "gross_ann_nocost": 0.0241,
+   "breakeven_bps_per_side": 7.78,
+   "avg_net_exposure": 0.0009,
+   "beta_btc": -0.174,
+   "beta_ew50": -0.237,
+   "worst_month": -0.2683,
+   "per_year": {
+    "2024": 0.016,
+    "2025": 0.067,
+    "2026": -0.256
+   },
+   "top3_names": [
+    [
+     "SIRENUSDT",
+     -0.285
+    ],
+    [
+     "MYXUSDT",
+     -0.189
+    ],
+    [
+     "FARTCOINUSDT",
+     -0.116
+    ]
+   ],
+   "total_pnl_sum": 0.589,
+   "worst_day": "2026-04-04",
+   "worst_day_ret": -0.1691,
+   "worst_day_movers": [
+    [
+     "SIRENUSDT",
+     -0.05,
+     2.686
+    ],
+    [
+     "PIPPINUSDT",
+     -0.024,
+     0.449
+    ],
+    [
+     "KITEUSDT",
+     -0.031,
+     0.194
+    ]
+   ],
+   "names_traded": 290,
+   "min_med_qv_musd": 68.0,
+   "null": {
+    "real": -0.027,
+    "null_mean": -0.7212149999999999,
+    "null_p95": 0.24805,
+    "p": 0.12437810945273632,
+    "n": 200
+   }
+  }
+ },
+ "btc_hold_test_cagr": 0.1245
+}
