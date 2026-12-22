@@ -10,17 +10,30 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 P = 244; TAX = 0.20
 TR = ("2010-01-01", "2018-12-31"); TE = ("2019-01-01", None)
 ETF_COST = 3.2 + 5.0
-FUT_COST = 4.0 + 5.0 + 2.5   # brokerage/exch 4 + 5 slip + STT 5bp sell-only (avg 2.5/side)
+FUT_COST = 4.0 + 2.5   # 4bp/side + STT 0.05% on sells only (=2.5bp avg per side); spec-given
 
 def load(path):
     d = pd.read_csv(path)
     if "ts" in d: d.index = pd.to_datetime(d.ts, unit="ms").dt.normalize()
     else: d.index = pd.to_datetime(d.date).dt.normalize()
-    c = d.iloc[:, :].rename(columns=str.lower)["close"]
-    c = c[~c.index.duplicated()]; return c[c > 0]
+    c = d.rename(columns=str.lower)["close"]; c.name = os.path.basename(path)
+    c = c[~c.index.duplicated()]; c = c[c > 0]
+    return repair(c)
+FIXES = []
+def repair(c):
+    """Known corrupt prints: bars at 1/10 or 1/100 of true for a few days (e.g. 2019-12-19/20).
+    Detect a >=50% one-day drop that reverses within 5 bars; rescale the run by the power of 10."""
+    c = c.copy(); r = c.pct_change(); v = c.values.copy()
+    for j in np.where(r.values <= -0.5)[0]:
+        for e in range(j + 1, min(j + 6, len(c))):
+            ratio = v[e] / v[j - 1]
+            if 0.7 < ratio < 1.4 and v[j - 1] / v[j] > 5:
+                k = 10 ** round(np.log10(v[j - 1] / v[j]))
+                v[j:e] = v[j:e] * k; FIXES.append((c.name, str(c.index[j].date()), str(c.index[e - 1].date()), k)); break
+    return pd.Series(v, index=c.index, name=c.name)
 px = {}
 for n in ["niftybees","goldbees","liquidbees"]: px[n] = load(f"{ROOT}/data/nse_proxies/{n}_1d.csv")
-for n in ["bankbees","juniorbees","mon100","mafang","silverbees","itbees","cpseetf","psubnkbees"]:
+for n in ["bankbees","juniorbees","mon100","silverbees","itbees","cpseetf","psubnkbees"]:
     px[n] = load(f"{HERE}/data/{n}_1d.csv")
 idx_nifty = load(f"{ROOT}/data/nse_proxies/nsei_1d.csv")
 P_ = pd.DataFrame(px).sort_index()
@@ -28,9 +41,9 @@ P_ = P_[P_.index >= "2009-01-02"]
 cal = P_["niftybees"].dropna().index
 P_ = P_.reindex(cal)
 R = P_.pct_change(fill_method=None)
-R = R.where(R.abs() < 0.5)  # drop corrupt prints (check below)
+R = R.where(R.abs() < 0.3)  # post-repair sanity: any >30% move is dropped & counted below
 first = {c: str(P_[c].first_valid_index().date()) for c in P_}
-big = {c: int((P_[c].pct_change(fill_method=None).abs() >= 0.5).sum()) for c in P_}
+big = {c: int((P_[c].pct_change(fill_method=None).abs() >= 0.3).sum()) for c in P_}
 liq = R["liquidbees"].fillna(0)
 assets = [c for c in P_ if c != "liquidbees"]
 cost = pd.Series({c: ETF_COST for c in P_.columns})
@@ -112,10 +125,10 @@ def bh():
     W = pd.DataFrame(np.nan, index=cal, columns=P_.columns); W.iloc[0] = 0.0; W.iloc[0, W.columns.get_loc("niftybees")] = 1.0; return W
 def b6040():
     W = pd.DataFrame(np.nan, index=cal, columns=P_.columns)
-    for t in [cal[0], *YE]: W.loc[t] = 0.0; W.loc[t, "niftybees"] = .6; W.loc[t, "goldbees"] = .4
+    for t in [cal[0], *YE]: W.loc[t] = 0.0; W.loc[t, "niftybees"] = .5; W.loc[t, "goldbees"] = .5
     return W
 res_bh = backtest(bh(), R.fillna(0), None, cost); res_64 = backtest(b6040(), R.fillna(0), None, cost)
-rec("BH_niftybees", res_bh, *TR, "TRAIN"); rec("6040_nifty_gold", res_64, *TR, "TRAIN")
+rec("BH_niftybees", res_bh, *TR, "TRAIN"); rec("5050_nifty_gold", res_64, *TR, "TRAIN")
 
 # ---------- TEST (frozen; each run once) ----------
 test_names = []
@@ -126,7 +139,7 @@ for L in [1, 1.5, 2]:
     rec(f"trend200_L{L}", backtest(trend_w(trend_sig(200), L), R2, None, cost2), *TE, "TEST")
     rec(f"always_L{L}", backtest(trend_w(pd.Series(1.0, index=cal), L), R2, None, cost2), *TE, "TEST")
 rec("BH_niftybees", res_bh, *TE, "TEST", {"cagr_ltcg125_terminal": round(ltcg_cagr(res_bh, *TE), 4)})
-rec("6040_nifty_gold", res_64, *TE, "TEST", {"cagr_ltcg125_terminal": round(ltcg_cagr(res_64, *TE), 4)})
+rec("5050_nifty_gold", res_64, *TE, "TEST", {"cagr_ltcg125_terminal": round(ltcg_cagr(res_64, *TE), 4)})
 # yearly table for key strategies
 yr = {}
 for nm, res in [("BH", res_bh), ("6040", res_64), ("trend200_L1", backtest(trend_w(trend_sig(200), 1), R2, None, cost2)),
@@ -140,15 +153,9 @@ for u in UNIV:
     nm = best[u]; lb = int(nm.split("lb")[1].split("_")[0]); k = int(nm.split("_k")[1])
     _, sc, cb, f = rot[(u, lb, k)]
     nulls[nm] = null_test(sc, f, R.fillna(0), None, cost, TE[0], None, n=200, periods=P)
-    # rank-only null: abs filter (own return>cash) kept fixed, only ranking scrambled
-    mask = sc.gt(cb, axis=0)
-    def f2(score, mask=mask, f=f, cb=cb):
-        s = score.where(mask)  # scrambled ranks then masked -> approximates keeping filter on asset identity
-        return f(s)
-    nulls[nm + "_rankonly"] = null_test(sc.where(mask).where(mask), f2, R.fillna(0), None, cost, TE[0], None, n=200, periods=P)
-out = dict(first_date=first, corrupt_prints=big, best_train=best, nulls=nulls, rows=rows, yearly=yr)
+out = dict(repairs=FIXES, first_date=first, corrupt_prints=big, best_train=best, nulls=nulls, rows=rows, yearly=yr)
 json.dump(out, open(f"{HERE}/results.json", "w"), indent=1, default=str)
 df = pd.DataFrame(rows)
 pd.set_option("display.width", 250); pd.set_option("display.max_columns", 30); pd.set_option("display.max_rows", 200)
 print(df[["name","window","cagr","cagr_at","sharpe","maxdd","worst_year","turn","gross","cost_yr"]].to_string())
-print(json.dumps(nulls, indent=1)); print(first); print(big); print(best)
+print(FIXES); print(json.dumps(nulls, indent=1)); print(first); print(big); print(best)
