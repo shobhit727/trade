@@ -9,3 +9,11 @@
 - Rotation lb6 top-2 over core 5 ETFs: TEST 18.9%/Sh 1.22/DD -19%, null p=0.14 (not significant). Suits: dispersion regimes where gold/midcap/bank diverge from NIFTY.
 - NIFTY 200dma trend 1x/1.5x/2x with futures (else LIQUIDBEES): TEST 8.6/11.3/13.7%, below BH 12.6% on 1x; TRAIN 3.6%. Suits: prolonged bear/crash markets (2008, 2020, 2022-style) where DD -18% vs -36% matters; loses in choppy bull.
 - Always-on 2x NIFTY futures: TEST 19.8% but DD -61%; suits only a persistent bull with margin tolerance.
+
+## Crypto (C1-C4, final): 2024-2026 is now used up for all of these; only new data can confirm them
+- C1 weekly 30d momentum, top 50: TRAIN Sharpe 0.82, never tested. Might suit strong bull markets.
+- C2A hedged carry: made 21.8% in 2021. Re-activate when many coins pay >20% annualised funding.
+- C2B cross-sectional carry: suits calm markets, destroyed by short squeezes.
+- C3 Donchian ensemble: suits long bull trends.
+- C4 continuation (reversal flipped) and anti-lottery shorts: small, tail risk from squeezes.
+- MA rule BTC/ETH: suits 2020-21 style trends; see RESULT.md.

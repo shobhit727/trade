@@ -27,7 +27,7 @@ deployed by any agent. This is research + paper only.
 - Funding: real historical rates.
 - Indian tax overlay (report both pre- and post-tax): crypto gains taxed 30% (+4% cess
   = 31.2%) on each calendar year's positive P&L, **losses do not offset** — apply per
-  year at the strategy level as a conservative proxy. 1% TDS on sells is a cash-flow
+  year at the strategy level as a proxy (understates spot tax; see RESULT.md). 1% TDS on sells is a cash-flow
   drag only; note it, don't model it.
 
 ## Required evidence for any claim

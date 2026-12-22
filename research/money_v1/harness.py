@@ -11,7 +11,7 @@ Conventions (tested in test_harness.py):
   A full rotation (sell 100%, buy 100%) trades 2.0 notional = one round trip.
   Trades are measured against DRIFTED weights, so holding still costs nothing.
 - Tax: India crypto 115BBH proxy — 31.2% of each calendar year's positive P&L,
-  losses not offset (conservative). Equity tax variant available via `tax_rate`.
+  losses not offset across years (NOT conservative for spot: see RESULT.md). Equity tax variant available via `tax_rate`.
 """
 from __future__ import annotations
 
