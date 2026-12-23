@@ -1,0 +1,10 @@
+# money_v3: failed or blocked
+**Failed**
+- Per-instrument tuning of every repo strategy: NSE -3.3%/yr vs +9.4% buy-and-hold; crypto -5.5%/yr. Training rank barely predicts the next window (0.17 NSE, 0.04 crypto).
+- Optimisers (NSGA-II, DE, TPE) on the index strangle: below the untuned rule on unseen years.
+- Picking the best of 16.8M strategy subsets: Sharpe 1.40 vs 1.60 for a random subset. Return-seeking sizing: drawdown -111%.
+- Stock options: implied-minus-realised long-short, dispersion, covered calls, buying cheap options, earnings proxy (t 1.0).
+
+**Blocked**
+- MCX commodity options: mcxindia.com refuses automated access, and we don't work around refusals. Needs a broker login that provides the data.
+- Historical option bid/ask: not in any free source found. Only live paper trading with broker quotes can settle fills.

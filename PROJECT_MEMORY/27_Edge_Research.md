@@ -312,3 +312,8 @@ success bar (beat buy&hold risk-adjusted, MDD < 15% target still unmet —
 portfolio-level 22.6%). Aggressive remains available behind `--profile
 aggressive` but is not recommended until short-side edge is demonstrated in
 its own right (e.g., regime-gated shorts), not just leverage on trend flips.
+
+## Update 2026-12-23: money search (NSE, BSE, crypto)
+
+Later work lives in `research/money_v1` to `money_v3`; index in `research/README.md`, current status in `research/money_v3/RESULT.md`.
+Tuning every catalogue strategy per instrument found no edge. Selling index and stock options is the only near-pass, limited by overnight crash risk, and conflicts with `GOAL.md` section 3.

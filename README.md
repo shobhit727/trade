@@ -88,6 +88,8 @@ docker compose -f docker-compose.nse.yml run --rm nsealgo paper --duration 1w
 
 ## Important references
 
+- `research/README.md`: index of the after-tax strategy search (money_v1 to money_v3) and its current best result
+
 | File | Purpose |
 |------|---------|
 | `GOAL.md` | Binding mission, risk limits, and no-go gates |
