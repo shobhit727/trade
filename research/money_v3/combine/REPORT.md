@@ -19,3 +19,14 @@ Reproduce: `PYTHONPATH=. python3 research/money_v3/combine/{run,alloc}.py`. 28 d
 - Fractional lots. The 15% book needs about Rs 5L notional per index leg; see lot sizes in the final report. Whole lots are lumpier.
 - The stock strangle is booked at monthly exit, so its drawdown inside the month is invisible.
 - Pledged-collateral haircuts, and 13-15% blended tax on ETF/liquid gains, are approximations. Liquid fund assumed at 6%.
+
+**3. Whole lots (`wholelots.py`), 15% NIFTY / 15% gold / 70% liquid underneath, 2021 to Nov 2026.** Net Rs lakh/yr: 31.2% F&O tax / no other income.
+| options sold | net | crash loss incl. ETFs | margin |
+|---|---|---|---|
+| none | 1.53 / 1.56 | 2% | 0% |
+| index plan only (1 NIFTY + 1 SENSEX lot) | 1.97 / 2.21 | 12.7% | 13% |
+| index plan + 1 stock | 2.13 / 2.43 | 14.6% | 20% |
+| 6 stocks, no index | 2.44 / 2.88 | 13.9% | 40% |
+| index plan + 7 stocks (breaks the 15% rule) | 3.03 / 3.75 | 26.6% | 60% |
+Under the crash limit, stock strangles earn more per unit of crash risk than the index strangle. Stock legs alone made about Rs 0.34L/yr in 2016-20.
+Crash loss for stocks uses the worst historical book, all names falling 10% together; a single name can gap far more (SBI +33%, 2017).
