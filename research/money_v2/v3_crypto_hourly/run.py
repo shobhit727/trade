@@ -215,8 +215,10 @@ def stats(m: M, t: pd.DataFrame, win: str, mode: str = "taker") -> dict:
     eq = (1 + daily).cumprod()
     fy = daily.groupby((daily.index - pd.DateOffset(months=3)).year).sum()
     n = t.g.nunique()
-    per = pd.Series(gross * t.w.to_numpy()).groupby(t.g.to_numpy()).sum() / t.w.groupby(t.g).first().to_numpy()
-    legs = t.groupby("g").size().mean() if n else 1
+    # per event: P&L over the primary-side notional; a hedged pair has two legs, a basket many on one side
+    primary = t.w.where(t.side == t.groupby("g").side.transform("first"), 0.0).groupby(t.g).sum()
+    per = pd.Series(gross * t.w.to_numpy()).groupby(t.g.to_numpy()).sum() / primary
+    legs = (t.w.groupby(t.g).sum() / primary).mean() if n else 1
     g_bps = per.mean() * 1e4 if n else 0.0
     return {
         "rs_yr": daily.sum() * CAP / yrs, "cagr": max(eq.iloc[-1], 0) ** (1 / yrs) - 1,
@@ -417,8 +419,7 @@ def main():
     m = M()
     ncfg = sum(len(v) for v in CONFIGS.values())
     assert ncfg <= 40, ncfg
-    _ = load  # daily loader is reused only for the cross-check below
-    d = load()
+    d = load()  # cross-check the hourly panel against the shared daily loader
     assert abs(np.nanmedian(d.close["BTCUSDT"].loc["2023"]) / np.nanmedian(m.C[hours(pd.Timestamp("2023-01-01")):
                hours(pd.Timestamp("2024-01-01")), m.btc]) - 1) < 0.02
     print("configs", ncfg, "symbols", len(m.syms), "tradfi excluded", int(m.tradfi.sum()))
@@ -455,6 +456,12 @@ def main():
         daily.to_csv(CACHE / f"daily_{fam[0]}.csv")
         if fam[0] == "A":
             report_a(m, t)
+            robustness_a(m, raw, slots, stop, args)
+        if fam[0] == "E":
+            gr, p0, idx, h, _ = pnl(m, t)
+            jj = t.j.to_numpy()[idx]
+            fnd = np.where(h > t.e.to_numpy()[idx], m.F[h, jj] * m.P[h, jj], 0.0) * t.side.to_numpy()[idx] / p0[idx]
+            print(f"E split per trade: total {gr.mean() * 1e4:.1f} bp, of which funding {-fnd.sum() / len(t) * 1e4:.1f} bp")
     pd.DataFrame(out).to_csv(CACHE / "test.csv", index=False)
     print("\n--- family A, all frozen-config listings by year (both windows) ---")
     _, fn, args, raw, slots, stop, _ = frozen["A new listings"]
@@ -478,6 +485,33 @@ def report_a(m: M, t: pd.DataFrame):
     print(f"worst squeeze while held: {m.syms[sh.j.iloc[k]]} +{adverse[k]:.0%} entry {TIMES[sh.e.iloc[k]]}; "
           f"worst pair loss Rs {pair.min():,.0f} ({m.syms[sh.j.loc[pair.idxmin()]]}); stopped {sh.stopped.mean():.0%}; "
           f"mean funding paid by shorts {-funding_bps(m, sh):.0f} bp/trade")
+
+
+def robustness_a(m: M, raw, slots, stop, args):
+    """Post-freeze sensitivities on the TEST run of family A (information only, nothing is re-selected)."""
+    a, b = (hours(x) for x in WIN["TEST"])
+    t = prepare(m, raw, slots, stop, "TEST")
+    elig = clip(m, raw, "TEST").g.nunique()
+    print(f"A: listings taken {t.g.nunique()} of {elig} eligible (20-slot gross cap)")
+    for side, name in ((-1, "short alt legs"), (1, "long hedge legs")):
+        d = evaluate(m, t[t.side == side], "TEST")[0]
+        print(f"A: {name} Rs/yr {d.sum() * CAP / len(d) * 365.25:,.0f}")
+    rs = [stats(m, stops(m, cap(clip(m, raw, "TEST"), slots, seed), stop).reset_index(drop=True), "TEST")["rs_yr"]
+          for seed in range(1, 8)]
+    print(f"A: slot-order seeds Rs/yr {min(rs):,.0f} .. {max(rs):,.0f}")
+    bad = t.copy()
+    m_ = bad.stopped & (bad.side == -1)
+    bad.loc[m_, "px"] = m.H[bad.loc[m_, "x"].to_numpy(), bad.loc[m_, "j"].to_numpy()].astype(float)
+    s = stats(m, bad, "TEST")
+    print(f"A: stops filled at the bar HIGH Rs/yr {s['rs_yr']:,.0f} mdd {s['mdd']:.0%}")
+    flags = m.tradfi.copy()
+    m.tradfi = np.zeros_like(flags)
+    r2, sl2, st2 = fam_a(m, *args)
+    s = stats(m, prepare(m, r2, sl2, st2, "TEST"), "TEST")
+    m.tradfi = flags
+    print(f"A: without TradFi exclusion Rs/yr {s['rs_yr']:,.0f} t {s['t']:.2f}")
+    s = stats(m, prepare(m, raw, slots, None, "TEST"), "TEST")
+    print(f"A: no stop Rs/yr {s['rs_yr']:,.0f} mdd {s['mdd']:.0%} worst day {s['worst_day']:.1%}")
 
 
 def funding_bps(m: M, sh: pd.DataFrame) -> float:

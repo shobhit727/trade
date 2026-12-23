@@ -73,6 +73,8 @@ def pick_legs(M, t0, E, cfg):
             legs.append((k, cp, -side))
     return legs
 
+def w_pair(k, k2, cp): return k2 > k if cp == "CE" else k2 < k
+
 def trade(M, cfg, t0, E, t1, settle):
     """Enter at close (or open) of day t0, exit at close of t1 or settle at intrinsic. Returns None if not tradable."""
     if t0 < 2 or t1 >= len(M.days): return None
@@ -87,7 +89,7 @@ def trade(M, cfg, t0, E, t1, settle):
     if cfg["size"] == "defined":
         width = max(abs(a[0] - b[0]) for a in legs for b in legs if a[1] == b[1])
         ml = width - credit
-        if ml <= .001 * S: return None
+        if ml < .25 * width: return None          # credit >75% of width = stale, non-synchronous closes
         n = min(.10 * C / (ml * M.lot), .60 * C / ((ml + .02 * S) * M.lot))
     elif cfg["size"] == "naked": n = 2 * C / (S * M.lot)
     elif cfg["size"] == "long": n = .02 * C / (-credit * M.lot)
@@ -96,20 +98,29 @@ def trade(M, cfg, t0, E, t1, settle):
     if n <= 0: return None
     qty = n * M.lot; sm = 2.0 if at_open else 1.0
     cost = collections.defaultdict(float); gross = collections.defaultdict(float)
-    for (k, cp, sg), p in zip(legs, px):
-        cost[t0] += costs.option(p, qty, "S" if sg < 0 else "B", sm)
-        prev = p
-        for t in range(t0 if at_open else t0 + 1, t1 + 1):
-            row = M.ch.get((t, E), {}).get((k, cp))
-            intr = intrinsic(M.S[t], k, cp)
+    first = t0 if at_open else t0 + 1
+    prev = list(px)
+    for t in range(first, t1 + 1):
+        marks = []
+        for i, (k, cp, sg) in enumerate(legs):
+            row = M.ch.get((t, E), {}).get((k, cp)); intr = intrinsic(M.S[t], k, cp)
             if t == t1 and settle: m = intr
-            elif row: m = row[1]
-            else: m = max(prev, intr) if sg < 0 else intr       # untraded: adverse mark
-            gross[t] += sg * (m - prev) * qty; prev = m
+            elif row: m = max(row[1], intr)
+            else: m = max(prev[i], intr) if sg < 0 else intr       # untraded: adverse mark
+            marks.append(m)
+        for i, (k, cp, sg) in enumerate(legs):                    # no-arbitrage: 0 <= short - wing <= width
+            for j, (k2, cp2, sg2) in enumerate(legs):
+                if cp == cp2 and sg < 0 < sg2 and w_pair(k, k2, cp):
+                    marks[j] = min(max(marks[j], marks[i] - abs(k2 - k)), marks[i])
+        for i, (k, cp, sg) in enumerate(legs):
+            gross[t] += sg * (marks[i] - prev[i]) * qty
+        prev = marks
+    for (k, cp, sg), p, m in zip(legs, px, prev):
+        cost[t0] += costs.option(p, qty, "S" if sg < 0 else "B", sm)
         if settle:
-            if sg > 0: cost[t1] += .0015 * prev * qty                     # STT on exercised long
+            if sg > 0: cost[t1] += .0015 * m * qty                     # STT on exercised long
         else:
-            cost[t1] += costs.option(max(prev, .05), qty, "B" if sg < 0 else "S", sm)
+            cost[t1] += costs.option(max(m, .05), qty, "B" if sg < 0 else "S", sm)
     entry_S = M.S[t0 - 1] if at_open else M.S[t0]
     gap = {g: sum(sg * (intrinsic(entry_S * (1 + g), k, cp) - p) for (k, cp, sg), p in zip(legs, px)) * qty
            for g in (-.10, .07)}
