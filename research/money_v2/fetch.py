@@ -1,4 +1,4 @@
-"""Resumable downloader. python3 research/money_v2/fetch.py {cm|fo|idx|upidx|c1h} START_YEAR END_YEAR [workers]
+"""Resumable downloader. python3 research/money_v2/fetch.py {cm|fo|so|idx|upidx|c1h} START_YEAR END_YEAR [workers]
 One parquet per year (or per symbol for c1h). Days that failed for a reason other than 404 go to *_failed.txt."""
 import io, sys, time, zipfile, datetime as dt
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -47,15 +47,20 @@ def day(a):
             if d >= UD:
                 x["INSTRUMENT"] = x.FinInstrmTp.map(dict(IDO="OPTIDX", IDF="FUTIDX", STF="FUTSTK", STO="OPTSTK"))
                 x = x.rename(columns=dict(TckrSymb="SYMBOL", XpryDt="EXPIRY_DT", StrkPric="STRIKE_PR", OptnTp="OPTION_TYP", OpnPric="OPEN", HghPric="HIGH", LwPric="LOW", ClsPric="CLOSE", SttlmPric="SETTLE_PR", OpnIntrst="OPEN_INT", NewBrdLotQty="LOT"))
-                x["CONTRACTS"] = x.TtlTradgVol / x.LOT.where(x.LOT > 0) if x.TtlTradgVol.max() > 0 else 0
-            else: x["LOT"] = None
+                x["CONTRACTS"] = x.TtlTradgVol                        # already in contracts
+            else:
+                x["LOT"] = None
+                if kind == "so":                      # old files lack the lot; notional turnover / contracts / (strike + premium)
+                    x["LOT"] = (x.VAL_INLAKH * 1e5 / x.CONTRACTS.where(x.CONTRACTS > 0) / (x.STRIKE_PR + x.CLOSE)).round()
             x = x.rename(columns={"OPTIONTYPE": "OPTION_TYP"})
             x["SYMBOL"] = x.SYMBOL.astype(str).str.strip()
-            x = x[x.INSTRUMENT.isin(["FUTIDX", "FUTSTK"]) | (x.INSTRUMENT.eq("OPTIDX") & x.SYMBOL.isin(IDX) & (x.CONTRACTS > 0))]
+            if kind == "so": x = x[x.INSTRUMENT.eq("OPTSTK") & (x.CONTRACTS > 0)]
+            else: x = x[x.INSTRUMENT.isin(["FUTIDX", "FUTSTK"]) | (x.INSTRUMENT.eq("OPTIDX") & x.SYMBOL.isin(IDX) & (x.CONTRACTS > 0))]
             x = x[["INSTRUMENT", "SYMBOL", "EXPIRY_DT", "STRIKE_PR", "OPTION_TYP", "OPEN", "HIGH", "LOW", "CLOSE", "SETTLE_PR", "CONTRACTS", "OPEN_INT", "LOT"]]
             x.columns = ["inst", "symbol", "expiry", "strike", "type", "open", "high", "low", "close", "settle", "contracts", "oi", "lot"]
             x["expiry"] = pd.to_datetime(x.expiry, format="mixed"); x["lot"] = pd.to_numeric(x.lot)
             x["type"] = x.type.fillna("XX").astype(str).str.strip().str[:2]
+            if kind == "so": x = x[(x.expiry - pd.Timestamp(d)).dt.days <= 40]
         x.insert(0, "date", pd.Timestamp(d)); return d, x
     except Exception as e: return d, repr(e)[:120]
 
