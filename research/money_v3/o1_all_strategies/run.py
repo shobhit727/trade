@@ -91,6 +91,8 @@ def build(market):
             ref = D.close["ETHUSDT" if sym == "BTCUSDT" else "BTCUSDT"].reindex(d.index).ffill().bfill()
             I.m = ref.values.astype("float64").copy()
             r = np.r_[0.0, I.c[1:] / I.c[:-1] - 1]
+            gap = np.r_[False, np.diff(d.index.values) > np.timedelta64(3, 'D')]; r[gap] = 0      # relisted ticker: no return across the hole
+            G.setdefault('gaps', []).extend([sym] * int(gap.sum()))
             I.x = r - D.funding[sym].reindex(d.index).fillna(0).values
             I.cost = float(D.cost[sym]) / 1e4; I.bc = I.sc = np.full(len(d), I.cost)
             I.liq = med[sym].reindex(d.index).values > 1e6; I.dead = False; I.min_train = 300; I.ann = 365

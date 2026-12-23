@@ -26,7 +26,7 @@ if __name__ == "__main__":
     S = np.c_[np.exp(np.log(1e-5) + U[:, 0] * np.log(100)), -5 + 35 * U[:, 1], -10 + 20 * U[:, 2]]; S[0] = (1e-4, 5.0, 1.5)
     Z = (S - S.min(0)) / (S.max(0) - S.min(0)); NB = np.argsort(((Z[:, None] - Z[None]) ** 2).sum(-1), axis=1)[:, :7]
     W = len(wins); daily = {b: np.zeros(len(cal)) for b in range(3)}; cnt = np.zeros(len(cal))
-    cands = [[[] for _ in range(W)] for _ in range(3)]; nevals = 0
+    cands = [[[] for _ in range(W)] for _ in range(4)]; nevals = 0
     for I in inst:
         if I.sym not in spot.columns: continue
         d = pd.DatetimeIndex(I.dates); s = spot[I.sym].reindex(d).values; p = I.c
@@ -34,7 +34,7 @@ if __name__ == "__main__":
         ok = basis == basis
         fund = D.funding[I.sym].reindex(d).fillna(0).values
         pr = np.r_[0, p[1:] / p[:-1] - 1]; sr = np.r_[0, s[1:] / s[:-1] - 1]
-        x = np.nan_to_num(sr - pr + fund); x[~(ok & np.r_[False, ok[:-1]])] = 0; x[np.abs(x) > 0.2] = 0
+        x = np.nan_to_num(sr - pr + fund); x[~(ok & np.r_[False, ok[:-1]])] = 0; x[np.abs(x) > 0.2] = 0; x[np.r_[False, np.diff(d.values) > np.timedelta64(3, 'D')]] = 0
         cost = I.cost + 15e-4
         P = np.array([sig(fund / 3, basis, *q) for q in S])
         pl = np.c_[np.zeros(N), P[:, :-1]]; ch = np.abs(np.diff(np.c_[np.zeros(N), pl], axis=1))
@@ -54,7 +54,11 @@ if __name__ == "__main__":
                 q = np.zeros(len(p)); q[a:b] = P[k, a - 1:b - 1]
                 rr = ((q * x - np.abs(np.diff(np.r_[0, q])) * cost) / 2)[a:b]; rr[-1] -= q[b - 1] * cost / 2
                 daily[bk][ci[a:b]] += rr
-                if np.isfinite(sc): cands[bk][w].append((sc, I.sym, ci[a:b], rr))
+                if np.isfinite(sc):
+                    cands[bk][w].append((sc, I.sym, ci[a:b], rr))
+                    if bk == 0:
+                        r2 = ((q * x - 2 * np.abs(np.diff(np.r_[0, q])) * cost) / 2)[a:b]; r2[-1] -= q[b - 1] * cost
+                        cands[3][w].append((sc, I.sym, ci[a:b], r2))
     import report
     m = cnt > 0
     print("funding_arb evaluations", nevals)
@@ -64,3 +68,11 @@ if __name__ == "__main__":
         for w in range(W):
             for sc, sym, idx, rr in sorted(cands[bk][w], key=lambda t: -t[0])[:20]: top[idx] += rr / 20
         print(f"{name:9s} all-symbol avg:", report.line(allp, "crypto")); print(f"{name:9s} top20:", report.line(pd.Series(top[m], index=cal[m]), "crypto"))
+    for bk, nm in ((0, "daily.csv"), (3, "")):
+        top = np.zeros(len(cal))
+        for w in range(W):
+            for sc, sym, idx, rr in sorted(cands[bk][w], key=lambda t: -t[0])[:20]: top[idx] += rr / 20
+        x = pd.Series(top[m], index=cal[m])
+        if nm: (x * report.CAP).rename("pnl_rs").rename_axis("date").to_csv(HERE / nm)
+        else: print("optimised top20 x2 cost:", report.line(x, "crypto"))
+    y = x.groupby(x.index.year).sum() * 100; print("x2 yearly %", y.round(2).to_dict())
