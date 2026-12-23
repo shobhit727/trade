@@ -17,3 +17,9 @@
 - C3 Donchian ensemble: suits long bull trends.
 - C4 continuation (reversal flipped) and anti-lottery shorts: small, tail risk from squeezes.
 - MA rule BTC/ETH: suits 2020-21 style trends; see RESULT.md.
+
+## money_v2 shelf
+- Short new crypto listings, BTC-hedged: suits altcoin bear markets; only if perp losses can offset gains.
+- NIFTY month-turn long: positive to 2023, negative 2024-26.
+- Volatility-adjusted stock momentum without a market gate: 13.4% after tax in TEST, no significant alpha.
+- Cash-futures arbitrage: works (t 2.4) but pays less than a liquid fund at Rs 21L.

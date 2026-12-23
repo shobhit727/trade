@@ -27,7 +27,8 @@ def run(w, lev, a, b=B, both=True):
             tax = fo_tax([inc], None if k == "slab30" else 0)[0] / CAPITAL / eq[k]; g1 = 1 + pnl.iloc[-1] - tax - cg; cf[k] /= g1; eq[k] *= g1
     e = pd.Series(dict(path)); yrs = (e.index[-1] - e.index[0]).days / 365.25; c = {k: round((v ** (1 / yrs) - 1) * 100, 1) for k, v in eq.items()}
     return c | dict(DD=round((e / e.cummax().clip(lower=1) - 1).min() * 100, 1), gap10=round(-((.10 - .018) * lev + .10 * w[0]) * 100))
-for a in (A, "2022-01-01", "2024-01-01"):
-    print(a)
-    for nm, w in BASE.items():
-        for lev in (0, 1.5, 3, 4.5): print(f"  {nm:12s} options {lev}x", run(w, lev, a))
+if __name__ == "__main__":
+  for a in (A, "2022-01-01", "2024-01-01"):
+      print(a)
+      for nm, w in BASE.items():
+          for lev in (0, 1.5, 3, 4.5): print(f"  {nm:12s} options {lev}x", run(w, lev, a))
