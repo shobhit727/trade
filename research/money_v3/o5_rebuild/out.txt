@@ -1,0 +1,64 @@
+data end 2026-12-21 00:00:00 months 131 first/last expiry 2016-01-28 2026-11-23
+candidates E-5 done 10155 138 s
+candidates E-4 done 11154 249 s
+candidates E-6 done 9575 374 s
+BASE                               n= 917 bps=  18.8 t= 2.73 Rs/yr=  108,500
+months with <7: 0 qualifiers/month mean 77.5
+gross (no cost)                    n= 917 bps=  26.8 t= 3.91 Rs/yr=  154,613
+mean cost bps 8.0
+double cost                        n= 917 bps=  10.8 t= 1.55 Rs/yr=   62,388
+redistribute empty slots           n= 917 bps=  18.8 t= 2.73 Rs/yr=  108,500
+entry E-6                          n= 917 bps=  28.5 t= 6.48 Rs/yr=  164,029
+entry E-4                          n= 916 bps=  16.2 t= 4.65 Rs/yr=   93,237
+entry 5% worse                     n= 917 bps=  15.7 t= 2.29 Rs/yr=   90,235
+entry 10% worse                    n= 917 bps=  12.5 t= 1.84 Rs/yr=   71,964
+price at settle (entry+exit)       n= 917 bps=  18.9 t= 2.73 Rs/yr=  108,704
+untraded exit at intrinsic         n= 917 bps=  18.9 t= 2.74 Rs/yr=  109,012
+rank by all-expiry notional        n= 917 bps=  17.9 t= 2.58 Rs/yr=  103,105
+keep events w/o lot change         n= 917 bps=  18.8 t= 2.73 Rs/yr=  108,500
+keep ALL events                    n= 917 bps=   7.4 t= 0.71 Rs/yr=   42,687
+year: n, bps, Rs
+2016:84,23,135,321  2017:84,-46,-265,088  2018:84,-5,-30,378  2019:84,-2,-14,315  2020:84,67,386,631  2021:84,48,274,972  2022:84,28,158,619  2023:84,32,184,771  2024:84,27,155,215  2025:84,27,155,856  2026:77,8,42,858
+2016-2019 Rs/yr -43,615 t -0.46
+2020-2026 Rs/yr 196,471 t 7.21
+excl best 3 months t 2.33 Rs/yr 87310
+k=1 one lot: Rs/yr 20,662 t 2.38 avg notional 859,018 worst month -42,940
+k=2 one lot: Rs/yr 47,681 t 4.00 avg notional 1,658,545 worst month -56,170
+k=4 one lot: Rs/yr 86,276 t 3.42 avg notional 3,192,885 worst month -201,474
+k=6 one lot: Rs/yr 105,880 t 2.81 avg notional 4,746,375 worst month -262,156
+k=7 one lot: Rs/yr 121,127 t 2.84 avg notional 5,558,580 worst month -287,645
+exit leg untraded: share of legs 0.002, of trades 0.003
+entry close!=settle share 0.000; mean (close-settle)/close sold legs 0.0000
+sold premium (bps of F) 64.0; wing dist % 6.4/6.4; win rate 0.86
+--- ten worst
+2017-10-18 SBIN         -2838bps F 244.7->323.9 (+32.4%) K 230/255 prem 1.35->69.05 lossRs/slot -194,601
+2019-09-19 BAJFINANCE   -1005bps F 3359.8->3941.4 (+17.3%) K 3150/3600 prem 13.95->343.80 lossRs/slot -68,914
+2017-02-16 RELIANCE      -966bps F 1067.0->1204.8 (+12.9%) K 1020/1100 prem 3.15->103.60 lossRs/slot -66,229
+2019-09-19 HDFCBANK      -928bps F 1100.8->1243.0 (+12.9%) K 1060/1140 prem 4.35->103.90 lossRs/slot -63,643
+2017-10-18 ICICIBANK     -895bps F 264.1->304.1 (+15.1%) K 250/280 prem 1.25->24.05 lossRs/slot -61,344
+2018-04-19 MINDTREE      -696bps F 896.2->1030.4 (+15.0%) K 840/960 prem 5.45->66.05 lossRs/slot -47,698
+2026-01-19 POLYCAB       -476bps F 7436.5->6723.0 (-9.6%) K 7100/7800 prem 47.00->383.70 lossRs/slot -32,651
+2017-09-21 DIVISLAB      -456bps F 990.4->850.9 (-14.1%) K 900/1080 prem 8.10->51.75 lossRs/slot -31,253
+2018-04-19 HINDALCO      -445bps F 264.1->232.4 (-12.0%) K 245/285 prem 1.85->13.00 lossRs/slot -30,502
+2025-06-19 MCX           -431bps F 7785.5->8669.5 (+11.4%) K 7300/8300 prem 50.15->375.70 lossRs/slot -29,538
+--- dropped for events (would have ranked top 7)
+2024-10-24 RELIANCE -4668bps move -50% lotchg=True
+2025-05-22 BSE -5752bps move -66% lotchg=True
+--- extra stresses
+sell at mid(low,close), buy mid(high,close) n= 917 bps=  -5.4 t=-0.74 Rs/yr=  -30,952
+sell at day low, buy at day high   n= 917 bps= -29.6 t=-3.77 Rs/yr= -170,404
+rank by PREVIOUS day's notional    n= 917 bps=  20.1 t= 3.95 Rs/yr=  115,712
+min 250 contracts per leg          n= 915 bps=  17.4 t= 2.69 Rs/yr=  100,034
+min 500 contracts per leg          n= 873 bps=  16.4 t= 2.84 Rs/yr=   89,878
+name must have >=1 trade both wings n= 917 bps=  18.8 t= 2.73 Rs/yr=  108,500
+E-4: 2016-19 47,870/yr, 2020-26 119,474/yr, worst month -114,830
+E-5: 2016-19 -43,615/yr, 2020-26 196,471/yr, worst month -269,963
+E-6: 2016-19 78,064/yr, 2020-26 213,744/yr, worst month -131,355
+months positive 0.84 worst month Rs -269963 best 3 Rs [145832, 42774, 42726]
+maxDD at exits -416,964; daily MTM -568,487 (-11.8% of 48L) on 2019-09-23; worst intramonth open loss -350,679 on 2019-09-23
+worst single-trade intralife mark SBIN 2017-10-18 -194,601 (final -194,601)
+gap 2020-03-09 YESBANK +45.1% 9.65->14.0: one-lot strangle loss ~Rs 32,959 on notional 84,901
+gap 2019-02-04 RCOM -28.6% 11.35->8.1: one-lot strangle loss ~Rs 86,353 on notional 385,900
+gap 2020-03-16 YESBANK +25.1% 18.3->22.9: one-lot strangle loss ~Rs 30,348 on notional 160,747
+gap 2020-03-23 ONGC -16.3% 71.3->59.7: one-lot strangle loss ~Rs 29,240 on notional 292,045
+gap 2017-12-29 RCOM +15.1% 30.75->35.4: one-lot strangle loss ~Rs 76,369 on notional 861,492

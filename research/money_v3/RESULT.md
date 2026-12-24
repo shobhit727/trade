@@ -1,5 +1,6 @@
 # money_v3 result (running log, updated 2026-12-24)
-**Goal:** Rs 30 lakh/yr after tax on Rs 21 lakh. **Best so far within the 15% crash limit: Rs 2.4-2.9 lakh/yr** (hindsight, not cleared for real money).
+**Goal:** Rs 30 lakh/yr after tax on Rs 21 lakh. **Best so far within the 15% overnight-crash limit: about Rs 2.1-2.4 lakh/yr**
+using the stock legs' full 2016-26 record (Rs 2.4-2.9 lakh on 2021-26 alone). Hindsight in the selection; not cleared for real money.
 Rules: `PROTOCOL.md`. Ranges are 31.2% F&O tax / no other income. Nothing here places orders.
 
 ## Best plan today (`combine/`, whole lots, 2021 to Nov 2026)
@@ -12,7 +13,12 @@ Rules: `PROTOCOL.md`. Ranges are 31.2% F&O tax / no other income. Nothing here p
 | index plan + 7 stocks | 3.03 / 3.75 | 26.6%, breaks the limit | 60% |
 
 Caveats: parts were picked after seeing this period; stock legs made only about Rs 0.34L/yr in 2016-20; a single stock can gap far more than
-10%; stock P&L is booked at monthly exit, so drawdowns are understated. The stock-option rule has not been rebuilt independently.
+10%; stock P&L is booked at monthly exit, so drawdowns are understated. 
+**Independent rebuild (`o5_rebuild`)**: reproduced within 10% (t 2.73, Rs 1.085L/yr pre-tax at Rs 48L notional). It also found:
+- Marked daily, the 7-name book fell Rs 5.68L, which is **27% of Rs 21L** (11.8% of notional). At 6 lots (Rs 38L) that scales to about 21%.
+- All the profit came after 2019: -44k/yr in 2016-19, +1.96L/yr in 2020-26.
+- Fills halfway to the day's low/high turn it into a loss (t -0.74). x2 cost: t 1.55.
+- Single-name shocks: SBI +32% in Oct 2017 cost 28% of that slot's notional; a Yes Bank-sized gap (+45%) would cost about Rs 2.6L on one lot.
 
 ## Tracks
 | track | question | status | outcome |
@@ -22,7 +28,7 @@ Caveats: parts were picked after seeing this period; stock legs made only about 
 | `o3_stock_options` | sell premium on NSE stock options | done | near miss. t 2.7, 1.06L/yr pre-tax at Rs 48L notional; x2 cost t 1.5 |
 | `combine` | every subset of 28 streams; optimised sizing | done | mixing helps, optimised weights hurt (one lost the whole account) |
 | `o4_crypto_options` | Deribit / Delta India BTC and ETH options | paused (batch 3), data part-downloaded | |
-| `o5_rebuild` | independent rebuild of o3, with daily drawdown | running | |
+| `o5_rebuild` | independent rebuild of o3, with daily drawdown | done | reproduces within 10%; true drawdown is larger than o3 showed |
 | `hundred/h1_harness` | is the harness or optimiser itself flawed? | running | |
 | `hundred/h2_ml_stocks` | one model over all NSE stocks | paused (batch 2) | |
 | `hundred/h3_events` | delivery, FII positions, bulk deals, results, index changes | paused (batch 2), 4 of 20 done, all fail | |
