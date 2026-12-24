@@ -86,14 +86,14 @@ def value(s, e, d, cp, K, fld=4):
     F = f[0] if f else S
     end = days[e] if e < D else days[-1] + pd.Timedelta(days=21)
     return max(bs(F, K, iv, (end - days[d]).days / 365, cp), .05), iv, True
-def run(trades, cost=1.0, fld=4, nxt=False, stressmargin=False, want=False):
+def run(trades, cost=1.0, fld=4, nxt=False, stressmargin=False, want=False, minc=0):
     """trades: (sym, d0, d1, [(e, cp, K, q)]). exit at close of d1 (or settlement). returns dict"""
     pnl = np.zeros(D); gap = np.zeros((D, len(MOVES))); mar = np.zeros(D); tp = []; nmod = nleg = nthin = 0
     for s, d0, d1, legs in trades:
         S0 = spot[s][d0]; n = LOTVAL / S0; tot = 0.0; vals = []; ok = True
         for e, cp, K, q in legs:
             z = quote(s, e, d0, cp, K)
-            if z is None: ok = False; break
+            if z is None or z[6] < minc: ok = False; break
         if not ok: continue
         for e, cp, K, q in legs:
             z = quote(s, e, d0, cp, K); entry = z[fld]

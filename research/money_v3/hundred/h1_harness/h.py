@@ -34,6 +34,20 @@ def acct(f, h, l, c, P, bc, sc, dead, cm, x, perp, lag, short):
             R[i, t] = r
     return R
 
+@njit(cache=True)
+def wstats(R, Q, idx):
+    """prefix sum / sum of squares / entry count at the boundary bars idx only."""
+    m, n = R.shape; nb = len(idx); c1 = np.zeros((m, nb)); c2 = np.zeros((m, nb)); ce = np.zeros((m, nb))
+    for i in range(m):
+        a = 0.0; b = 0.0; e = 0.0; j = 0
+        while j < nb and idx[j] == 0: j += 1
+        for t in range(n):
+            v = R[i, t]; a += v; b += v * v
+            if t > 0 and Q[i, t] != 0 and Q[i, t] != Q[i, t - 1]: e += 1
+            while j < nb and idx[j] == t + 1:
+                c1[i, j] = a; c2[i, j] = b; ce[i, j] = e; j += 1
+    return c1, c2, ce
+
 # accounting variants: name -> (fill, lag, costmult, slipbps override, dead, short)
 ACC = {"base": ("open", 0, 1, None, .5, False), "cost0": ("open", 0, 0, None, .5, False), "charges_only": ("open", 0, 1, 0, .5, False),
        "cost_half": ("open", 0, .5, None, .5, False), "leak_-1d": ("open", -1, 1, None, .5, False), "delay_+1d": ("open", 1, 1, None, .5, False),
@@ -85,6 +99,7 @@ if __name__ == "__main__":
             if not ps: P[s * K + 1:(s + 1) * K] = P[s * K]
         Plong = P if perp else np.maximum(P, 0)
         rk = np.array([np.random.default_rng(zlib.crc32(f"{sym}|{nm}".encode())).integers(1, K) for nm in NAMES])
+        BIDX = np.unique(np.array([v for sn in SEL for bb in wb[sn] for v in bb[:3]], dtype=np.int64)); POS = {int(v): j for j, v in enumerate(BIDX)}
         x = I.x if perp else np.zeros(n)
         fills = {} if perp else {"open": I.o, "close": np.r_[I.c[0], I.c[:-1]], "ohlc4": (I.o + I.h + I.l + I.c) / 4, "nclose": I.c}
         slip0 = None
@@ -103,10 +118,10 @@ if __name__ == "__main__":
             ty, tm, how, mintr, _ = SEL[sel]; B = wb[sel]
             for w, (i0, a_, b, ok) in enumerate(B):
                 if not ok: continue
-                L = a_ - i0
-                m = (c1[:, a_] - c1[:, i0]) / L; var = (c2[:, a_] - c2[:, i0]) / L - m * m
+                L = a_ - i0; q0, q1 = POS[i0], POS[a_]
+                m = (c1[:, q1] - c1[:, q0]) / L; var = (c2[:, q1] - c2[:, q0]) / L - m * m
                 sh = np.where(var > 1e-14, m / np.sqrt(np.maximum(var, 1e-14)) * np.sqrt(ann), 0.0)
-                tr = ce[:, a_] - ce[:, i0]
+                tr = ce[:, q1] - ce[:, q0]
                 raw = m * ann if how == "mean" else sh
                 sm = raw if how == "peak" else np.median(raw[NB], axis=1)
                 sm = np.where(tr >= mintr, sm, -np.inf)
@@ -127,9 +142,8 @@ if __name__ == "__main__":
                     psc[vn][bk, ii, w] = scr[best]
         for a in acc:
             R = A(a, P); short = ACC[a][5]
-            c1 = np.zeros((M, n + 1)); np.cumsum(R, axis=1, out=c1[:, 1:]); c2 = np.zeros((M, n + 1)); np.cumsum(R.astype(np.float64) ** 2, axis=1, out=c2[:, 1:])
             Q = P if (perp or short) else Plong
-            ent = np.zeros((M, n)); ent[:, 1:] = (np.diff(Q, axis=1) != 0) & (Q[:, 1:] != 0); ce = np.zeros((M, n + 1)); np.cumsum(ent, axis=1, out=ce[:, 1:])
+            c1, c2, ce = wstats(R, Q, BIDX)
             evaluate(a, a, R, P, c1, c2, ce, None, "base")
             if a in POOL:
                 el = np.zeros(n, bool)

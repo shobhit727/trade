@@ -68,4 +68,4 @@ K_ = (0, .5, 1, 1.5, 2, 2.5); W = (None, 2, 3); ST = (None, 1.5, 2, 3)
 g8 = [(s, k, w, rule, st, 0.0, 1.0, f) for s in SS if s != ["SENSEX"] for k in K_ for w in W for rule in ("non", "1", "2+") for st in ST for f in (None,) if not (w and w <= k)]
 g9 = [(s, k, w, "exp", st) for s in SS if s != ["SENSEX"] for k in K_ for w in W for st in ST if not (w and w <= k)]
 g9 += [(s, k, None, "exp", None, 0.0, 1.0, cheapvix(lo, hi)) for s in SS if s != ["SENSEX"] for k in K_ for lo, hi in ((0, .5), (.5, 1.01), (0, .8))]
-if __name__ == "__main__": go("h09", g9); go("h08", g8)
+if __name__ == "__main__": go("h08", g8); collect()

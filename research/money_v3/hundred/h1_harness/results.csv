@@ -1,0 +1,40 @@
+id,variant,n_variants,t_train,t_test,net_bps,Rs_per_yr_on_21L_pre_tax,Rs_after_tax,x2cost_Rs,maxDD,gap_loss,corr_with_NIFTY,verdict,note
+H02,plant_01bps_cost0,5220,,2.39,1.0,63323.0,,,,,,not found,IC 0.003; bps/trade 13; oracle Rs 208805 t 10.5; EW hold Rs 367521; random book Rs 100996 t 3.9; all-60 best Rs 81836 t 5.9; opt-rnd 0.29%/yr t 2.2; pairs 4948 null-raw 115 null-BH 0 both-BH 0; picks tracking signal 0.16
+H02,plant_01bps_cost1,5220,,1.16,1.0,34253.0,,,,,,not found,IC 0.003; bps/trade 13; oracle Rs 70493 t 3.5; EW hold Rs 367521; random book Rs -55283 t -2.2; all-60 best Rs 50556 t 3.2; opt-rnd 2.42%/yr t 13.1; pairs 4948 null-raw 109 null-BH 0 both-BH 0; picks tracking signal 0.19
+H02,plant_02bps_cost0,5220,,3.58,2.0,95905.0,,,,,,found,IC 0.007; bps/trade 27; oracle Rs 235378 t 11.8; EW hold Rs 370665; random book Rs 111557 t 4.3; all-60 best Rs 98423 t 7.1; opt-rnd 0.23%/yr t 1.6; pairs 4948 null-raw 141 null-BH 0 both-BH 0; picks tracking signal 0.18
+H02,plant_02bps_cost1,5220,,1.18,2.0,34391.0,,,,,,not found,IC 0.007; bps/trade 27; oracle Rs 100383 t 5.0; EW hold Rs 370665; random book Rs -71288 t -2.8; all-60 best Rs 48667 t 3.2; opt-rnd 2.44%/yr t 13.3; pairs 4948 null-raw 124 null-BH 0 both-BH 0; picks tracking signal 0.20
+H02,plant_05bps_cost0,5220,,4.57,5.0,129496.0,,,,,,found,IC 0.018; bps/trade 73; oracle Rs 317233 t 15.9; EW hold Rs 380829; random book Rs 148674 t 5.9; all-60 best Rs 117518 t 8.2; opt-rnd 0.44%/yr t 3.1; pairs 4948 null-raw 230 null-BH 0 both-BH 0; picks tracking signal 0.23
+H02,plant_05bps_cost1,5220,,2.51,5.0,74784.0,,,,,,not found,IC 0.018; bps/trade 73; oracle Rs 190315 t 9.5; EW hold Rs 380829; random book Rs -37945 t -1.5; all-60 best Rs 86387 t 5.5; opt-rnd 2.60%/yr t 14.5; pairs 4948 null-raw 217 null-BH 0 both-BH 0; picks tracking signal 0.26
+H02,plant_10bps_cost0,5220,,7.66,10.0,219675.0,,,,,,found,IC 0.038; bps/trade 162; oracle Rs 449661 t 22.4; EW hold Rs 399946; random book Rs 201354 t 7.9; all-60 best Rs 187591 t 12.4; opt-rnd 0.96%/yr t 5.7; pairs 4952 null-raw 689 null-BH 0 both-BH 0; picks tracking signal 0.31
+H02,plant_10bps_cost1,5220,,6.94,10.0,205253.0,,,,,,found,IC 0.038; bps/trade 162; oracle Rs 334521 t 16.6; EW hold Rs 399946; random book Rs -7791 t -0.3; all-60 best Rs 157041 t 9.6; opt-rnd 3.07%/yr t 16.3; pairs 4952 null-raw 634 null-BH 0 both-BH 0; picks tracking signal 0.35
+H02,plant_20bps_cost0,5220,,17.31,20.0,509658.0,,,,,,found,IC 0.077; bps/trade 420; oracle Rs 724185 t 35.8; EW hold Rs 444730; random book Rs 279573 t 11.1; all-60 best Rs 391923 t 24.1; opt-rnd 2.55%/yr t 10.3; pairs 5065 null-raw 1979 null-BH 1139 both-BH 0; picks tracking signal 0.43
+H02,plant_20bps_cost1,5220,,15.12,20.0,464107.0,,,,,,found,IC 0.077; bps/trade 420; oracle Rs 633692 t 31.3; EW hold Rs 444730; random book Rs 44882 t 1.9; all-60 best Rs 402947 t 23.1; opt-rnd 4.60%/yr t 21.9; pairs 5065 null-raw 1963 null-BH 1102 both-BH 0; picks tracking signal 0.44
+H02,plant_40bps_cost0,5220,,41.15,40,1183025,,,,,,found,IC 0.160; bps/trade 1646; oracle Rs 1340106 t 65.8; EW hold Rs 576800; random book Rs 524981 t 21.8; all-60 best Rs 1026290 t 56.1; opt-rnd 8.32%/yr t 26.2; pairs 5159 null-raw 3276 null-BH 3149 both-BH 2024; picks tracking signal 0.49
+H02,plant_40bps_cost1,5220,,39.87,40.0,1135790.0,,,,,,found,IC 0.160; bps/trade 1646; oracle Rs 1286263 t 63.1; EW hold Rs 576800; random book Rs 255203 t 11.1; all-60 best Rs 1029811 t 54.7; opt-rnd 9.93%/yr t 38.7; pairs 5159 null-raw 3210 null-BH 3090 both-BH 1817; picks tracking signal 0.50
+H03,plant_00bps_cost0,5220,,2.18,0.0,57350.0,,,,,,not found,IC -0.001; bps/trade 0; oracle Rs 182253 t 9.1; EW hold Rs 364458; random book Rs 107910 t 4.1; all-60 best Rs 86182 t 6.1; opt-rnd 0.28%/yr t 2.1; pairs 4968 null-raw 116 null-BH 0 both-BH 0; picks tracking signal 0.15
+H03,plant_00bps_cost1,5220,,0.98,0.0,28645.0,,,,,,not found,IC -0.001; bps/trade 0; oracle Rs 41576 t 2.1; EW hold Rs 364458; random book Rs -65787 t -2.6; all-60 best Rs 52401 t 3.5; opt-rnd 2.43%/yr t 13.2; pairs 4968 null-raw 107 null-BH 0 both-BH 0; picks tracking signal 0.18
+H04,NIFTY500,1,,,,,,,,,,reproduced,"price CAGR 12.01% from 2012-02-21, dy 1.25% (excluded in o1 benchmarks)"
+H05,gross 12-1,1,,2.92,,386287.0,,,,,,reproduced,CAGR 15.3%; index 16.3% corr 0.89; EW200 CAGR 1.4%; WML t 3.2
+H05,momentum30 replica,1,,2.48,,458142.0,,,,,,reproduced,CAGR 21.2%; index 16.3% corr 0.89; EW200 CAGR 1.4%; WML t 3.2
+H05,panel_vs_nifty100equalweight,1,,,,,,,,,,check,panel EW top100-by-turnover CAGR 11.4% vs nifty100equalweight 13.0% corr 0.97 months 162 from 2013-07-31
+H05,panel_vs_nifty500,1,,,,,,,,,,check,panel EW top500-by-turnover CAGR 12.8% vs nifty500 12.3% corr 0.91 months 178 from 2012-03-30
+H05,panel_vs_nifty500equalweight,1,,,,,,,,,,check,panel EW top500-by-turnover CAGR 2.1% vs nifty500equalweight 0.8% corr 1.00 months 30 from 2024-07-31
+H05,panel_vs_nifty50equalweight,1,,,,,,,,,,check,panel EW top50-by-turnover CAGR 8.9% vs nifty50equalweight 11.7% corr 0.95 months 116 from 2017-05-31
+H10,dead_stock_profile,1,,,,,,,,,,info,374 dead liquid names: last price vs 1y high median -42%; 29% within 20% of high (merger-like); 35% down >60%; last raw price <Rs10: 47%; last-60d median -13%
+H20,corp_action_neutralisation,1,,,,,,,,,,possible defect (upper bound),96 liquid overnight drops >22% with no split/simple ratio erased; upper bound bias +0.59%/yr EW; 0 up-jumps erased -0.00%/yr
+H21,v6_NIFTY_naked_asis,1,,2.58,5.01,218419.0,,,-22.5,,,info,weeks 410 win 0.84 worst -562bps; 4x notional
+H21,v6_NIFTY_naked_cost0,1,,2.83,5.5,240008.0,,,-22.5,,,info,weeks 410 win 0.84 worst -561bps; 4x notional
+H21,v6_NIFTY_naked_cost_x3,1,,2.07,4.02,175243.0,,,-22.6,,,info,weeks 410 win 0.84 worst -563bps; 4x notional
+H21,v6_NIFTY_naked_traded_only,1,,2.58,5.01,218419.0,,,-22.5,,,info,weeks 410 win 0.84 worst -562bps; 4x notional
+H21,v6_NIFTY_winged_asis,1,,1.71,2.2,95060.0,,,-11.5,,,info,weeks 406 win 0.83 worst -256bps; 4x notional
+H21,v6_NIFTY_winged_cost0,1,,2.44,3.14,135676.0,,,-11.0,,,info,weeks 406 win 0.84 worst -255bps; 4x notional
+H21,v6_NIFTY_winged_cost_x3,1,,0.25,0.32,13829.0,,,-12.6,,,info,weeks 406 win 0.81 worst -258bps; 4x notional
+H21,v6_NIFTY_winged_traded_only,1,,1.71,2.2,95060.0,,,-11.5,,,info,weeks 406 win 0.83 worst -256bps; 4x notional
+H21,v6_SENSEX_naked_asis,1,,2.75,5.62,246128.0,,,-11.1,,,info,weeks 155 win 0.8 worst -198bps; 4x notional
+H21,v6_SENSEX_naked_cost0,1,,2.97,6.06,265668.0,,,-11.0,,,info,weeks 155 win 0.8 worst -197bps; 4x notional
+H21,v6_SENSEX_naked_cost_x3,1,,2.31,4.72,207047.0,,,-11.3,,,info,weeks 155 win 0.79 worst -199bps; 4x notional
+H21,v6_SENSEX_naked_traded_only,1,,2.75,5.62,246128.0,,,-11.1,,,info,weeks 155 win 0.8 worst -198bps; 4x notional
+H21,v6_SENSEX_winged_asis,1,,1.32,2.75,112961.0,,,-11.4,,,info,weeks 144 win 0.76 worst -195bps; 4x notional
+H21,v6_SENSEX_winged_cost0,1,,1.69,3.51,144152.0,,,-11.2,,,info,weeks 144 win 0.77 worst -195bps; 4x notional
+H21,v6_SENSEX_winged_cost_x3,1,,0.59,1.23,50580.0,,,-11.8,,,info,weeks 144 win 0.76 worst -197bps; 4x notional
+H21,v6_SENSEX_winged_traded_only,1,,1.32,2.75,112961.0,,,-11.4,,,info,weeks 144 win 0.76 worst -195bps; 4x notional

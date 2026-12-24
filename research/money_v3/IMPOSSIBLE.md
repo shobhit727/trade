@@ -1,6 +1,6 @@
 # money_v3: failed or blocked
 **Failed**
-- Per-instrument tuning of every repo strategy: NSE -3.3%/yr vs +9.4% buy-and-hold; crypto -5.5%/yr. Training rank barely predicts the next window (0.17 NSE, 0.04 crypto).
+- Per-instrument tuning of every repo strategy: NSE -3.3%/yr vs +9.4% buy-and-hold; crypto -5.5%/yr. Training rank barely predicts the next window (0.17 NSE, 0.04 crypto). Caveat: this test could only detect large edges (about 75-160 bps gross per trade), so it rules out big edges, not small ones.
 - Optimisers (NSGA-II, DE, TPE) on the index strangle: below the untuned rule on unseen years.
 - Picking the best of 16.8M strategy subsets: Sharpe 1.40 vs 1.60 for a random subset. Return-seeking sizing: drawdown -111%.
 - Stock options: implied-minus-realised long-short, dispersion, covered calls, buying cheap options, earnings proxy (t 1.0).

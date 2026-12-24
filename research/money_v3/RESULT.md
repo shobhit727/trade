@@ -23,16 +23,16 @@ Caveats: parts were picked after seeing this period; stock legs made only about 
 ## Tracks
 | track | question | status | outcome |
 |---|---|---|---|
-| `o1_all_strategies` | 87 repo strategies tuned on 1,487 stocks and 465 perps | done | fail. 58M evaluations, 0 pairs pass FDR |
+| `o1_all_strategies` | 87 repo strategies tuned on 1,487 stocks and 465 perps | done | no edge found in 58M evaluations, **but the test only had power for large edges** (see h1) |
 | `o2_strangle_opt` | can optimisers improve the index strangle? | done | no. Fixed rule 98k/yr pre-tax vs 50-73k tuned for return |
 | `o3_stock_options` | sell premium on NSE stock options | done | near miss. t 2.7, 1.06L/yr pre-tax at Rs 48L notional; x2 cost t 1.5 |
 | `combine` | every subset of 28 streams; optimised sizing | done | mixing helps, optimised weights hurt (one lost the whole account) |
 | `o4_crypto_options` | Deribit / Delta India BTC and ETH options | paused (batch 3), data part-downloaded | |
 | `o5_rebuild` | independent rebuild of o3, with daily drawdown | done | reproduces within 10%; true drawdown is larger than o3 showed |
-| `hundred/h1_harness` | is the harness or optimiser itself flawed? | running | |
+| `hundred/h1_harness` | is the harness or optimiser itself flawed? | part done | yes, underpowered: a planted 5 bps/day edge scores t 2.5 where knowing the rule gives t 9.5. Per-instrument selection picks the right rule only 35-44% of the time. No false discoveries on shuffled data. Fix: pooled selection |
 | `hundred/h2_ml_stocks` | one model over all NSE stocks | paused (batch 2) | |
 | `hundred/h3_events` | delivery, FII positions, bulk deals, results, index changes | paused (batch 2), 4 of 20 done, all fail | |
-| `hundred/h4_options` | more profit per rupee of crash loss | running | |
+| `hundred/h4_options` | more profit per rupee of crash loss | part done | 15 of 20: none pass. Capped stock-strangle book (h19/h20) has about twice the profit per unit of crash loss, t 1.6-1.9 on 2024-26, data already seen |
 | `hundred/h5_crypto` | pooled learning, funding, listings, fills | paused (batch 3) | |
 
 ## Open before real money
