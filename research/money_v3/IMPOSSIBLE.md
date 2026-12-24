@@ -4,7 +4,9 @@
 - Optimisers (NSGA-II, DE, TPE) on the index strangle: below the untuned rule on unseen years.
 - Picking the best of 16.8M strategy subsets: Sharpe 1.40 vs 1.60 for a random subset. Return-seeking sizing: drawdown -111%.
 - Stock options: implied-minus-realised long-short, dispersion, covered calls, buying cheap options, earnings proxy (t 1.0).
+- Option structures (h4): calendars, diagonals, ratios, broken wings, condors, same-day and expiry-day selling, relative value, long straddles, covered calls, cash-secured puts, box/parity arbitrage (gone at next open), cash-and-carry (liquid-fund return).
 
 **Blocked**
+- Dividend mispricing and gold covered calls: no dividend or gold option data.
 - MCX commodity options: mcxindia.com refuses automated access, and we don't work around refusals. Needs a broker login that provides the data.
 - Historical option bid/ask: not in any free source found. Only live paper trading with broker quotes can settle fills.

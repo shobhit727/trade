@@ -208,8 +208,8 @@ def h18():
     for col in ("date", "open_f", "open_s", "lot"): a["n_" + col] = g[col].shift(-1)
     last = g[["date", "close_f", "close_s", "lot"]].last(); a = a.join(last, on=["symbol", "expiry"], rsuffix="_x")
     a["dte"] = (a.expiry - a.date).dt.days; a["basis"] = (a.close_f / a.close_s - 1) * 365 / a.dte.clip(lower=1)
-    a["gross"] = (a.close_s / a.n_open_s - 1) + (a.n_open_f - a.close_f_x) / a.n_open_s      # long cash, short fut, fill next open
-    a = a[(a.date_x >= a.expiry - pd.Timedelta(days=4)) & (a.lot_x == a.lot) & (a.gross.abs() < .15) & (a.n_date < a.date_x)]
+    a["gross"] = (a.close_s_x / a.n_open_s - 1) + (a.n_open_f - a.close_f_x) / a.n_open_s      # long cash, short fut, fill next open
+    a = a[(a.date_x >= a.expiry - pd.Timedelta(days=4)) & ((a.lot_x == a.lot) | a.lot.isna()) & (a.gross.abs() < .15) & (a.n_date < a.date_x)]
     cost = sum((equity(1000, 1000, s, False, 5) + future(1000, 1000, s, 3)) / 1e6 for s in "BS")
     cost2 = sum((equity(1000, 1000, s, False, 10) + future(1000, 1000, s, 6)) / 1e6 for s in "BS") + .0025
     res = []

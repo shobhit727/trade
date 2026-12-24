@@ -6,3 +6,6 @@
 | Index strangle, 1 NIFTY + 1 SENSEX lot, never both overnight | 65k/yr pre-tax, gap 10.7% | inside a mix |
 | Sharpe-tuned index strangle | Sharpe 2.3-4.6, 34-47k/yr | only if Rs 5 options really fill at close |
 | Crypto funding arbitrage | t 8.7, 28k/yr, negative at x2 cost | much lower fees or a high-funding market |
+| Capped stock strangle, plus NIFTY put (h19/h20) | 90-99k/yr pre-tax 2024-26, t 1.5-1.9; 163k/yr 2016-26 | more capital: names are too few in whole lots at Rs 21L |
+| Weekly strangle with monthly wings, BANKNIFTY (h07) | 90k/yr, t 1.1, profit per crash rupee 0.28 vs 0.15 plain | if BANKNIFTY weeklies return |
+| Skew sold against futures (h12) | 68k/yr, t 0.7, -23% drawdown in training | |

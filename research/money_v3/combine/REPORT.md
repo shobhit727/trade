@@ -14,6 +14,8 @@ Reproduce: `PYTHONPATH=. python3 research/money_v3/combine/{run,alloc}.py`. 28 d
 | fixed: index + stock strangle on 15% NIFTY / 15% gold / 70% liquid | 2.84 | 2.23 | 2.61 | -4.5% |
 | same holdings, no options | 1.75 | 1.48 | 1.52 | -5.0% |
 
+**Correction 2026-12-24 (gap):** stock crash loss in section 3 was measured on the entry day only. Checked nightly, only about 4 one-lot names fit under 15%, not 6.
+
 **Correction 2026-12-24:** `o5_rebuild` marks the stock legs daily and finds a 27% of capital drawdown over 2016-26, so every DD figure here that includes stock strangles is understated.
 
 **Limits, all of which flatter the fixed books**
