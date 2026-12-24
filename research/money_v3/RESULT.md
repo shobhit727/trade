@@ -38,6 +38,7 @@ and only about 4 names fit under 15%. Four names on the 2016-26 record: about Rs
 | `hundred/h2_ml_stocks` | one model over all NSE stocks | done | fail 20/20. Finds planted edges, but none beats equal-weighting the universe (excess t <= 1.3) |
 | `hundred/h3_events` | delivery, FII positions, bulk deals, results, index changes | running | 6 of 20 done |
 | `v7_intraday_short` | short overnight risers within the day | done | fail. Rs 7L/yr after tax on paper, a loss once upper-circuit locks are included |
+| `v8_released_models` | released pretrained models used as they are: Kronos, EXAONE-Forecast-for-Finance, Chronos-2 | running | owner's decision 2026-12-24: no home-made ML; only dates after each model's release count |
 | `hundred/h4_options` | more profit per rupee of crash loss | done | none of 20 pass (12,700 variants). Best equal the plain strangle, about 90k/yr pre-tax. h19 ranked 1st of 3,016 in training, 179th on test |
 | `hundred/h5_crypto` | pooled learning, funding, listings, fills | running | |
 
