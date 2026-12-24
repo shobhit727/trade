@@ -1,6 +1,7 @@
 # money_v3 result (running log, updated 2026-12-24)
 **Goal:** Rs 30 lakh/yr after tax on Rs 21 lakh. **Best so far within the 15% overnight-crash limit: about Rs 2.0-2.2 lakh/yr**
 (4 stock strangles on their 2016-26 record, or the index plan on 2021-26; both land there). Hindsight in the selection; not cleared for real money.
+**Yardstick:** simply holding NIFTY 500 made 12.1%/yr after tax over 2007-26 (about Rs 2.5 lakh in an average year on Rs 21 lakh), with far deeper falls.
 Rules: `PROTOCOL.md`. Ranges are 31.2% F&O tax / no other income. Nothing here places orders.
 
 ## Best plan today (`combine/`, whole lots, 2021 to Nov 2026)
@@ -33,11 +34,12 @@ and only about 4 names fit under 15%. Four names on the 2016-26 record: about Rs
 | `combine` | every subset of 28 streams; optimised sizing | done | mixing helps, optimised weights hurt (one lost the whole account) |
 | `o4_crypto_options` | Deribit / Delta India BTC and ETH options | paused (batch 3), data part-downloaded | |
 | `o5_rebuild` | independent rebuild of o3, with daily drawdown | done | reproduces within 10%; true drawdown is larger than o3 showed |
-| `hundred/h1_harness` | is the harness or optimiser itself flawed? | part done | yes, underpowered: a planted 5 bps/day edge scores t 2.5 where knowing the rule gives t 9.5. Per-instrument selection picks the right rule only 35-44% of the time. No false discoveries on shuffled data. Fix: pooled selection |
-| `hundred/h2_ml_stocks` | one model over all NSE stocks | running; pipeline detects a planted IC 0.025 edge | |
-| `hundred/h3_events` | delivery, FII positions, bulk deals, results, index changes | running, 4 of 20 done, all fail | |
+| `hundred/h1_harness` | is the harness or optimiser itself flawed? | done, 2 checks skipped | old test was too weak. Corrected pooled rerun: 5 NSE strategies have a signal before costs, **0 after costs**; same for crypto (9, then 0) |
+| `hundred/h2_ml_stocks` | one model over all NSE stocks | done | fail 20/20. Finds planted edges, but none beats equal-weighting the universe (excess t <= 1.3) |
+| `hundred/h3_events` | delivery, FII positions, bulk deals, results, index changes | running | 6 of 20 done |
+| `v7_intraday_short` | short overnight risers within the day | done | fail. Rs 7L/yr after tax on paper, a loss once upper-circuit locks are included |
 | `hundred/h4_options` | more profit per rupee of crash loss | done | none of 20 pass (12,700 variants). Best equal the plain strangle, about 90k/yr pre-tax. h19 ranked 1st of 3,016 in training, 179th on test |
-| `hundred/h5_crypto` | pooled learning, funding, listings, fills | paused (batch 3) | |
+| `hundred/h5_crypto` | pooled learning, funding, listings, fills | running | |
 
 ## Open before real money
 Real bid/ask fills, broker margins, tax treatment (CA), and `GOAL.md` section 3, which bans F&O, shorts and leverage: only the owner can amend it.

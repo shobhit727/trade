@@ -101,12 +101,16 @@ if run("E18"):
         nv += 1
         g_ = np.nan_to_num(GAP); x = g_ * sgn > (th if th > 0 else -th * atr)
         x &= liqs[lq] & (RAW >= 20)
+        d = -sgn if direc == "fade" else sgn
+        x &= ~BE & ~(OPENU if d > 0 else OPEND)
         if trend != "any": x &= (shift(CF, 1) > ma) if trend == "up" else (shift(CF, 1) < ma)
         sc = np.where(x, np.abs(g_), -1); idx = np.argpartition(-sc, n, axis=1)[:, :n]
         good = np.take_along_axis(sc, idx, 1) > 0
-        d = -sgn if direc == "fade" else sgn
         size = np.where(good, np.minimum(C / n, .01 * np.nan_to_num(np.take_along_axis(shift(ADV, 1), idx, 1))), 0)
-        r = d * np.take_along_axis(ID, idx, 1); cost = .00036 + .002
+        nxo = np.vstack([O[1:], O[-1:]]) * (.98 if d > 0 else 1.02)
+        trap = (LOCKD if d > 0 else LOCKU) & ~np.isnan(nxo)
+        with np.errstate(invalid="ignore"): rr = np.where(trap, np.clip(np.nan_to_num(nxo / O - 1), -.4, .4), ID)
+        r = d * np.take_along_axis(rr, idx, 1); cost = .00036 + .002
         p = (size * (r - cost)).sum(1); tt, yr, sh = stats(p, lo, split)
         if best is None or sh > best[0]: best = (sh, f"gap{th} sign{sgn} {direc} {lq} n{n} {trend}", p, (size * (r - 2 * cost)).sum(1), size.sum(1), tt, yr)
     sh, nm, p, p2, g, tt, yr = best

@@ -11,7 +11,7 @@ si = {s: i for i, s in enumerate(syms)}
 O, H, L = (P[c].to_numpy("float64") for c in ("open", "high", "low"))
 CL = P["close"].to_numpy("float64"); CF = P["close"].ffill().to_numpy("float64"); RAW = P["raw"].to_numpy("float64")
 BE = P["be"].to_numpy(); VAL = P["value"].to_numpy("float64")
-ADV = pd.DataFrame(VAL).rolling(20, min_periods=10).median().to_numpy()          # known after close t
+ADV = pd.DataFrame(VAL).rolling(20, min_periods=10).median().to_numpy().copy()        # known after close t
 with np.errstate(invalid="ignore"):
     LIQ = (ADV >= 2e7) & (RAW >= 20) & ~np.isnan(CL)
     PREV = np.vstack([np.full((1, N), np.nan), CF[:-1]])
@@ -21,6 +21,10 @@ m = np.nan_to_num(np.nanmean(np.where(np.vstack([LIQ[:1], LIQ[:-1]]), np.clip(R1
 MKT = np.concatenate([[1], np.cumprod(1 + m)])                                   # equal-weight liquid universe
 mg = np.nan_to_num(np.nanmean(np.where(np.vstack([LIQ[:1], LIQ[:-1]]), np.clip(GAP, -.3, .3), np.nan)[1:], axis=1))
 MKTO = np.concatenate([[1], MKT[:-1] * (1 + mg)])
+
+with np.errstate(invalid="ignore"):
+    LOCKU = (R1 >= .048) & (CL >= H * .999); LOCKD = (R1 <= -.048) & (CL <= L * 1.001)
+    OPENU = ((GAP >= .048) & (O >= H * .999)) | (H == L) & (R1 > 0); OPEND = ((GAP <= -.048) & (O <= L * 1.001)) | (H == L) & (R1 < 0)
 
 def nifty():
     x = pd.concat([pd.read_parquet(f, columns=["date", "index", "open", "close"]) for f in sorted(NF.glob("idx_*.parquet"))])
@@ -56,10 +60,10 @@ def mask_events(mask, side=1, score=None):
 def both(a, b): return tuple(np.concatenate([x, y]) for x, y in zip(a, b))
 
 @nb.njit(cache=True)
-def sim(t, s, side, ep, xi, cin, cout, size, O_, CF_, K, atopen, nifr, nifo, hedge):
+def sim(t, s, side, ep, xi, xp, cin, cout, size, O_, CF_, K, atopen, nifr, nifo, hedge):
     """events pre-sorted by (entry day, -score). Returns daily pnl, pnl at 2x cost, gross exposure, trades."""
     T = CF_.shape[0]; pnl = np.zeros(T); cost = np.zeros(T); gross = np.zeros(T)
-    sx = np.full(K, -1); ex = np.full(K, -1); sh = np.zeros(K); mark = np.zeros(K); z = np.zeros(K); sd = np.zeros(K); co = np.zeros(K)
+    sx = np.full(K, -1); ex = np.full(K, -1); sh = np.zeros(K); mark = np.zeros(K); z = np.zeros(K); en = np.zeros(K, np.int64); xx = np.zeros(K); sd = np.zeros(K); co = np.zeros(K)
     ne = len(t); k = 0; trades = 0
     for d in range(T):
         while k < ne and t[k] + 1 < d: k += 1
@@ -70,16 +74,17 @@ def sim(t, s, side, ep, xi, cin, cout, size, O_, CF_, K, atopen, nifr, nifo, hed
                 elif sx[q] < 0 and free < 0: free = q
             p = ep[k]
             if not dup and free >= 0 and p > 0 and size[k] > 1000:
-                sx[free] = s[k]; ex[free] = xi[k]; sh[free] = side[k] * size[k] / p; mark[free] = p; z[free] = size[k]; sd[free] = side[k]; co[free] = cout[k]
+                sx[free] = s[k]; ex[free] = xi[k]; sh[free] = side[k] * size[k] / p; mark[free] = p; z[free] = size[k]; sd[free] = side[k]; co[free] = cout[k]; en[free] = d; xx[free] = xp[k]
                 cost[d] += size[k] * cin[k]; trades += 1
-                if hedge: cost[d] += size[k] * 0.0002
+                if hedge: cost[d] += size[k] * 0.0008
             k += 1
         for q in range(K):
             if sx[q] >= 0:
-                c = CF_[d, sx[q]]
+                c = xx[q] if d >= ex[q] else CF_[d, sx[q]]
                 pnl[d] += sh[q] * (c - mark[q]); gross[d] += z[q]
                 if hedge:
-                    pnl[d] -= sd[q] * z[q] * nifr[d]
+                    hr = nifr[d] if d > en[q] else (nifo[d] if atopen else 0.0)     # hedge starts when the stock leg does
+                    pnl[d] -= sd[q] * z[q] * hr
                 mark[q] = c
                 if d >= ex[q]:
                     cost[d] += z[q] * co[q]; sx[q] = -1
@@ -109,32 +114,45 @@ def prep(ev, h, entry):
     k = LIQ[t, s] & (ep > 0)
     k &= (side > 0) | (h == 1 and atopen) | fo_members()[t, s]        # overnight shorts only via futures
     t, s, side, score, ep = t[k], s[k], side[k], score[k], ep[k]
+    intra = h == 1 and atopen; e = t + 1
+    bad = np.where(side > 0, (OPENU if atopen else LOCKU)[e, s], (OPEND if atopen else LOCKD)[e, s])
+    if intra: bad |= BE[e, s]
+    t, s, side, score, ep = (x[~bad] for x in (t, s, side, score, ep))
     o = np.lexsort((-np.nan_to_num(score), t))
     t, s, side, ep = t[o], s[o], side[o], ep[o]
     xi = np.minimum(t + (h if atopen else h + 1), T - 1)
-    return t, s, side, ep, xi
+    xp = CF[xi, s].copy()
+    if intra:                                   # locked at exit: short -> auction (next open +2%), long -> next open -2%
+        k = np.where(side > 0, LOCKD[xi, s], LOCKU[xi, s]) & (xi < T - 1)
+        nx = O[np.minimum(xi + 1, T - 1), s]; nx = np.where(np.isnan(nx), CF[xi, s] * np.where(side > 0, .93, 1.07), nx)
+        xp = np.where(k, nx * np.where(side > 0, .98, 1.02), xp); xi = xi + k
+    else:                                       # delivery long cannot sell while locked down: wait
+        for j in np.nonzero((side > 0) & LOCKD[xi, s])[0]:
+            while xi[j] < T - 1 and (LOCKD[xi[j], s[j]] or np.isnan(CL[xi[j], s[j]])): xi[j] += 1
+            xp[j] = CF[xi[j], s[j]]
+    return t, s, side, ep, xi, xp
 
 def nif_r():
     c = NIF.close.to_numpy(); return np.concatenate([[0], c[1:] / c[:-1] - 1])
-NR = nif_r()
+NR = nif_r(); NRO = (NIF.close / NIF.open - 1).fillna(0).to_numpy()
 
 def event_stats(ev, h, entry, lo=0, hi=T):
     """per-event net return in excess of the equal-weight market, t clustered by date."""
-    t, s, side, ep, xi = prep(ev, h, entry)
-    k = (t >= lo) & (xi < hi); t, s, side, ep, xi = t[k], s[k], side[k], ep[k], xi[k]
+    t, s, side, ep, xi, xp = prep(ev, h, entry)
+    k = (t >= lo) & (xi < hi); t, s, side, ep, xi, xp = t[k], s[k], side[k], ep[k], xi[k], xp[k]
     if len(t) < 10: return len(t), np.nan, np.nan
     ci, co, _ = costs_bps(t, s, side, h, entry == "o")
-    r = np.clip(CF[xi, s] / ep - 1, -.95, 3)
+    r = np.clip(xp / ep - 1, -.95, 3)
     mr = MKT[xi] / (MKTO if entry == "o" else MKT)[t + 1] - 1
     e = side * (r - mr) - ci - co
     u = e - e.mean(); g = np.bincount(t, weights=u); G = len(np.unique(t))
     return len(t), e.mean(), e.mean() / (np.sqrt((g ** 2).sum() * G / max(G - 1, 1)) / len(e) + 1e-12)
 
 def run_port(ev, h, entry, K, hedge):
-    t, s, side, ep, xi = prep(ev, h, entry)
+    t, s, side, ep, xi, xp = prep(ev, h, entry)
     ci, co, tax = costs_bps(t, s, side, h, entry == "o")
     size = np.minimum(C / K, .01 * ADV[t, s])
-    p1, p2, g, n = sim(t, s, side, ep, xi, ci, co, size, O, CF, K, entry == "o", NR, NR, hedge)
+    p1, p2, g, n = sim(t, s, side, ep, xi, xp, ci, co, size, O, CF, K, entry == "o", NR, NRO, hedge)
     tr = .312 if (h == 1 and entry == "o") or (side < 0).mean() > .5 else .208
     return p1, p2, g, n, tr, (t, s, side, ep, xi)
 
@@ -163,6 +181,7 @@ def finish(i, name, p1, p2, g, lo, split, hi, rate, nvar, train_t, train_s, trai
     corr = np.corrcoef(p1[split:hi], NR[split:hi])[0, 1] if p1[split:hi].std() > 0 else 0
     gap = .1 * np.percentile(g[lo:hi], 99)
     verdict = "pass" if tt > 3 and yr2 > 0 and train_t > 2 and at > .12 * C else ("shelf" if tt > 1 and yr2 > 0 and train_t > 1 else "fail")
+    if verdict != "fail" and evt[2] < 0: verdict = "fail"; note = "beta only (event excess negative in test); " + note
     row = dict(zip(COLS, [i, name, nvar, round(train_t, 2), round(tt, 2), round(float(evt[2]), 2), evt[0], round(float(evt[1]) * 1e4, 1),
                round(yr), round(at), round(yr2), round(dd), round(gap), round(float(corr), 2), round(train_s, 2), round(sh, 2), round(train_rs), verdict, note]))
     save(row)
@@ -181,7 +200,7 @@ def evaluate(i, variants, start=None, Ks=(5, 15), hedges=(False, True), note="",
         for K in Ks:
             for hd in hedges:
                 nvar += 1
-                t_, s_, side_, _, xi_ = prep(ev, h, entry)
+                t_, s_, side_, _, xi_, _ = prep(ev, h, entry)
                 if (xi_ < split).sum() < min_tr: continue
                 p1, p2, g, n, rate, _ = run_port(ev, h, entry, K, hd)
                 tt, yr, sh = stats(p1, lo, split)

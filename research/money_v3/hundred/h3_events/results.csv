@@ -1,5 +1,7 @@
 id,variant,n_variants,t_train,t_test,ev_t_test,n_test,net_bps,Rs_per_yr_on_21L_pre_tax,Rs_after_tax,x2cost_Rs,maxDD,gap_loss,corr_with_NIFTY,sharpe_train,sharpe_test,train_Rs,verdict,note
-E08,add side-1 off5 h10 K=5 hedge=1,384,3.18,0.44,0.23,111,15.1,27269,16985,19002,-212803,210000,0.01,0.85,0.2,96581,fail,"F&O entry seen from first bhavcopy day, so no pre-effective leg"
-E12,uc side-1 h1 o band0.048 fresh0 vol0 K=15 hedge=1,1920,6.16,3.11,-0.36,10220,-1.6,466417,267507,-43981,-1279330,210000,0.3,1.55,1.36,342096,fail,close=high/low proxy for circuit; open entry skips locked names only partially
+E08,add side-1 off5 h10 K=5 hedge=0,384,3.06,-0.16,0.23,111,15.1,-11123,-18263,-18280,-429379,210000,-0.17,0.82,-0.07,136243,fail,"F&O entry seen from first bhavcopy day, so no pre-effective leg"
+E11,off33 h250 side1 all K=5 hedge=0,2016,3.86,1.65,-1.51,515,-325.3,418029,331079,409268,-1135442,210000,0.43,0.98,0.73,631468,fail,listing = first day in panel; intraday shorts only unless F&O
+E12,uc side-1 h1 o band0.048 fresh0 vol0 K=15 hedge=0,1920,5.93,3.15,-0.36,10220,-1.6,443701,249695,-17731,-1187570,210000,-0.1,1.5,1.37,301971,fail,close=high/low proxy for circuit; open entry skips locked names only partially
 E13,fresh1 vol0 h120 liq2e+07 rank-vol K=15 hedge=0,768,3.86,0.51,3.55,3749,198.0,104568,62754,84625,-753125,210000,0.59,0.97,0.22,514089,fail,
-E14,to_EQ side-1 off0 h1 K=15 hedge=1,400,2.43,-0.35,-1.45,460,-29.0,-9440,-16170,-36321,-183780,28000,0.01,0.61,-0.15,11501,fail,surveillance proxy = move to/from trade-to-trade (BE) series; ASM history not served
+E14,to_EQ side1 off5 h60 K=15 hedge=0,400,2.22,1.25,0.64,497,112.5,251396,199106,220733,-810084,210000,0.48,0.56,0.54,75979,shelf,surveillance proxy = move to/from trade-to-trade (BE) series; ASM history not served
+E17,on60 2e8 n5 intraday_short,459,6.97,3.7,,0,,1029107,708025,320819,-615489,210000,-0.22,1.8,1.66,1316733,fail,FAIL: locked upper-circuit shorts go to auction; with next-open+2% cover and no T2T 2021-26 = -3.5L/yr (v7_intraday_short/attack.py); F&O only +2.6L/yr t 1.2
