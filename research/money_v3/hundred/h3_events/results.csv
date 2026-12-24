@@ -1,0 +1,5 @@
+id,variant,n_variants,t_train,t_test,ev_t_test,n_test,net_bps,Rs_per_yr_on_21L_pre_tax,Rs_after_tax,x2cost_Rs,maxDD,gap_loss,corr_with_NIFTY,sharpe_train,sharpe_test,train_Rs,verdict,note
+E08,add side-1 off5 h10 K=5 hedge=1,384,3.18,0.44,0.23,111,15.1,27269,16985,19002,-212803,210000,0.01,0.85,0.2,96581,fail,"F&O entry seen from first bhavcopy day, so no pre-effective leg"
+E12,uc side-1 h1 o band0.048 fresh0 vol0 K=15 hedge=1,1920,6.16,3.11,-0.36,10220,-1.6,466417,267507,-43981,-1279330,210000,0.3,1.55,1.36,342096,fail,close=high/low proxy for circuit; open entry skips locked names only partially
+E13,fresh1 vol0 h120 liq2e+07 rank-vol K=15 hedge=0,768,3.86,0.51,3.55,3749,198.0,104568,62754,84625,-753125,210000,0.59,0.97,0.22,514089,fail,
+E14,to_EQ side-1 off0 h1 K=15 hedge=1,400,2.43,-0.35,-1.45,460,-29.0,-9440,-16170,-36321,-183780,28000,0.01,0.61,-0.15,11501,fail,surveillance proxy = move to/from trade-to-trade (BE) series; ASM history not served

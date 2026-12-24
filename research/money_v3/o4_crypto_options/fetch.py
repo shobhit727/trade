@@ -20,8 +20,8 @@ def base():
     for c in ("BTC", "ETH"):
         rows, off = [], 0
         while True:
-            x = get(f"{API}get_delivery_prices?index_name={c.lower()}_usd&count=1000&offset={off}")["result"]; rows += x["data"]; off += 1000
-            if off >= x["records_total"]: break
+            x = get(f"{API}get_delivery_prices?index_name={c.lower()}_usd&count=1000&offset={off}")["result"]; rows += x["data"]; off += len(x["data"])
+            if off >= x["records_total"] or not x["data"]: break
         pd.DataFrame(rows).to_parquet(f"{D}/{c}_delivery.parquet")
         rows, a, end = [], ms("2019-06-01"), ms("2026-12-23")
         while a < end:

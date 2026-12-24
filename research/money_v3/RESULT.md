@@ -1,4 +1,4 @@
-# money_v3 result (running log, updated 2026-12-23)
+# money_v3 result (running log, updated 2026-12-24)
 **Goal:** Rs 30 lakh/yr after tax on Rs 21 lakh. **Best so far within the 15% crash limit: Rs 2.4-2.9 lakh/yr** (hindsight, not cleared for real money).
 Rules: `PROTOCOL.md`. Ranges are 31.2% F&O tax / no other income. Nothing here places orders.
 
@@ -21,13 +21,13 @@ Caveats: parts were picked after seeing this period; stock legs made only about 
 | `o2_strangle_opt` | can optimisers improve the index strangle? | done | no. Fixed rule 98k/yr pre-tax vs 50-73k tuned for return |
 | `o3_stock_options` | sell premium on NSE stock options | done | near miss. t 2.7, 1.06L/yr pre-tax at Rs 48L notional; x2 cost t 1.5 |
 | `combine` | every subset of 28 streams; optimised sizing | done | mixing helps, optimised weights hurt (one lost the whole account) |
-| `o4_crypto_options` | Deribit / Delta India BTC and ETH options | running | |
+| `o4_crypto_options` | Deribit / Delta India BTC and ETH options | paused (batch 3), data part-downloaded | |
 | `o5_rebuild` | independent rebuild of o3, with daily drawdown | running | |
 | `hundred/h1_harness` | is the harness or optimiser itself flawed? | running | |
-| `hundred/h2_ml_stocks` | one model over all NSE stocks | running | |
-| `hundred/h3_events` | delivery, FII positions, bulk deals, results, index changes | running | |
+| `hundred/h2_ml_stocks` | one model over all NSE stocks | paused (batch 2) | |
+| `hundred/h3_events` | delivery, FII positions, bulk deals, results, index changes | paused (batch 2), 4 of 20 done, all fail | |
 | `hundred/h4_options` | more profit per rupee of crash loss | running | |
-| `hundred/h5_crypto` | pooled learning, funding, listings, fills | running | |
+| `hundred/h5_crypto` | pooled learning, funding, listings, fills | paused (batch 3) | |
 
 ## Open before real money
 Real bid/ask fills, broker margins, tax treatment (CA), and `GOAL.md` section 3, which bans F&O, shorts and leverage: only the owner can amend it.
