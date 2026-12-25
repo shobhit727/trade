@@ -317,3 +317,5 @@ its own right (e.g., regime-gated shorts), not just leverage on trend flips.
 
 Later work lives in `research/money_v1` to `money_v3`; index in `research/README.md`, current status in `research/money_v3/RESULT.md`.
 Tuning every catalogue strategy per instrument found no edge. Selling index and stock options is the only near-pass, limited by overnight crash risk, and conflicts with `GOAL.md` section 3.
+
+**2026-12-25:** all 100 experiments finished, no full pass. Best plan about Rs 2.45L/yr after tax on Rs 21L (2022-26, chosen with hindsight). Best open lead: shorting stocks the day after a >2% fall on results, same day only; paper record from 28 Dec 2026.

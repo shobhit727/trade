@@ -48,7 +48,9 @@ and only about 4 names fit under 15%. Four names on the 2016-26 record: about Rs
 | `hundred/h1_harness` | is the harness or optimiser itself flawed? | done, 2 checks skipped | old test was too weak. Corrected pooled rerun: 5 NSE strategies have a signal before costs, **0 after costs**; same for crypto (9, then 0) |
 | `hundred/h2_ml_stocks` | one model over all NSE stocks | done | fail 20/20. Finds planted edges, but none beats equal-weighting the universe (excess t <= 1.3) |
 | `hundred/h3_events` | delivery, FII positions, bans, results, dividends, index changes | done, 20 ideas | one candidate, E06, judged in `v11_results_short`; E04 in `v9_ban_short`; the rest fail or shelf |
-| `v11_results_short` | short the day after a >2% fall on results, same day | done, paper trade | near miss: 1.8L/yr after tax on real 1-minute prices (t 2.8); 1.1L at 10 bps slippage |
+| `v11_results_short` | short the day after a >2% fall on results, same day | done, paper trade | near miss: 1.9L/yr after tax on real 1-minute prices (t 3.0) after an independent review; 1.2L at 10 bps slippage |
+| `v12_intraday_drift` | next-day falls beyond results days | 1-minute test running | best rule false (locked stocks); faded gap-up short still open |
+| `v13_ipo` | one retail lot per IPO | done | shelf: at most about Rs 20,000 a year per person |
 | `v7_intraday_short` | short overnight risers within the day | done | fail. Rs 7L/yr after tax on paper, a loss once upper-circuit locks are included |
 | `v8_released_models` | released models as they are: Kronos, EXAONE-Forecast-for-Finance, Chronos-2 | done | fail. No usable direction skill; real volatility skill, not yet worth money. EXAONE's licence forbids trading use |
 | `v9_ban_short` | short on a stock's first F&O-ban day, same day | done | **shelf + paper trade.** 3.3L/yr after tax 2022-26 (t 3.4), 14 good years, but near zero in 2025-26 |
