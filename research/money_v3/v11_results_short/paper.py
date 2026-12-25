@@ -50,7 +50,7 @@ C = pd.DataFrame(C, columns=["signal", "symbol", "react", "adv"]).sort_values(["
 if replay: P = C[C.signal >= start].copy(); P["made"] = "replay"
 else:
     P = pd.read_csv(PICKS, parse_dates=["signal"]) if PICKS.exists() else pd.DataFrame(columns=[*C, "made"]); q = C[C.signal >= start].copy(); q["made"] = pd.Timestamp.now("UTC").strftime("%F %H:%M"); have = set(map(str, P.signal))
-    q = q[[str(x) not in have for x in q.signal]]; P = pd.concat([P, q]) if len(P) else q; P.to_csv(PICKS, index=False)                                                                     # a day's list is written once
+    q = q[~q.signal.astype(str).isin(have)]; P = pd.concat([P, q]) if len(P) else q; P.to_csv(PICKS, index=False)                                                                     # a day's list is written once
     last = P[P.signal == cal[-1]]; print(f"\nSHORTS FOR THE TRADING DAY AFTER {cal[-1].date()}:", "none" if not len(last) else "\n" + last[["symbol", "react", "rs"]].round(3).to_string(index=False))
 rows = []
 for x in P.itertuples():
