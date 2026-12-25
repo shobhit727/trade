@@ -46,13 +46,14 @@ and only about 4 names fit under 15%. Four names on the 2016-26 record: about Rs
 | `o5_rebuild` | independent rebuild of o3, with daily drawdown | done | reproduces within 10%; true drawdown is larger than o3 showed |
 | `hundred/h1_harness` | is the harness or optimiser itself flawed? | done, 2 checks skipped | old test was too weak. Corrected pooled rerun: 5 NSE strategies have a signal before costs, **0 after costs**; same for crypto (9, then 0) |
 | `hundred/h2_ml_stocks` | one model over all NSE stocks | done | fail 20/20. Finds planted edges, but none beats equal-weighting the universe (excess t <= 1.3) |
-| `hundred/h3_events` | delivery, FII positions, bans, results, index changes | 16 of 20 done | no pass yet; E04 moved to `v9_ban_short` |
+| `hundred/h3_events` | delivery, FII positions, bans, results, dividends, index changes | done, 20 ideas | one candidate, E06, judged in `v11_results_short`; E04 in `v9_ban_short`; the rest fail or shelf |
+| `v11_results_short` | short the day after a >2% fall on results, same day | running | survives daily-price checks; 1-minute account test pending |
 | `v7_intraday_short` | short overnight risers within the day | done | fail. Rs 7L/yr after tax on paper, a loss once upper-circuit locks are included |
 | `v8_released_models` | released models as they are: Kronos, EXAONE-Forecast-for-Finance, Chronos-2 | done | fail. No usable direction skill; real volatility skill, not yet worth money. EXAONE's licence forbids trading use |
 | `v9_ban_short` | short on a stock's first F&O-ban day, same day | done | **shelf + paper trade.** 3.3L/yr after tax 2022-26 (t 3.4), 14 good years, but near zero in 2025-26 |
 | `v10_grid` | crypto grid that won every quarter | done | fail. Hourly-bar artefact; loses 6.8L/yr on true 1-minute prices |
 | `hundred/h4_options` | more profit per rupee of crash loss | done | none of 20 pass (12,700 variants). Best equal the plain strangle, about 90k/yr pre-tax. h19 ranked 1st of 3,016 in training, 179th on test |
-| `hundred/h5_crypto` | carry, listings, fills, seasonality | 16 of 20 done | no pass yet; C18 moved to `v10_grid` |
+| `hundred/h5_crypto` | carry, listings, fills, positioning, seasonality | done, 20 ideas | no pass; C04, C05, C15, C19 shelf; C18 failed in `v10_grid` |
 
 ## Open before real money
 Real bid/ask fills, broker margins, tax treatment (CA), and `GOAL.md` section 3, which bans F&O, shorts and leverage: only the owner can amend it.
