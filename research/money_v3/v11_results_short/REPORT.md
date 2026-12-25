@@ -1,0 +1,26 @@
+# Short the day after a bad results reaction, same day: NEAR MISS, best candidate so far. Paper trade
+Rule (h3 E06): results day r; fall over 2% from close r-1 to close r+1 on over 2x normal value; short the next morning, cover that afternoon. Up to 5 stocks, Rs 4.2L each, no overnight position.
+Rebuilt separately from daily prices (`daily_check.py`), then on every tradable 1-minute day since 2022 (`fills.py`, `book.py`).
+
+**Daily prices, 2010-26:** positive in all four periods, also with circuit locks, no trade-to-trade stocks and 10 or 20 bps slippage a side. F&O stocks alone: no edge left in 2025-26.
+
+**1-minute prices 2022-26, stocks on Zerodha's current intraday list and not in F&O (1,455 trades, 84% of the selected ones had data), Rs L/yr pre-tax (after tax):**
+| fill | 2022-26 | 2022-24 | 2025 | 2026 |
+|---|---|---|---|---|
+| average price 09:16-09:20, + 5 bps a side | **2.6 (1.8), t 2.8** | 2.3 (1.6) | 4.5 (3.1) | 1.5 (1.0) |
+| + 10 bps a side | 1.6 (1.1), t 1.7 | 1.6 (1.1) | 3.2 (2.2) | 0.0 |
+| opening print + 10 bps | 4.0 (2.8), t 3.7 | 1.6 (1.1) | 8.1 (5.6) | 7.0 (4.9) |
+Selling at the minute lows and covering at the highs removes the whole edge. Drawdown -10%, worst day -4.2% of capital (24 Jul 2024). Without the 10 best days: 1.3L pre-tax.
+
+**In the account (`combine.py`), after tax, 30% NIFTY / 30% gold / 40% liquid + index strangle, 2022-26:**
+| | L/yr | 2025-26 | 2026 | max drawdown | crash loss |
+|---|---|---|---|---|---|
+| without | 2.45 | 2.87 | 0.82 | -9.5% | 14.6% |
+| with, 5 bps | **4.20** | 4.89 | 1.67 | -12.0% | 14.6% |
+| with, 10 bps | 3.53 | 3.91 | 0.59 | -13.0% | 14.6% |
+
+**Why not a pass:** t 2.8 (3 needed) at 5 bps, zero in 2026 at 10 bps, picked from 2,560 variants, and today's broker list is applied to the past. Real fills are unknown.
+The "not F&O" filter was added after seeing results. `GOAL.md` bans shorts and intraday.
+
+**Paper record:** `PYTHONPATH=. python3 research/money_v3/v11_results_short/paper.py`, any evening from 28 Dec 2026. Replay of November 2026: 47 of 49 picks match the backtest (2 differ);
+44 scored trades **lost Rs 41,000** before tax. Drop the idea if it is negative after 8 weeks.

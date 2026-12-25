@@ -16,3 +16,4 @@
 | Short on first F&O-ban day, intraday | 3.3L/yr after tax 2022-26 at 5 bps slippage, near zero in 2025-26, account drawdown over 20% | paper trade; revive if new events fall 50+ bps |
 | Volatility forecasts from Kronos / Chronos-2 | IC beyond trailing volatility 0.10-0.28 | choosing which stock strangles to sell |
 | Crypto spot vs quarterly futures basis (C05) | 0.5L/yr after tax, t 3.4, drawdown -0.9%; 0.04L if losses cannot be offset | if crypto tax allows offset |
+| Results-day short (`v11_results_short`) | 1.8L/yr after tax, t 2.8 | paper record from 28 Dec 2026 |
