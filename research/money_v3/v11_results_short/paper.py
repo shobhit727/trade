@@ -61,8 +61,8 @@ for x in P.itertuples():
         time.sleep(1); q = S.get(f"https://api.upstox.com/v3/historical-candle/NSE_EQ%7C{c}/minutes/1/{d.date()}/{d.date()}", timeout=60); a = q.json().get("data", {}).get("candles", []) if q.status_code == 200 else []
         y = pd.DataFrame([v[:6] for v in a], columns="ts o h l c v".split()); y["ts"] = pd.to_datetime(y.ts).dt.tz_localize(None)
     y = y[y.ts.dt.normalize() == d] if y is not None and len(y) else pd.DataFrame()
-    if not len(y): rows.append((d.date(), x.symbol, x.rs, None, None, None, x.made)); continue
+    if not len(y): rows.append((d.date(), x.symbol, x.rs, None, None, None, None, x.made)); continue
     t = y.ts.dt.hour * 60 + y.ts.dt.minute; tp = (y.h + y.l + y.c) / 3; vw = lambda a, b: (tp * y.v)[(t >= a) & (t < b)].sum() / max(1, y.v[(t >= a) & (t < b)].sum()); a, b = vw(556, 561), vw(910, 920)
-    ok = pd.Timestamp(x.made) < d + pd.Timedelta(hours=3, minutes=45) if x.made != "replay" else False; rows.append((d.date(), x.symbol, x.rs, a, b, x.rs * (1 - b / a - .0006 - .0010) - 47 if a and b else None, x.made + ("" if ok or replay else " LATE")))
-R = pd.DataFrame(rows, columns=["day", "symbol", "rs", "short_at", "cover_at", "net_rs", "list_made"]); print("\n" + (R.round(2).to_string(index=False) if len(R) else "no completed paper trades yet"))
-if len(R): z = R[~R.list_made.str.contains("LATE")]; print(f"\n{z.net_rs.notna().sum()} scored trades, net before tax Rs {z.net_rs.sum():,.0f}; the backtest expects about Rs 800-900 a trade at 5 bps slippage. LATE = list made after the market opened, not counted.")
+    ok = pd.Timestamp(x.made) < d + pd.Timedelta(hours=3, minutes=45) if x.made != "replay" else False; rows.append((d.date(), x.symbol, x.rs, a, b, x.rs * (1 - b / a - .0006 - .0010) - 47 if a and b else None, x.rs * (1 - b / y.o.iloc[0] - .0016) - 47 if b else None, x.made + ("" if ok or replay else " LATE")))
+R = pd.DataFrame(rows, columns=["day", "symbol", "rs", "short_at", "cover_at", "net_rs", "net_if_sold_at_open", "list_made"]); print("\n" + (R.round(2).to_string(index=False) if len(R) else "no completed paper trades yet"))
+if len(R): z = R[~R.list_made.str.contains("LATE")]; print(f"\n{z.net_rs.notna().sum()} scored trades, net before tax Rs {z.net_rs.sum():,.0f} (Rs {z.net_if_sold_at_open.sum():,.0f} if sold in the opening auction); the backtest expects about Rs 800-900 a trade at 5 bps slippage. LATE = list made after the market opened, not counted.")

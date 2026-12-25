@@ -24,3 +24,7 @@ The "not F&O" filter was added after seeing results. `GOAL.md` bans shorts and i
 
 **Paper record:** `PYTHONPATH=. python3 research/money_v3/v11_results_short/paper.py`, any evening from 28 Dec 2026. Replay of November 2026: 47 of 49 picks match the backtest (2 differ);
 44 scored trades **lost Rs 41,000** before tax. Drop the idea if it is negative after 8 weeks.
+
+**Entry orders (`entry.py`), 15 limit-order variants, same size caps as above:** a limit sell 30-60 bps below the opening print until 10:00, else skip, makes 1.9-2.1L after tax (t 3.4-3.6) against 1.8L (t 2.8) for
+the average-price entry. Small gain, chosen in-sample; 15 bps slippage still cuts it to 1.0L. Selling in the opening auction itself would be worth more, but auction depth in these stocks is unknown; the paper tool now records both prices.
+**Tax:** losses on same-day shares are speculative and cannot offset option profits. `combine.py` now applies this; the account figures barely change (3.51L instead of 3.53L at 10 bps).
