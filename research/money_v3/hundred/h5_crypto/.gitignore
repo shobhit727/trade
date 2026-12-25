@@ -1,0 +1,4 @@
+variants/
+daily/
+__pycache__/
+*.log

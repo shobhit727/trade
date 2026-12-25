@@ -31,7 +31,7 @@ def raw(k):
 
 def tradfi_mask():
     """Stock/ETF/commodity perps: weekend volume collapses. Judged on first 60 days traded."""
-    qv = raw("qv"); wk = (TIMES.dayofweek >= 5).to_numpy(); bad = []
+    qv = raw("qv"); wk = np.asarray(TIMES.dayofweek >= 5); bad = []
     for j in range(len(SYMS)):
         i = np.flatnonzero(np.isfinite(qv[:, j]))[:24 * 60]
         if len(i) and i[0] > 24 * 1800 and wk[i].any() and (~wk[i]).any():
@@ -43,10 +43,14 @@ def tradfi_mask():
 class Panel:
     """Bars of `step` hours. O[i]=open of bar i. All features at row i use bars < i (known at O[i], trade assumed at O[i]
     plus slippage; with step>=4 the one-tick delay is covered by the slippage charge; `lag=1` adds a full bar)."""
-    def __init__(self, step=24, top=None):
+    def __init__(self, step=24, top=150):
         self.step = step
         O, C, qv, F, tb = (raw(k) for k in ("O", "C", "qv", "F", "tb"))
         keep = ~tradfi_mask()
+        if top:                                   # only symbols ever in the top-`top` by trailing 30d volume
+            dq = np.nansum(qv[: len(qv) // 24 * 24].reshape(-1, 24, qv.shape[1]), 1)
+            r = pd.DataFrame(dq).replace(0, np.nan).rolling(30, min_periods=15).median().rank(axis=1, ascending=False)
+            keep &= (r.min() <= top).to_numpy()
         n = len(TIMES) // step
         self.t = TIMES[::step][:n]
         def blk(a): return a[: n * step][:, keep].reshape(n, step, -1)
@@ -181,10 +185,14 @@ def select(p, idea, variants, default, overlay=True, note="", seen=""):
         W = side(W, q.side)
         if q.gate != "all": W = W * G[q.gate][:, None]
         a, _ = stats(p, W, TRAIN); b, d = stats(p, W, TEST)
-        out[k] = (q, a, b, d, stats(p, W, TRAIN)[1])
+        net = sim(p, W)[0]
+        m = p.t >= TEST[0]
+        lag = stats(p, p.lag(W), TEST)[0]["pre"]
+        out[k] = (q, a, b, d, stats(p, W, TRAIN)[1], lag, float(net[m].min()))
     dflt = base[base.v == default].iloc[0]
     extra = dict(n=len(r), med_te=float(base.t_te.median()), dflt_te=float(dflt.t_te), pos_te=float((base.r_te > 0).mean()))
-    for k, (q, a, b, d, dtr) in out.items():
+    for k, (q, a, b, d, dtr, lag, wn) in out.items():
+        extra.update(lag=lag, wname=wn)
         report(idea + ("" if k == "pick" else "b"), f"{q.v}|{q.side}|{q.gate}", extra, a, b, d, dtr, note, seen)
 
 def report(idea, pick, extra, a, b, d, dtr, note="", seen=""):

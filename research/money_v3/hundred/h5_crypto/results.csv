@@ -1,0 +1,25 @@
+id,pick,n_variants,t_train,t_test,net_bps,Rs_per_yr_on_21L_pre_tax,Rs_after_tax,Rs_no_offset,x2cost_Rs,maxDD,gap_loss,corr_with_NIFTY,med_variant_t_test,default_t_test,frac_variants_pos_test,verdict,note
+C02,u150h7_carry+taker+-size|ls|all,486,6.07,0.03,0.7,5153,-8146,-756069,-82613.0,-0.179,-0.052,,0.86,1.17,0.72,fail,signs+subset of 14 signals chosen on train (16k blends x 9 grids)
+C02b,u150h7_carry+taker+-size|ls|all,486,6.07,0.03,0.7,5153,-8146,-756069,-82613.0,-0.179,-0.052,,0.86,1.17,0.72,fail,signs+subset of 14 signals chosen on train (16k blends x 9 grids)
+C03,f3m0q0.2u150h1|ls|hifund,8748,4.82,0.68,21.5,17397,11969,-39340,7580.0,-0.011,-0.011,,-0.72,-0.81,0.16,fail,2025-26 carry seen by v1
+C03b,f1m0q0.3u150h7|ls|all,8748,4.42,-2.03,-50.4,-531311,-538998,-1602198,-660252.0,-0.564,-0.076,,-0.72,-0.81,0.16,fail,2025-26 carry seen by v1
+C16,ens_u30h3iv|long|wkend,3888,3.19,1.1,23.2,62213,32313,-21808,40675.0,-0.038,-0.012,,0.33,0.24,0.62,fail,
+C16b,ma_u10h7eq|ls|all,3888,1.64,0.63,95.0,446033,306870,-179385,412150.0,-0.477,-0.122,,0.33,0.24,0.62,fail,
+C20,BTC_ma5_100|ls|all,132,3.3,0.03,8.7,10496,-22926,-77677,-7609.0,-0.37,-0.073,,-0.15,0.27,0.41,fail,spot-only long/cash; no-offset column is the legal tax for VDA
+C20b,BTC_ma5_100|ls|all,132,3.3,0.03,8.7,10496,-22926,-77677,-7609.0,-0.37,-0.073,,-0.15,0.27,0.41,fail,spot-only long/cash; no-offset column is the legal tax for VDA
+C11,top20L20z2.5x0.0b1c0.75|long|hifund,2592,2.5,0.56,176.7,14293,8483,7606,13641.0,-0.018,-0.014,,-0.98,-1.47,0.24,fail,
+C11b,top20L10z2.5x0.75b0c0.75|ls|all,2592,0.47,-0.43,-11.9,-52796,-57079,-294897,-93390.0,-0.136,-0.049,,-0.98,-1.47,0.24,fail,
+C12,d1h60s0.3ETH,300,3.69,0.92,565.7,300073,206362,-260357,265996.0,-0.37,-0.05,,0.31,0.26,0.64,fail,v3 saw 2024-26; no unused listings exist on this venue
+C13,fut_l4h24s0.3longNone,432,0.99,-0.55,-372.4,-36775,-38605,-64393,-39476.0,-0.092,-0.038,,0.08,-0.03,0.52,fail,"entry >=1h after announcement; titles parsed, 'Multiple' futures notices have no names"
+C04,L30e0.1x0.0K5top30,540,19.81,8.44,256.7,84498,58134,40123,76630.0,-0.003,-0.002,,-0.04,-1.12,0.46,shelf,no-offset column here is per-DAY; per-leg tax printed in log
+C05,t0.06x-9.0d60-200BTC,432,2.73,3.41,109.8,72297,49741,4029,56562.0,-0.009,-0.003,,3.15,3.45,0.82,shelf,long spot short quarterly; spot leg gains are VDA (no offset); reverse side needs spot borrow (cost not modelled)
+C01,momL30k3u60q0.1h7|ls|hifund,9720,4.15,-0.7,-29.0,-17671,-19586,-50462,-23432.0,-0.032,-0.012,,-0.86,-1.3,0.39,fail,
+C01b,momL30k3u60q0.1h7|ls|all,9720,2.92,0.88,23.9,463958,255520,-1325777,280108.0,-0.373,-0.078,,-0.86,-1.3,0.39,fail,
+C19,"usdt L720 z1.0 x1.0 limit, fee20bp through10bp",499,3.29,2.22,,61880,38559,38559,,-0.008,,,,,,shelf,"VDA: no-offset tax is the law; 1% TDS withholds 0.0x capital/yr; thin candles, no order book; XRP gap pick (taker) was a stale-print artefact t_test -12.6"
+C09,xs_s6u30q0.1h18|ls|hifund,2268,4.84,1.27,73.6,96047,66080,22825,85050.0,-0.017,-0.017,,-0.95,-1.11,0.18,fail,
+C09b,xs_s1u30q0.2h18|ls|all,2268,3.92,-1.09,-20.4,-654353,-671589,-2216878,-924050.0,-0.757,-0.173,,-0.95,-1.11,0.18,fail,
+C15,n330k16x4u50|long|wkend,1728,3.84,1.89,45.2,105474,69413,17519,85966.0,-0.024,-0.013,,0.02,-0.02,0.52,shelf,
+C15b,n60k8x4u20|ls|all,1728,1.68,-0.23,-6.7,-73931,-114569,-597533,-160258.0,-0.239,-0.064,,0.02,-0.02,0.52,fail,
+C17,r0-150d1.0h1s1,300,13.17,3.27,3.7,2325212,1550236,-6525435,-7921836.0,-0.386,-0.192,,0.2,-0.93,0.55,fail,filled only if price trades 1bp through; exit taker
+C18,h_r0-50g0.01K6s168,102,7.91,4.31,4.1,1110429,763975,136823,454265.0,-0.111,-0.035,,0.76,3.43,0.7,shelf,trade-through fills; no queue/ADL model
+C10,ETHw60z8h240fademaker,640,2.69,-0.57,-26.5,-93061,-113874,-190374,-132740.0,-0.247,-0.106,,-5.08,-15.08,0.03,fail,"1m, 14 liquid alts; 2022-2024 train"

@@ -1,7 +1,17 @@
 id,variant,n_variants,t_train,t_test,ev_t_test,n_test,net_bps,Rs_per_yr_on_21L_pre_tax,Rs_after_tax,x2cost_Rs,maxDD,gap_loss,corr_with_NIFTY,sharpe_train,sharpe_test,train_Rs,verdict,note
+E01,pct80q2 up side1 h60 adv2e+07 K=15 hedge=0,3072,3.63,2.67,0.68,315,85.1,227416,180114,211679,-398338,210000,0.35,0.96,1.23,372472,shelf,
+E02,FII idxfut pct250 th0 sg1 h1 long,1260,3.39,1.35,,0,,110029,75700,97065,-230427,210000,0.59,1.01,0.7,208456,shelf,"NIFTY futures, 1x notional"
+E03,FII-CLIENT opt pct250 th0.25 sg1 h3 long,13020,4.23,0.76,,0,,55697,34320,41319,-271106,210000,0.52,1.26,0.39,221702,fail,"NIFTY futures, 1x notional"
+E04,enter side-1 off0 h1 any o K=5 hedge=0,2160,6.38,4.34,3.57,612,36.2,372983,256612,285413,-209263,126000,-0.19,1.84,2.17,381329,pass,"verified on 1-min 2022+: 0916->1515 short 55bps gross vs 15 control; 3.3L/yr after tax at 1x (50% per name), t 3.4; dies at ~25bps/side"
+E07,500 add side1 eff-1 h10 K=15 hedge=0,4800,3.83,2.3,0.86,270,27.9,170284,134865,152670,-173425,210000,0.24,1.02,1.06,103099,shelf,announcement date from press-release file name
 E08,add side-1 off5 h10 K=5 hedge=0,384,3.06,-0.16,0.23,111,15.1,-11123,-18263,-18280,-429379,210000,-0.17,0.82,-0.07,136243,fail,"F&O entry seen from first bhavcopy day, so no pre-effective leg"
-E11,off33 h250 side1 all K=5 hedge=0,2016,3.86,1.65,-1.51,515,-325.3,418029,331079,409268,-1135442,210000,0.43,0.98,0.73,631468,fail,listing = first day in panel; intraday shorts only unless F&O
-E12,uc side-1 h1 o band0.048 fresh0 vol0 K=15 hedge=0,1920,5.93,3.15,-0.36,10220,-1.6,443701,249695,-17731,-1187570,210000,-0.1,1.5,1.37,301971,fail,close=high/low proxy for circuit; open entry skips locked names only partially
-E13,fresh1 vol0 h120 liq2e+07 rank-vol K=15 hedge=0,768,3.86,0.51,3.55,3749,198.0,104568,62754,84625,-753125,210000,0.59,0.97,0.22,514089,fail,
-E14,to_EQ side1 off5 h60 K=15 hedge=0,400,2.22,1.25,0.64,497,112.5,251396,199106,220733,-810084,210000,0.48,0.56,0.54,75979,shelf,surveillance proxy = move to/from trade-to-trade (BE) series; ASM history not served
+E11,off33 h250 side1 all K=5 hedge=0,2016,3.86,1.65,-1.76,514,-372.0,418029,331079,409268,-1135442,210000,0.43,0.98,0.73,631468,fail,beta only (event excess negative in test); listing = first day in panel; intraday shorts only unless F&O
+E12,lc side-1 h1 o band0.048 fresh1 vol0 K=15 hedge=0,1920,2.55,-1.73,-2.63,2019,-35.8,-151383,-151383,-242104,-878975,154000,-0.12,0.64,-0.75,83804,fail,close=high/low proxy for circuit; open entry skips locked names only partially
+E13,fresh1 vol0 h120 liq2e+07 rank-vol K=15 hedge=0,768,3.88,0.55,3.45,3712,193.2,111644,69487,91728,-720279,210000,0.6,0.98,0.24,517050,fail,
+E14,to_EQ side1 off5 h60 K=15 hedge=0,400,2.28,1.31,0.48,478,80.0,263250,207013,233138,-687090,210000,0.48,0.58,0.57,76461,shelf,surveillance proxy = move to/from trade-to-trade (BE) series; ASM history not served
+E15,rbi off-2 len2 sg1,288,2.2,1.05,,0,,23616,16248,14680,-85780,210000,0.11,0.58,0.48,37934,shelf,NIFTY futures; RBI dates typed from memory (2016-2025)
+E16,tot k5 dist0.02-0.12 sg-1 toexp K=15 hedge=0,2112,1.93,1.72,-1.44,3990,-21.5,167326,115121,128873,-201877,210000,-0.32,0.67,1.04,129329,fail,beta only (event excess negative in test); max-OI strike k days before monthly expiry; sg1 = toward strike
 E17,on60 2e8 n5 intraday_short,459,6.97,3.7,,0,,1029107,708025,320819,-615489,210000,-0.22,1.8,1.66,1316733,fail,FAIL: locked upper-circuit shorts go to auction; with next-open+2% cover and no T2T 2021-26 = -3.5L/yr (v7_intraday_short/attack.py); F&O only +2.6L/yr t 1.2
+E18,gap0.01 sign1 fade fo n3 any,576,25.72,0.48,,0,,120785,10277,-909081,-1609490,210000,-0.26,6.65,0.21,5409691,fail,"entry at daily open print +20bps RT slip: optimistic, needs 1-min check"
+E19,w60 z2.0 h20 both K=5 hedge=0,360,5.21,1.78,2.96,805,70.1,230667,182689,161778,-626206,210000,0.44,1.31,0.78,427894,shelf,share classes + holdco/subsidiary list; short leg only when in F&O
+E20,nifty w20 th0.02 h2 K5 ls adv1e+06,1024,2.25,0.41,,0,,607,418,291,-6118,1306,0.08,0.63,0.2,7940,fail,"ETF vs peer-ETF median (no NAV/MCX data); entry at daily open print, 8bp/side"

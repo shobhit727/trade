@@ -1,5 +1,5 @@
 id,hypothesis,who_pays,data,rule,unseen_period
-C01,pooled GBM on all perps predicts 4h/1d/3d relative returns,slow and forced traders,1h perps+funding,market-neutral long top/short bottom,2025-01+ (features new; same prices seen by v1-v3)
+C01,"residual (BTC-beta-removed) momentum or reversal across perps; replaces LightGBM (owner: no self-trained models)",overreaction or slow diffusion of coin-specific news,4h+daily perps,rank beta-neutral residual over k bars; long/short quantiles,2025-01+
 C02,equal-weight blend of weak signals,diversified behavioural flows,1h+daily panel,rank-average long/short,2025-01+
 C03,funding carry with momentum filter,leveraged longs paying funding,funding+1h,short high funding not rising; long low funding,2025-01+ (carry seen by v1 to 2026)
 C04,spot-perp cash and carry many coins,leveraged longs,spot 1d+perp 1d+funding,long spot short perp when trailing funding high,2025-01+ (seen: v1 C2A)
