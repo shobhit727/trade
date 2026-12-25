@@ -6,7 +6,8 @@ if "eval" not in sys.argv or not (EV / "e06_x.pkl").exists():
     with contextlib.redirect_stdout(io.StringIO()): import daily_check as Q
     x = Q.N[Q.N.d >= "2022"]; pd.to_pickle(x, EV / "e06_x.pkl")
 x = pd.read_pickle(EV / "e06_x.pkl"); top = lambda q: q.sort_values(["d", "react"]).groupby("d").head(5)
-need = pd.concat([top(x), top(x[x.adv > 1e8]), top(x[x.adv > 2e8])]).drop_duplicates(["d", "s"])
+mis = set(pd.read_csv(EV / "mis.csv").s.astype(str)); nf = x[x.s.isin(mis) & ~x.fo.astype(bool)]                                   # rank after the filter, as book.py does
+need = pd.concat([top(nf), top(x), top(x[x.adv > 1e8]), top(x[x.adv > 2e8])]).drop_duplicates(["d", "s"])
 cm = pd.concat([pd.read_parquet(f, columns=["date", "symbol", "isin"]) for f in sorted(Path("data/nse_full").glob("cm_202[2-6]*.parquet"))]).dropna(); cm["symbol"] = cm.symbol.str.strip()
 SM = pd.read_pickle(EV / "symmap.pkl"); cm["symbol"] = [SM.get(a, a) for a in cm.symbol]; isin = cm.drop_duplicates(["date", "symbol"]).set_index(["date", "symbol"])["isin"]
 need["code"] = [isin.get((d, s)) for d, s in zip(need.d, need.s)]; need["f"] = [D1 / f"{c}_{d.to_period('M')}.pkl" for c, d in zip(need.code, need.d)]

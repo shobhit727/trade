@@ -28,3 +28,7 @@ The "not F&O" filter was added after seeing results. `GOAL.md` bans shorts and i
 **Entry orders (`entry.py`), 15 limit-order variants, same size caps as above:** a limit sell 30-60 bps below the opening print until 10:00, else skip, makes 1.9-2.1L after tax (t 3.4-3.6) against 1.8L (t 2.8) for
 the average-price entry. Small gain, chosen in-sample; 15 bps slippage still cuts it to 1.0L. Selling in the opening auction itself would be worth more, but auction depth in these stocks is unknown; the paper tool now records both prices.
 **Tax:** losses on same-day shares are speculative and cannot offset option profits. `combine.py` now applies this; the account figures barely change (3.51L instead of 3.53L at 10 bps).
+
+**Independent review (after the tables above).** No lookahead found. Fixed: covers locked at the upper limit now cost 2% extra (3 trades); brokerage was counted twice (6 bps, now 3.5 bps + Rs 47); the paper tool ignored the volume cap
+and could take a split or bonus for a fall. Corrected 2022-26 result, 5 bps a side: 2.7L pre-tax, **1.9L after tax, t 3.0**; 10 bps: 1.2L, t 1.9; limit entry (open -30 bps): 2.0L, t 3.6. November 2026 replay: -Rs 3,166 instead of -41,414
+(+Rs 43,028 if sold in the opening auction). 269 of 1,724 picks still lack 1-minute data because the download ranked before filtering; being fetched, so these figures are provisional. The account table above predates the fixes.

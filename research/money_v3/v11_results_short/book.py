@@ -1,5 +1,5 @@
 """Account result of the results-day short on Rs 21L with real 1-minute fills. Up to 5 stocks a day, Rs 4.2L each, at most 1% of daily value and 5% of the entry-window value.
-Costs: STT, exchange, SEBI, stamp, GST, brokerage (6 bps + Rs 47), plus slippage on top of the average traded price."""
+Costs: STT, exchange, SEBI, stamp, GST, brokerage (3.5 bps + Rs 47 brokerage), plus slippage on top of the average traded price."""
 import contextlib, io, sys, numpy as np, pandas as pd, warnings; warnings.filterwarnings("ignore")
 sys.path.insert(0, "."); sys.path.insert(0, "research/money_v3/v11_results_short")
 from research.money_v2.costs import fo_tax
@@ -11,7 +11,7 @@ W = {"open print": 1, "VWAP 09:16-09:20": 1, "VWAP 09:20-09:30": 2, "VWAP 09:30-
 def book(col, slip, K=5, filt=None, lev=1.):
     q = M if filt is None else M[filt(M)]; full = X if filt is None else X[filt(X)]                      # rank among ALL candidates, so missing data is not replaced by the next name
     pick = full.sort_values(["d", "react"]).groupby("d").head(K)[["d", "s"]]; q = q.merge(pick, on=["d", "s"]).dropna(subset=[col])
-    z = np.minimum(np.minimum(C * lev / K, .01 * q.adv), .05 * W[col] * q.val5); p = (z * (q[col] - .0006 - 2 * slip / 1e4) - 47).groupby(q.d).sum().reindex(cal).fillna(0)
+    z = np.minimum(np.minimum(C * lev / K, .01 * q.adv), .05 * W[col] * q.val5); p = (z * (q[col] - .00035 - 2 * slip / 1e4) - 47).groupby(q.d).sum().reindex(cal).fillna(0)
     return p, len(q) / max(1, len(pick)), z.mean() / 1e5, len(q)
 def show(n, *a, **k):
     p, cov, z, m = book(*a, **k); f = []
