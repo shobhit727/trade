@@ -1,10 +1,20 @@
-# money_v3 result (running log, updated 2026-12-24)
-**Goal:** Rs 30 lakh/yr after tax on Rs 21 lakh. **Best so far within the 15% overnight-crash limit: about Rs 2.0-2.2 lakh/yr**
-(4 stock strangles on their 2016-26 record, or the index plan on 2021-26; both land there). Hindsight in the selection; not cleared for real money.
+# money_v3 result (running log, updated 2026-12-25)
+**Goal:** Rs 30 lakh/yr after tax on Rs 21 lakh. **Best so far within the 15% overnight-crash limit: about Rs 2.5 lakh/yr**
+(30% NIFTY ETF, 30% gold ETF, 40% liquid, plus the index strangle; 2022-26, max drawdown -9.5%, crash loss 14.6%). Without options the same ETFs made 1.85L/yr over 2007-26. Hindsight in the selection; not cleared for real money.
 **Yardstick:** simply holding NIFTY 500 made 12.1%/yr after tax over 2007-26 (about Rs 2.5 lakh in an average year on Rs 21 lakh), with far deeper falls.
 Rules: `PROTOCOL.md`. Ranges are 31.2% F&O tax / no other income. Nothing here places orders.
 
-## Best plan today (`combine/`, whole lots, 2021 to Nov 2026)
+## Simple holdings beat most of the research (`v9_ban_short/etf_long.py`, taxed every year)
+| holding | L/yr after tax 2007-26 | 2013-18 (weak gold) | 2019-26 | max drawdown |
+|---|---|---|---|---|
+| 100% NIFTY ETF | 1.91 | 2.10 | 2.29 | -61% |
+| 50% NIFTY / 50% gold | **2.43** | 1.03 | 2.86 | -29% |
+| 30% NIFTY / 30% gold / 40% liquid | 1.85 | 0.99 | 2.10 | -16% |
+| 15% / 15% / 70% | 1.39 | 0.94 | 1.50 | -6% |
+
+The index strangle adds about Rs 0.35-0.4L/yr on top. Gold's 2019-26 run flatters every gold mix.
+
+## Earlier plan (`combine/`, whole lots, 2021 to Nov 2026)
 15% NIFTY ETF, 15% gold ETF, 70% liquid fund, plus options sold on top:
 | options sold | net Rs lakh/yr | -10% overnight gap | margin |
 |---|---|---|---|

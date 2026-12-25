@@ -13,6 +13,6 @@
 | Pooled ML book, market-hedged | 1.96L/yr after tax, t 2.0, drawdown -10% (2023-26) | inside a mix |
 | Intraday short of overnight risers, F&O stocks only | 2.6L/yr pre-tax, t 1.2, drawdown -44% | if auction fills cost under 3 bps a side |
 | 5 NSE rules with a signal before costs (price channel best, +10%/yr gross) | negative at half cost | as a filter on trades made anyway |
-| Short on first F&O-ban day, intraday | 3.3L/yr after tax 2022-26, but 0.4-0.8L pre-tax in 2025-26 | paper trade; revive if 2027 events fall 50+ bps |
+| Short on first F&O-ban day, intraday | 3.3L/yr after tax 2022-26 at 5 bps slippage, near zero in 2025-26, account drawdown over 20% | paper trade; revive if new events fall 50+ bps |
 | Volatility forecasts from Kronos / Chronos-2 | IC beyond trailing volatility 0.10-0.28 | choosing which stock strangles to sell |
 | Crypto spot vs quarterly futures basis (C05) | 0.5L/yr after tax, t 3.4, drawdown -0.9%; 0.04L if losses cannot be offset | if crypto tax allows offset |
