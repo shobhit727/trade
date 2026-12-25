@@ -189,6 +189,27 @@ def finish(i, name, p1, p2, g, lo, split, hi, rate, nvar, train_t, train_s, trai
     print(i, verdict, "var", nvar, "train t", row["t_train"], "Rs", row["train_Rs"], "| test t", row["t_test"], "evt", row["ev_t_test"], "n", evt[0], "bps", row["net_bps"],
           "Rs/yr", row["Rs_per_yr_on_21L_pre_tax"], "AT", row["Rs_after_tax"], "x2", row["x2cost_Rs"], "|", name, flush=True)
 
+def stress(i, ev, h, entry, K, hd, lo, split):
+    """x2 cost, signal one bar late, entry one bar later, by year, last 18m, 10 best names out, halted exits -30%."""
+    p1, p2, g, n, rate, (t, s, side, ep, xi) = run_port(ev, h, entry, K, hd)
+    yr = lambda p: p[lo:].sum() / ((T - lo) / 248)
+    te = lambda p: (round(stats(p, split, T)[0], 2), round(stats(p, split, T)[1]))
+    by = pd.Series(p1[lo:], index=dates[lo:]).groupby(dates[lo:].year).sum()
+    l18 = p1[dates >= dates[-1] - pd.DateOffset(months=18)].sum()
+    late = run_port((ev[0] + 1, ev[1], ev[2], ev[3]), h, entry, K, hd)[0]
+    later = run_port(ev, max(h, 2) if entry == "o" else h, "c", K, hd)[0]
+    t_, s_, sd_, ep_, xi_, xp_ = prep(ev, h, entry)
+    ci, co, _ = costs_bps(t_, s_, sd_, h, entry == "o")
+    best = pd.Series(sd_ * np.clip(xp_ / ep_ - 1, -.95, 3) - ci - co).groupby(s_).sum().nlargest(10).index.to_numpy()
+    k = ~np.isin(ev[1], best); drop = run_port(tuple(x[k] for x in ev), h, entry, K, hd)[0]
+    halted = np.isnan(CL[xi_, s_]) & (sd_ > 0)
+    ci2, co2, _ = costs_bps(t, s, side, h, entry == "o")
+    size = np.minimum(C / K, .01 * ADV[t, s])
+    xpp = CF[xi, s].copy(); bad = np.isnan(CL[xi, s]) & (side > 0); xpp[bad] *= .7
+    hp = sim(t, s, side, ep, xi, xpp, ci2, co2, size, O, CF, K, entry == "o", NR, NRO, hd)[0] if bad.any() else p1
+    print(f"STRESS {i}: full Rs/yr {yr(p1):.0f} test {te(p1)} | x2 {te(p2)} | sig+1 {te(late)} | close-entry {te(later)} | drop10 {te(drop)} full {yr(drop):.0f} | halted {int(bad.sum())} {te(hp)} | last18m Rs {l18:.0f} | years",
+          {int(a): round(b / 1e3) for a, b in by.items()}, "(Rs000)", flush=True)
+
 def evaluate(i, variants, start=None, Ks=(5, 15), hedges=(False, True), note="", min_tr=60):
     """variants: dict name -> (events, h, entry). start: first day of data for this idea."""
     lo = 0 if start is None else int(dates.searchsorted(start))
@@ -210,3 +231,4 @@ def evaluate(i, variants, start=None, Ks=(5, 15), hedges=(False, True), note="",
     sc, name, ev, h, entry, K, hd, tt, sh, yr = best
     p1, p2, g, n, rate, _ = run_port(ev, h, entry, K, hd)
     finish(i, f"{name} K={K} hedge={int(hd)}", p1, p2, g, lo, split, T, rate, nvar, tt, sh, yr, event_stats(ev, h, entry, split, T), note)
+    stress(i, ev, h, entry, K, hd, lo, split)

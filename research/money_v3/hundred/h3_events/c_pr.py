@@ -75,7 +75,7 @@ def E06():
     evaluate("E06", V, "2010-01-01", note="meeting dates from PR Bm notices")
 
 def bc_events():
-    x = rows(BC.dropna(subset=["PURPOSE", "SYMBOL"])); x["ex"] = pd.to_datetime(x.EX_DT.astype(str).str.strip(), format="%d/%m/%Y", errors="coerce"); x = x.dropna(subset=["ex"])
+    x = rows(BC.dropna(subset=["PURPOSE", "SYMBOL"]).rename(columns={"SYMBOL": "symbol"})); ds = x.EX_DT.astype(str).str.strip(); x["ex"] = pd.to_datetime(ds, format="%d/%m/%Y", errors="coerce").fillna(pd.to_datetime(ds, format="%Y-%m-%d", errors="coerce")); x = x.dropna(subset=["ex"])
     x["e"] = dates.searchsorted(x.ex); x["p"] = x.PURPOSE.str.upper()
     return x[(x.e < T - 1) & (x.e > x.i)].sort_values("i").drop_duplicates(["s", "e"])     # i = first day seen
 
@@ -98,7 +98,7 @@ def E09():
 def E10():
     x = bc_events(); y = x[x.p.str.contains("DIV")]
     amt = y.p.str.extract(r"R[SE]\.?\s*-?\s*(\d+(?:\.\d+)?)")[0].astype(float); e, s, fi = y.e.to_numpy(), y.s.to_numpy(), y.i.to_numpy()
-    yld = (amt.to_numpy() / RAW[e - 1, s]); print("E10 ex-div events", len(e), "with yield>2%", int((yld > .02).sum()))
+    yld = (amt.to_numpy() / RAW[np.minimum(fi, e - 1), s]); print("E10 ex-div events", len(e), "with yield>2%", int((yld > .02).sum()))
     V = {}
     for yl, n, side, liq in itertools.product((0, .01, .02, .04), (1, 3, 5, 10, 20, 30), (1, -1), (2e7, 2e8)):
         t = e - n - 1; k = (t >= fi) & (ADV[np.maximum(t, 0), s] >= liq) & ((yld > yl) if yl else True)          # buy n days before, out at last cum close

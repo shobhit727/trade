@@ -158,6 +158,15 @@ def side(W, s):
     if s == "ls": return W
     return np.clip(W, 0, None) if s == "long" else np.clip(W, None, 0)
 
+def stress(p, idea, W):
+    net = sim(p, W)[0]; d = daily(p, net.sum(1)); d = d[d.index >= TRAIN[0]]
+    by = d.groupby(d.index.year).sum() * CAP
+    te = lambda x: (round(tstat(x[x.index >= TEST[0]].to_numpy()), 2), round(float(x[x.index >= TEST[0]].sum()) / ((TEND - TEST[0]).days / 365.25) * CAP))
+    tot = net[p.t >= TRAIN[0]].sum(0); best = np.argsort(-tot)[:10]; W2 = W.copy(); W2[:, best] = 0
+    l18 = d[d.index >= TEND - pd.DateOffset(months=18)].sum() * CAP
+    print(f"STRESS {idea}: test {te(d)} | x2 {te(daily(p, sim(p, W, 2)[0].sum(1)))} | lag1 {te(daily(p, sim(p, np.nan_to_num(p.lag(W)))[0].sum(1)))} | drop10 {te(daily(p, sim(p, W2)[0].sum(1)))} | last18m Rs {l18:.0f} | years",
+          {int(a): round(b / 1e3) for a, b in by.items()}, "(Rs000)", flush=True)
+
 def select(p, idea, variants, default, overlay=True, note="", seen=""):
     """variants: {name: fn()->W}. Pick best TRAIN t over variants x gates x sides; TEST run once for the pick, the
     default, and the median of all variants (a 'random parameter' book)."""
@@ -189,6 +198,7 @@ def select(p, idea, variants, default, overlay=True, note="", seen=""):
         m = p.t >= TEST[0]
         lag = stats(p, p.lag(W), TEST)[0]["pre"]
         out[k] = (q, a, b, d, stats(p, W, TRAIN)[1], lag, float(net[m].min()))
+        if k == "pick": stress(p, idea, W)
     dflt = base[base.v == default].iloc[0]
     extra = dict(n=len(r), med_te=float(base.t_te.median()), dflt_te=float(dflt.t_te), pos_te=float((base.r_te > 0).mean()))
     for k, (q, a, b, d, dtr, lag, wn) in out.items():
