@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np, pandas as pd, requests
 sys.path.insert(0, "research/money_v2"); from fetch import day as nse_day
 E = Path("data/events"); D = Path("data/paper"); PICKS = Path("research/money_v3/v14_kelly_book/paper_picks.csv"); S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0"
-start = pd.Timestamp(sys.argv[1] if len(sys.argv) > 1 else "2026-12-24")      # START is the signal day; trades are the next trading day; replay = "replay" in sys.argv; today = pd.Timestamp(dt.date.today()); D.mkdir(parents=True, exist_ok=True)
+# START is the signal day; its trades are on the next trading day
+start = pd.Timestamp(sys.argv[1] if len(sys.argv) > 1 else "2026-12-24"); replay = "replay" in sys.argv; today = pd.Timestamp(dt.date.today()); D.mkdir(parents=True, exist_ok=True)
 def get(u, f):
     if f.exists(): return f.read_bytes()
     time.sleep(.4); r = S.get(u, timeout=60)
