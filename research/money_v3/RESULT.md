@@ -1,7 +1,7 @@
 # money_v3 result (running log, updated 2026-12-25)
 **Goal:** Rs 30 lakh/yr after tax on Rs 21 lakh. **Best so far within the 15% overnight-crash limit: about Rs 2.5 lakh/yr**
 (30% NIFTY ETF, 30% gold ETF, 40% liquid, plus the index strangle; 2022-26, max drawdown -9.5%, crash loss 14.6%). Without options the same ETFs made 1.85L/yr over 2007-26. Hindsight in the selection; not cleared for real money.
-**With the unproven results-day short added: about Rs 3.5-4.2 lakh/yr** (same crash loss, drawdown -12 to -13%). Paper trading decides.
+**With the pooled same-day shorts (`v14_kelly_book`): Rs 4.7-6.3 lakh/yr after tax at 10-5 bps slippage** (same crash loss, drawdown -17 to -20%, 2026 only 0.4-2.3 lakh). Paper trading decides.
 **Yardstick:** simply holding NIFTY 500 made 12.1%/yr after tax over 2007-26 (about Rs 2.5 lakh in an average year on Rs 21 lakh), with far deeper falls.
 Rules: `PROTOCOL.md`. Ranges are 31.2% F&O tax / no other income. Nothing here places orders.
 
@@ -49,7 +49,8 @@ and only about 4 names fit under 15%. Four names on the 2016-26 record: about Rs
 | `hundred/h2_ml_stocks` | one model over all NSE stocks | done | fail 20/20. Finds planted edges, but none beats equal-weighting the universe (excess t <= 1.3) |
 | `hundred/h3_events` | delivery, FII positions, bans, results, dividends, index changes | done, 20 ideas | one candidate, E06, judged in `v11_results_short`; E04 in `v9_ban_short`; the rest fail or shelf |
 | `v11_results_short` | short the day after a >2% fall on results, same day | done, paper trade | near miss: 1.9L/yr after tax on real 1-minute prices (t 3.0) after an independent review; 1.2L at 10 bps slippage |
-| `v12_intraday_drift` | next-day falls beyond results days | 1-minute test running | best rule false (locked stocks); faded gap-up short still open |
+| `v12_intraday_drift` | next-day falls beyond results days | done | fail alone: best rule false (locked stocks); faded gap-up short t 1.0 on 1-minute prices |
+| `v14_kelly_book` | three same-day shorts pooled, equal bets | **passed its frozen test**, paper trade | 4.0L/yr after tax at 5 bps (t 3.8), 2.3L at 10 bps; 2026 weak; drawdown -16% |
 | `v13_ipo` | one retail lot per IPO | done | shelf: at most about Rs 20,000 a year per person |
 | `v7_intraday_short` | short overnight risers within the day | done | fail. Rs 7L/yr after tax on paper, a loss once upper-circuit locks are included |
 | `v8_released_models` | released models as they are: Kronos, EXAONE-Forecast-for-Finance, Chronos-2 | done | fail. No usable direction skill; real volatility skill, not yet worth money. EXAONE's licence forbids trading use |

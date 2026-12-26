@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `research/money_v1`, `money_v2`, `money_v3`: after-tax strategy search across NSE, BSE and crypto. Research only, no change to `src/` or `GOAL.md`. Index: `research/README.md`.
 - Downloaders for NSE, BSE and Binance archives, including NSE single-stock options from 2016.
-- Paper-trading tool for the same-day results short (`research/money_v3/v11_results_short/paper.py`). Places no orders.
+- Paper-trading tool for the pooled same-day shorts (`research/money_v3/v14_kelly_book/paper.py`). Places no orders.
 
 ## [0.3.0] - 2026-08-31
 
