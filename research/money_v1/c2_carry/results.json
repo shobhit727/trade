@@ -1,0 +1,303 @@
+{
+ "frozen": {
+  "A": [
+   3,
+   30,
+   10,
+   0.2,
+   0.05
+  ],
+  "B": [
+   30,
+   100
+  ],
+  "n_configs_train": 40
+ },
+ "BTC_hold": {
+  "TRAIN": 0.5191,
+  "TEST": 0.1245
+ },
+ "A": {
+  "TRAIN": {
+   "start": "2020-06-01",
+   "end": "2023-12-31",
+   "years": 3.59,
+   "cagr": 0.0841,
+   "cagr_after_tax": 0.0585,
+   "sharpe": 7.65,
+   "sortino": 14.948,
+   "max_dd": -0.0036,
+   "calmar": 23.602,
+   "turnover_per_yr": 10.65,
+   "avg_gross": 0.441,
+   "cost_drag_per_yr": 0.0137,
+   "funding_per_yr": 0.0941,
+   "total_return": 0.336,
+   "worst_month": -0.0009,
+   "per_year": {
+    "2020": 0.0833,
+    "2021": 0.2175,
+    "2022": 0.0006,
+    "2023": 0.0123
+   },
+   "cagr_2x_cost": 0.0693,
+   "sharpe_2x_cost": 6.069,
+   "beta_btc": 0.001,
+   "beta_ew50": 0.001,
+   "avg_net_exposure": -0.221,
+   "top3": {
+    "names": [
+     "XLMUSDT",
+     "EOSUSDT",
+     "ETHUSDT"
+    ],
+    "share": 0.207
+   },
+   "tail": {
+    "worst_day": "2021-05-19",
+    "ret": -0.0026,
+    "worst_coin": "UNIUSDT",
+    "coin_pnl": -0.0004,
+    "legs": {
+     "SPOT_UNIUSDT": -0.0161,
+     "PERP_UNIUSDT": 0.0157
+    },
+    "top3_dd_days": [
+     "2021-05-19",
+     "2021-09-07",
+     "2020-06-01"
+    ]
+   },
+   "tax_legs": {
+    "cagr_after_tax_legs": -0.0474,
+    "years": {
+     "2020": {
+      "ret": 0.0833,
+      "spot_leg": 0.386,
+      "perp_leg": -0.3027,
+      "tax": 0.1204
+     },
+     "2021": {
+      "ret": 0.2175,
+      "spot_leg": 0.9079,
+      "perp_leg": -0.6903,
+      "tax": 0.2833
+     },
+     "2022": {
+      "ret": 0.0006,
+      "spot_leg": -0.0754,
+      "perp_leg": 0.0761,
+      "tax": 0.0237
+     },
+     "2023": {
+      "ret": 0.0123,
+      "spot_leg": 0.18,
+      "perp_leg": -0.1677,
+      "tax": 0.0562
+     }
+    },
+    "spot_total": 1.3368,
+    "perp_total": -1.0469
+   }
+  },
+  "TEST": {
+   "start": "2024-01-01",
+   "end": "2026-11-30",
+   "years": 2.92,
+   "cagr": 0.0106,
+   "cagr_after_tax": 0.006,
+   "sharpe": 1.296,
+   "sortino": 0.384,
+   "max_dd": -0.0133,
+   "calmar": 0.799,
+   "turnover_per_yr": 4.42,
+   "avg_gross": 0.165,
+   "cost_drag_per_yr": 0.0057,
+   "funding_per_yr": 0.0221,
+   "total_return": 0.0313,
+   "worst_month": -0.0075,
+   "per_year": {
+    "2024": 0.0447,
+    "2025": -0.0129,
+    "2026": 0.0001
+   },
+   "cagr_2x_cost": 0.0049,
+   "sharpe_2x_cost": 0.578,
+   "beta_btc": 0.001,
+   "beta_ew50": 0.0,
+   "avg_net_exposure": -0.083,
+   "top3": {
+    "names": [
+     "ORDIUSDT",
+     "XRPUSDT",
+     "ARBUSDT"
+    ],
+    "share": 0.339
+   },
+   "tail": {
+    "worst_day": "2025-03-18",
+    "ret": -0.0107,
+    "worst_coin": "BNXUSDT",
+    "coin_pnl": -0.0104,
+    "legs": {
+     "SPOT_BNXUSDT": -0.0104,
+     "PERP_BNXUSDT": 0.0
+    },
+    "top3_dd_days": [
+     "2025-03-18",
+     "2025-01-07",
+     "2024-09-05"
+    ]
+   },
+   "tax_legs": {
+    "cagr_after_tax_legs": -0.0071,
+    "years": {
+     "2024": {
+      "ret": 0.0447,
+      "spot_leg": -0.1223,
+      "perp_leg": 0.167,
+      "tax": 0.0521
+     },
+     "2025": {
+      "ret": -0.0129,
+      "spot_leg": -0.0037,
+      "perp_leg": -0.0093,
+      "tax": 0.0
+     },
+     "2026": {
+      "ret": 0.0001,
+      "spot_leg": 0.0011,
+      "perp_leg": -0.001,
+      "tax": 0.0004
+     }
+    },
+    "spot_total": -0.1144,
+    "perp_total": 0.1454
+   }
+  },
+  "null_test": {
+   "real": 1.296,
+   "null_mean": 2.0947400000000003,
+   "null_p95": 2.5504999999999995,
+   "p": 0.9104477611940298,
+   "n": 200
+  },
+  "mismatch": {
+   "coin_days_flagged_total": 27,
+   "excluded_coin_days": 718
+  },
+  "avg_names_held": 1.65,
+  "pct_days_flat": {
+   "TRAIN": 0.458,
+   "TEST": 0.74
+  }
+ },
+ "B": {
+  "TRAIN": {
+   "start": "2020-06-01",
+   "end": "2023-12-31",
+   "years": 3.59,
+   "cagr": 0.4147,
+   "cagr_after_tax": 0.2763,
+   "sharpe": 1.506,
+   "sortino": 2.412,
+   "max_dd": -0.2385,
+   "calmar": 1.739,
+   "turnover_per_yr": 34.09,
+   "avg_gross": 1.005,
+   "cost_drag_per_yr": 0.0372,
+   "funding_per_yr": 0.2061,
+   "total_return": 2.4697,
+   "worst_month": -0.1035,
+   "per_year": {
+    "2020": 0.3658,
+    "2021": 0.7171,
+    "2022": -0.1493,
+    "2023": 0.7391
+   },
+   "cagr_2x_cost": 0.3629,
+   "sharpe_2x_cost": 1.357,
+   "beta_btc": 0.004,
+   "beta_ew50": -0.006,
+   "avg_net_exposure": -0.001,
+   "top3": {
+    "names": [
+     "TRBUSDT",
+     "SOLUSDT",
+     "CRVUSDT"
+    ],
+    "share": 0.356
+   },
+   "tail": {
+    "worst_day": "2021-01-19",
+    "ret": -0.0609,
+    "worst_coin": "ENJUSDT",
+    "coin_pnl": -0.0304,
+    "legs": {
+     "ENJUSDT": -0.0304
+    },
+    "top3_dd_days": [
+     "2021-01-19",
+     "2021-01-27",
+     "2022-11-13"
+    ]
+   }
+  },
+  "TEST": {
+   "start": "2024-01-01",
+   "end": "2026-11-30",
+   "years": 2.92,
+   "cagr": -0.2003,
+   "cagr_after_tax": -0.2373,
+   "sharpe": -0.121,
+   "sortino": -0.163,
+   "max_dd": -0.7988,
+   "calmar": -0.251,
+   "turnover_per_yr": 37.52,
+   "avg_gross": 1.0,
+   "cost_drag_per_yr": 0.0412,
+   "funding_per_yr": 0.5965,
+   "total_return": -0.4792,
+   "worst_month": -0.4014,
+   "per_year": {
+    "2024": -0.0867,
+    "2025": 0.7031,
+    "2026": -0.6652
+   },
+   "cagr_2x_cost": -0.2327,
+   "sharpe_2x_cost": -0.193,
+   "beta_btc": -0.207,
+   "beta_ew50": -0.103,
+   "avg_net_exposure": -0.003,
+   "top3": {
+    "names": [
+     "MYXUSDT",
+     "RIVERUSDT",
+     "USELESSUSDT"
+    ],
+    "share": null
+   },
+   "tail": {
+    "worst_day": "2026-05-06",
+    "ret": -0.2256,
+    "worst_coin": "LABUSDT",
+    "coin_pnl": -0.1908,
+    "legs": {
+     "LABUSDT": -0.1908
+    },
+    "top3_dd_days": [
+     "2026-05-06",
+     "2026-06-10",
+     "2026-11-30"
+    ]
+   }
+  },
+  "null_test": {
+   "real": -0.121,
+   "null_mean": -0.42887000000000003,
+   "null_p95": 0.7462499999999995,
+   "p": 0.3383084577114428,
+   "n": 200
+  }
+ }
+}

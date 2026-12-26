@@ -1,0 +1,21 @@
+id,hypothesis,who_pays,data,rule,unseen_period
+C01,"residual (BTC-beta-removed) momentum or reversal across perps; replaces LightGBM (owner: no self-trained models)",overreaction or slow diffusion of coin-specific news,4h+daily perps,rank beta-neutral residual over k bars; long/short quantiles,2025-01+
+C02,equal-weight blend of weak signals,diversified behavioural flows,1h+daily panel,rank-average long/short,2025-01+
+C03,funding carry with momentum filter,leveraged longs paying funding,funding+1h,short high funding not rising; long low funding,2025-01+ (carry seen by v1 to 2026)
+C04,spot-perp cash and carry many coins,leveraged longs,spot 1d+perp 1d+funding,long spot short perp when trailing funding high,2025-01+ (seen: v1 C2A)
+C05,quarterly futures basis,leveraged longs,quarterly klines,long spot short quarterly when annualised basis high,2025-01+ (new)
+C06,open-interest shocks,forced or crowded positioning,metrics,follow/fade OI jumps with price sign,2025-01+ (new)
+C07,long/short ratio extremes,crowded retail,metrics,fade extreme ratio / follow top traders,2025-01+ (new)
+C08,liquidation cascade reversal,liquidated longs,1h+OI,buy after large down hour with OI drop,2025-01+ (seen: v3 crash family without OI)
+C09,premium-index mean reversion,impatient leverage,premiumIndexKlines 1h,fade extreme premium,2025-01+ (new)
+C10,BTC/ETH leads alts 1m-1h,slow alt market makers,1m klines,trade alt after leader move,2025-01+ (seen: v3 at 1h)
+C11,cointegrated pairs,temporary relative flows,1h perps,z-score of rolling hedge residual,2025-01+ (new)
+C12,short new listings hedged,listing hype buyers,1h perps,short day k hold h stop; hedge,2025-01+ (seen: v3 2024-26)
+C13,delisting announcements,forced exit of holders,Binance announcement list+1h,short at next hour after announcement,2025-01+ (new)
+C14,weekend and hour-of-day seasonality,session flows,1h perps,hold fixed hours,2025-01+ (seen: v3 calendar)
+C15,volatility breakout with trailing exit,trend chasers,1h perps,channel/vol breakout with trailing stop,2025-01+ (seen: v1 C3 daily)
+C16,vol-targeted long/short trend top-50,under-reaction,1d/1h,sign of trend scaled by inverse vol,2025-01+ (seen: v1)
+C17,maker-only execution filled only on trade-through,takers,1h high/low,limit orders for short-horizon reversal,2025-01+
+C18,grid / market making wide-spread coins,takers,1m,grid with trade-through fills,2025-01+ (new)
+C19,cross-exchange gaps and INR USDT premium,segmented capital,CoinDCX+OKX public candles,premium mean reversion / transfer arb,2025-01+ (new)
+C20,BTC trend spot only,under-reaction,spot/perp 1h,MA/breakout long or cash,2025-01+ (seen: MA rule)

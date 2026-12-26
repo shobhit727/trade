@@ -1,0 +1,21 @@
+id,hypothesis,why_pays,data,rule,unseen_period
+H2-01,LightGBM lambdarank on all stocks,cross-sectional anomalies: retail lottery/underreaction,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-02,LightGBM regression on rank target,"same, non-linear interactions",NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-03,Ridge on rank features,linear premia,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-04,Elastic net,sparse linear premia,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-05,Small MLP,non-linearities,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-06,Equal-weight composite of signals,"known premia, no fitting",NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-07,IC-weighted composite,premia persistence,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-08,Target horizon 1/5/20/60d,horizon of mispricing,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-09,Target raw vs sector-neutral vs risk-adjusted,cleaner labels,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-10,Long-only top 10/20/50 delivery,concentration premium,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-11,Turnover-aware rank bands,cost saving,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-12,Large-cap vs mid/small with tier slippage,illiquidity premium,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-13,"Long top short bottom via stock futures, whole lots",spread without beta,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-14,Long top hedged with NIFTY futures,alpha without beta,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-15,Regime switch to cash/gold,drawdown avoidance,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-16,Meta-labelling momentum picks,filter bad momentum,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-17,Volatility targeting,vol clustering,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-18,"F&O features only (basis, OI, IV, skew, PCR)",informed derivative flow,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-19,Feature ablation: price-only vs +season/liquidity/F&O,which data pays,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12
+H2-20,Ensemble of all models,variance reduction,NSE cm/fo/so/idx bhavcopy 2006-2026,"weekly; signal at close, trade next open; yearly walk-forward with embargo",2023-07..2026-12

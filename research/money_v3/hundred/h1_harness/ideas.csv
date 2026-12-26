@@ -1,0 +1,21 @@
+id,hypothesis (the harness is flawed because...),why it matters,data,rule,unseen period
+H01,planted per-day drift on an in-grid rule is not found,power of pipeline,NSE shuffled+real bars,run.one on planted prices; drift 0..20bps/day,stitched test windows
+H02,planted daily IC 0.01-0.1 is not found / smallest detectable edge,power,same,drift=IC*sigma,same
+H03,shuffled returns produce an edge (leak),negative control,same,level 0 on shuffled,same
+H04,NIFTY500 B&H not reproduced,data check,idx parquet,CAGR compare,-
+H05,12-1 momentum premium / NSE momentum index not reproduced,data+engine check,stock panel,top30 12-1 and WML gross,2010-26
+H06,signal is shifted one day (lookahead or stale),timing,NSE/crypto,pos shift -1 and +1,2010-26
+H07,charges differ from published rates,costs,zerodha/binance pages,compare,-
+H08,costs eat a real signal,costs,o1 grid,cost 0 / charges only / half / 1x,2010-26
+H09,fill assumption penalises,fills,o1 grid,next open vs same close vs OHLC4 vs next close,2010-26
+H10,-50% on dead stocks too harsh,survivorship,o1 grid,haircut 0/50/100,2010-26
+H11,idle cash at 0% handicaps,benchmarking,o1 books,credit 6%,2010-26
+H12,20 slots / sizing handicaps,sizing,o1 books,5/10/20/50/all slots,2010-26
+H13,long-only handicaps,constraint,o1 grid,long-short gross and net,2010-26
+H14,train and test window length handicaps,walk-forward design,o1 grid,train 2/4/8/all; test 6m/1y/2y,2010-26
+H15,neighbourhood median / min trades objective handicaps,objective,o1 grid,peak; mean return; min trades 1/20,2010-26
+H16,60 random evaluations too few / wrong optimiser,optimiser,subset,random 60/2000 vs TPE vs CMA-ES vs DE,2010-26
+H17,per-instrument fitting overfits; pooled or shrunk better,optimiser,o1 grid,pooled and lambda shrinkage,2010-26
+H18,objective should be portfolio-level,optimiser,o1 grid,pick (strategy;params) on EW-portfolio train Sharpe,2010-26
+H19,buy-and-hold is the wrong benchmark,benchmark,o1 books,same-exposure EW benchmark,2010-26
+H20,data/eligibility bugs (window lookahead; corp-action erasure; dividends; v6 stale legs/costs),data,panel; fo; bse,audits,-

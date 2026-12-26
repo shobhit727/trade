@@ -1,0 +1,129 @@
+{
+ "TRAIN": {
+  "start": "2020-06-01",
+  "end": "2023-12-31",
+  "years": 3.59,
+  "cagr": 0.4224,
+  "cagr_after_tax": 0.2947,
+  "sharpe": 1.643,
+  "sortino": 2.201,
+  "max_dd": -0.1809,
+  "calmar": 2.336,
+  "turnover_per_yr": 6.88,
+  "avg_gross": 0.158,
+  "cost_drag_per_yr": 0.0066,
+  "funding_per_yr": -0.033,
+  "total_return": 2.5386,
+  "worst_month": -0.08,
+  "cagr_2x_cost": 0.4132,
+  "sharpe_2x_cost": 1.615,
+  "top3_pnl_share_abs": 0.45,
+  "top3_pnl_share_of_net": 0.545,
+  "avg_net_exp": 0.158,
+  "max_gross": 2.0,
+  "beta_btc": 0.144,
+  "beta_ew50": 0.113,
+  "per_year": {
+   "2020": 0.603,
+   "2021": 0.322,
+   "2022": 0.0,
+   "2023": 0.67
+  }
+ },
+ "TEST": {
+  "start": "2024-01-01",
+  "end": "2026-11-30",
+  "years": 2.92,
+  "cagr": 0.0853,
+  "cagr_after_tax": 0.0589,
+  "sharpe": 0.448,
+  "sortino": 0.564,
+  "max_dd": -0.2728,
+  "calmar": 0.313,
+  "turnover_per_yr": 7.95,
+  "avg_gross": 0.221,
+  "cost_drag_per_yr": 0.0076,
+  "funding_per_yr": -0.0205,
+  "total_return": 0.2698,
+  "worst_month": -0.1049,
+  "cagr_2x_cost": 0.0771,
+  "sharpe_2x_cost": 0.418,
+  "top3_pnl_share_abs": 0.518,
+  "top3_pnl_share_of_net": 1.192,
+  "avg_net_exp": 0.221,
+  "max_gross": 2.095,
+  "beta_btc": 0.23,
+  "beta_ew50": 0.163,
+  "per_year": {
+   "2024": 0.1,
+   "2025": 0.132,
+   "2026": 0.02
+  }
+ },
+ "bench": {
+  "TRAIN": {
+   "btc_bh": {
+    "cagr": 0.3111,
+    "cagr_after_tax": 0.1505,
+    "sharpe": 0.744,
+    "max_dd": -0.7889
+   },
+   "btc_scaled_same_vol": {
+    "cagr": 0.1543,
+    "cagr_after_tax": 0.0801,
+    "sharpe": 0.739,
+    "max_dd": -0.3911,
+    "scale": 0.363
+   }
+  },
+  "TEST": {
+   "btc_bh": {
+    "cagr": 0.0496,
+    "cagr_after_tax": -0.0085,
+    "sharpe": 0.337,
+    "max_dd": -0.5458
+   },
+   "btc_scaled_same_vol": {
+    "cagr": 0.0532,
+    "cagr_after_tax": 0.0155,
+    "sharpe": 0.333,
+    "max_dd": -0.3234,
+    "scale": 0.529
+   }
+  }
+ },
+ "reference_btc5_50_eth15_80": {
+  "TRAIN": {
+   "cagr": 0.5735,
+   "cagr_after_tax": 0.3559,
+   "sharpe": 1.138,
+   "max_dd": -0.5817,
+   "avg_gross": 0.578,
+   "turnover_per_yr": 9.48
+  },
+  "TEST": {
+   "cagr": 0.1921,
+   "cagr_after_tax": 0.1305,
+   "sharpe": 0.681,
+   "max_dd": -0.3729,
+   "avg_gross": 0.529,
+   "turnover_per_yr": 10.01
+  }
+ },
+ "null": {
+  "real_sharpe": 0.448,
+  "p_shift": 0.3880597014925373,
+  "shift_mean": 0.35755,
+  "shift_p95": 0.8062999999999996,
+  "p_scramble": 0.5472636815920398,
+  "scramble_mean": 0.4357599999999999,
+  "scramble_p95": 0.6752499999999999,
+  "n": 200
+ },
+ "frozen": {
+  "fam": "ens_don",
+  "speed": null,
+  "uni": 10,
+  "mode": "LFG"
+ }
+}

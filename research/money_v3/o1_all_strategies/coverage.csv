@@ -1,0 +1,92 @@
+strategy,kernel,parameters (default [range]),status,note,worst_agreement_3_paramsets
+absolute_momentum,kernels.k_roc_th,period=30 [3..200]; threshold=0.0 [0.0..0.15],exact,,1.0
+adaptive_allocation,kernels.k_roc_th,period=20 [3..200]; threshold=0.005 [0.001..0.15],exact,,1.0
+adx_trend,kernels.k_adx,period=14 [3..60]; threshold=25 [10..40],simplified,"Wilder recursion over full history, not 300-bar window",1.0
+anchored_vwap,kernels.k_vwap_dev,period=50 [3..200]; threshold=0.02 [0.003..0.3],exact,as coded: VWAP of whole 300-bar window; period only sets warmup,1.0
+atr_breakout_strategy,kernels.k_atr_breakout,period=14 [3..200]; multiplier=1.5 [0.25..4],exact,,1.0
+atr_trailing_stop,kernels.k_atr_trailing,period=14 [3..100]; multiplier=2 [0.5..6],exact,,1.0
+basket,kernels.k_roc_th,period=20 [3..200]; threshold=0.015 [0.001..0.15],exact,single-name momentum despite the name,1.0
+bollinger_band_squeeze,kernels.k_squeeze,period=20 [3..200]; threshold=0.05 [0.01..0.25],exact,,1.0
+bollinger_bands,kernels.k_bollinger,period=20 [3..200]; n_std=2 [1..3]; entry=1 [0.3..1.5],exact,,1.0
+breakout_momentum_strategy,kernels.k_breakout_mom,period=20 [3..200]; mom_period=10 [2..100],exact,,1.0
+cci_strategy,kernels.k_cci,period=20 [3..200]; entry=100 [50..250],exact,,1.0
+cmf_strategy,kernels.k_cmf,period=20 [3..200]; upper=0.1 [0..0.3]; lower=-0.1 [-0.3..0],exact,,1.0
+cointegration_strategy,kernels.k_coint,period=30 [10..120]; entry=1 [0.5..3],simplified,partner leg = market proxy (NSE EW index / BTC); only this leg traded,
+correlation_gate,kernels.k_corr_gate,period=20 [5..120]; threshold=0.01 [0.001..0.15]; min_correlation=0.3 [0..0.8],simplified,benchmark = market proxy,
+cross_sectional_strategy,kernels.k_roc_th,period=20 [3..200]; threshold=0.015 [0.001..0.15],exact,single-name momentum despite the name,1.0
+cumulative_delta_strategy,kernels.k_cum_delta,window=30 [3..200],exact,,1.0
+dema_strategy,kernels.k_dema,period=20 [3..100],simplified,"EMA over full history, not 300-bar window",1.0
+dispersion_strategy,kernels.k_dispersion,period=30 [3..200]; entry=1 [0.25..2.5],exact,as coded: z-score uses whole 300-bar window,1.0
+distance_moving_average,kernels.k_dist_fade,period=20 [3..200]; threshold=0.03 [0.003..0.3],exact,,1.0
+donchian_channel,kernels.k_donchian,period=20 [3..200],exact,,1.0
+dual_momentum_strategy,kernels.k_ema_cross,fast=10 [2..60]; slow=30 [10..200],exact,,1.0
+dual_moving_average,kernels.k_ema_cross,fast=20 [2..60]; slow=50 [10..200],exact,,1.0
+ema_cross_strategy,kernels.k_ema_cross,fast=12 [2..60]; slow=26 [10..200],exact,,1.0
+ensemble_signals_strategy,kernels.k_ensemble,period=20 [3..200]; rsip=14 [3..50]; min_votes=2 [1..3],exact,,1.0
+fisher_transform,kernels.k_fisher,period=10 [3..100]; entry=0.5 [0.2..3],exact,,1.0
+flag_pattern,kernels.k_flag,period=5 [3..40],exact,,1.0
+funding_basis_strategy,kernels.k_dist_follow,period=20 [3..200]; threshold=0.0 [0.0..0.1],exact,"as coded: price vs SMA, no funding data used",1.0
+funding_trend_strategy,kernels.k_trend_roc,period=30 [3..200]; threshold=0.005 [0.001..0.15],exact,as coded: price only,1.0
+gap_strategy,kernels.k_gap,period=2 [1..20]; threshold=0.005 [0.001..0.08],exact,with opens fed,1.0
+garch_classic_strategy,kernels.k_garch,period=14 [3..60]; multiplier=1.2 [1.02..1.6],exact,,1.0
+gaussian_strategy,kernels.k_gaussian,period=30 [3..200]; entry=0.8 [0.25..3],exact,,1.0
+hull_moving_average,kernels.k_hull,period=20 [4..100],exact,,1.0
+implied_realized_volatility,kernels.k_impl_real,period=14 [3..60]; threshold=0.005 [0.003..0.08],exact,"as coded: ATR/price only, no implied vol",1.0
+inside_bar_pattern,kernels.k_inside_bar,,exact,no effective parameter: default = optimised = random,1.0
+kama_strategy,kernels.k_kama,period=20 [4..100],simplified,"recursion over full history, not 300-bar window",0.9946666666666668
+keltner_channel,kernels.k_keltner_fade,period=20 [3..200]; multiplier=2 [0.5..4],exact,,1.0
+keltner_momentum_strategy,kernels.k_keltner_mom,period=20 [3..200]; multiplier=2 [0.5..4],exact,,1.0
+linear_regression_channel,kernels.k_linreg,period=20 [5..200]; multiplier=2 [0..2.5],exact,,1.0
+liquidation_hunt_strategy,kernels.k_liq_hunt,period=14 [3..60],exact,period only sets warmup; effectively 1-day sign,1.0
+macd_momentum_strategy,kernels.k_macd,fast=12 [3..40]; slow=26 [15..150]; signal=9 [2..30],exact,,1.0
+macd_strategy,kernels.k_macd,fast=12 [3..40]; slow=26 [15..150]; signal=9 [2..30],exact,identical code to macd_momentum,1.0
+meta_strategy,kernels.k_meta,period=20 [3..200],exact,as coded: close vs SMA (no meta logic in the file),1.0
+mfi_strategy,kernels.k_mfi,period=14 [3..60]; upper=80 [60..95]; lower=20 [5..40],exact,,1.0
+momentum_factor_strategy,kernels.k_roc_th,period=20 [3..200]; threshold=0.005 [0.001..0.15],exact,,1.0
+momentum_volatility,kernels.k_mom_vol,period=14 [3..60]; momperiod=20 [3..200]; threshold=0.01 [0.001..0.15],exact,,1.0
+moving_average_cross,kernels.k_sma_cross,fast=10 [2..60]; slow=30 [10..200],exact,,1.0
+multi_factor_strategy,kernels.k_multi_factor,period=20 [3..200]; rsip=14 [3..50],exact,,1.0
+nr4_pattern,kernels.k_nr4,period=4 [2..30],exact,,1.0
+nse_intraday_trading (NseOrb),,,not testable,intraday opening-range: needs sub-day bars; returns 0 on daily bars,
+nse_intraday_trading (VwapRevert),,,not testable,"intraday session VWAP; resets daily, never fires on daily bars",
+on_balance_volume,kernels.k_obv,period=20 [3..200],exact,as coded: sign of last signed volume; period only sets warmup,1.0
+open_range_breakout,kernels.k_open_range,period=15 [3..100],exact,as coded: range of the oldest bars of the 300-bar window,1.0
+price_channel_strategy,kernels.k_price_channel,period=20 [3..200],exact,,1.0
+rate_of_change,kernels.k_roc_th,period=10 [3..200]; threshold=0.01 [0.001..0.15],exact,,1.0
+rectangle_pattern,kernels.k_price_channel,period=20 [3..200],exact,identical code to price_channel,1.0
+regime_switch_strategy,kernels.k_regime,period=20 [3..200]; adx_p=14 [3..40],exact,,1.0
+regression_strategy,kernels.k_regression,period=20 [5..200],exact,,1.0
+relative_strength_strategy,kernels.k_roc_th,period=20 [3..200]; threshold=0.005 [0.001..0.15],exact,single-name momentum despite the name,1.0
+resistance_strategy,kernels.k_resistance,period=20 [3..200],exact,long-only,1.0
+rolling_cross,kernels.k_roll_cross,fast=10 [2..60]; slow=30 [10..200],exact,,1.0
+rsi_momentum_strategy,kernels.k_rsi_mom,period=14 [2..60]; upper=55 [50..70]; lower=45 [30..50],exact,,1.0
+rsi_strategy,kernels.k_rsi,period=14 [2..60]; lower=30 [10..45]; upper=70 [55..90],exact,,1.0
+spot_futures_arbitrage,kernels.k_zfade,period=30 [3..200]; entry=1 [0.25..3],exact,"as coded: price z-score, no futures data used",1.0
+squeeze_strategy,kernels.k_squeeze,period=20 [3..200]; squeeze_vol=0.05 [0.01..0.25],exact,identical code to bollinger_band_squeeze,1.0
+stablecoin_peg_strategy,kernels.k_dist_fade,period=60 [3..200]; entry=0.005 [0.002..0.2],exact,,1.0
+stochastic_strategy,kernels.k_stoch,period=14 [3..100]; lower=20 [5..40]; upper=80 [60..95],exact,,1.0
+supertrend_strategy,kernels.k_supertrend,period=10 [3..60]; multiplier=3 [1..6],simplified,"bands recursed over full history, not 300-bar window",1.0
+support_strategy,kernels.k_support,period=20 [3..200],exact,short-only: never trades in NSE long/flat,1.0
+tema_strategy,kernels.k_tema,period=20 [3..100],simplified,"EMA over full history, not 300-bar window",1.0
+time_series_strategy,kernels.k_time_series,period=40 [3..200]; threshold=0.0 [-0.05..0.1],exact,,1.0
+trend_mean_reversion,kernels.k_trend_cont,slow=40 [10..200]; period=20 [3..100]; entry=1.5 [0.25..3],exact,,1.0
+trend_momentum_strategy,kernels.k_trend_mom,fastperiod=10 [2..60]; slow=40 [10..200]; momperiod=15 [3..120]; threshold=0.01 [0.001..0.15],exact,,1.0
+trend_volume_strategy,kernels.k_trend_volume,period=20 [3..200]; vol_ratio=1.2 [0.8..3],exact,,1.0
+triangle_pattern,kernels.k_dist_follow,period=20 [3..200]; width_pct=0.02 [0.003..0.3],exact,,1.0
+triple_moving_average,kernels.k_triple_ma,fast=5 [2..30]; mid=15 [8..80]; slow=30 [20..200],exact,,1.0
+volatility_expansion,kernels.k_vol_expansion,period=1 fixed; multiplier=1.8 [1.0..3.5],exact,,1.0
+volatility_scaling,kernels.k_vol_scaling,period=14 [3..60]; min_vol=0.001 [0.001..0.08],exact,,1.0
+volatility_target,kernels.k_vol_target,period=14 [3..60]; target=0.01 [0.004..0.05],exact,,1.0
+volume_momentum_strategy,kernels.k_volume_momentum,period=20 [3..200]; threshold=0.01 [0.001..0.15],exact,,1.0
+volume_profile_strategy,kernels.k_dist_follow,period=20 [3..200]; threshold=0.005 [0.001..0.15],exact,,1.0
+volume_spike_strategy,kernels.k_volume_spike,period=20 [3..200]; mult=2 [1.1..5],exact,long-only,1.0
+volume_weighted_momentum,kernels.k_vw_momentum,period=20 [3..140]; threshold=0.01 [0.001..0.15],exact,,1.0
+vwap_strategy,kernels.k_vwap_dev,period=20 [3..200]; threshold=0.01 [0.003..0.3],exact,as coded: VWAP of whole 300-bar window,1.0
+williams_r_strategy,kernels.k_williams,period=14 [3..100]; lower=-80 [-95..-60]; upper=-20 [-40..-5],exact,,1.0
+zscore_strategy,kernels.k_zscore,period=20 [3..200]; entry=0.8 [0.25..2.5],exact,as coded: z over whole 300-bar window,1.0
+trend_following,kernels.k_trend_following,fast=12 [3..60]; slow=26 [15..200]; adx_period=14 [5..40]; adx_threshold=20 [5..35]; atr_period=14 [5..40]; atr_multiplier=2 [1..5],exact,,1.0
+mean_reversion,kernels.k_mean_reversion,lookback=20 [5..100]; z_entry=2 [0.8..3]; z_exit=0.5 [0..1]; rsi_period=14 [2..30]; rsi_oversold=30 [15..45]; rsi_overbought=70 [55..85]; bb_period=20 [5..100]; bb_std=2 [1..2.5]; trend_period=0 fixed; take_profit=0.02 [0.01..0.2]; stop_loss=0.02 [0.01..0.2]; max_hold_bars=48 [3..100],exact,,1.0
+stat_arb,kernels.k_stat_arb,lookback=60 [10..200]; z_entry=2 [1..3]; z_exit=0.4 [0..1]; min_correlation=0.3 [0..0.8],simplified,leg B = market proxy; only leg A traded,
+ml_strategy,kernels.k_ml,lookback=100 [60..500]; horizon=5 [1..20]; threshold=0.55 [0.5..0.65],simplified,own 5-feature logistic regression in numba; repo's feature set/classifier not reproduced,
+funding_arb,funding.py,"min_funding_rate 1e-5..1e-3 (log), basis_entry_bps -5..30, basis_exit_bps -10..10",simplified,"crypto only; daily bars, daily funding/3 as the 8h rate, spot+perp legs",
+market_making,,,not testable,Avellaneda-Stoikov quoting needs an order book / tick data,

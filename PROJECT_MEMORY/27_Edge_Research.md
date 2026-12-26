@@ -312,3 +312,14 @@ success bar (beat buy&hold risk-adjusted, MDD < 15% target still unmet —
 portfolio-level 22.6%). Aggressive remains available behind `--profile
 aggressive` but is not recommended until short-side edge is demonstrated in
 its own right (e.g., regime-gated shorts), not just leverage on trend flips.
+
+## Update 2026-12-23: money search (NSE, BSE, crypto)
+
+Later work lives in `research/money_v1` to `money_v3`; index in `research/README.md`, current status in `research/money_v3/RESULT.md`.
+Tuning every catalogue strategy per instrument found no edge. Selling index and stock options is the only near-pass, limited by overnight crash risk, and conflicts with `GOAL.md` section 3.
+
+**2026-12-25:** all 100 experiments finished, no full pass. Best plan about Rs 2.45L/yr after tax on Rs 21L (2022-26, chosen with hindsight). Best open lead: shorting stocks the day after a >2% fall on results, same day only; paper record from 28 Dec 2026.
+
+**2026-12-26:** pooling three weakly correlated same-day shorts (results fall, faded gap-up, first F&O-ban day) passed a test frozen beforehand: t 3.8 on 1-minute prices 2022-26 at 5 bps. Account about Rs 4.7-6.3L/yr after tax, but 2026 is weak and fills in the first minutes decide it. Paper record from 28 Dec 2026: `research/money_v3/v14_kelly_book/paper.py`.
+
+**2026-12-26, later:** opening prices overshot for 15 years and stopped doing so in 2026 (142 bps gross in 2011, 39 in 2025, 7 in 2026). The pooled short book depends on this, so its forecast is doubtful until the paper record says otherwise.
