@@ -18,3 +18,4 @@
 | Crypto spot vs quarterly futures basis (C05) | 0.5L/yr after tax, t 3.4, drawdown -0.9%; 0.04L if losses cannot be offset | if crypto tax allows offset |
 | Results-day short (`v11_results_short`) | 1.8L/yr after tax, t 2.8 | paper record from 28 Dec 2026 |
 | IPO applications (`v13_ipo`) | up to Rs 20,000/yr per person | subscription data, or as a side habit |
+| Two-sided opening-auction trade (`v15_auction`) | 1.4L/yr after tax 2022-26, negative in 2026 | gross back above 30 bps for two quarters |

@@ -86,6 +86,7 @@ for x in P.itertuples():
     n = dict(day=d.date(), symbol=x.symbol, src=x.src, rs=x.rs); late = "" if replay or pd.Timestamp(x.made) < d + pd.Timedelta(hours=3, minutes=30) else " LATE"; n["list_made"] = x.made + late
     if len(y):
         t = y.ts.dt.hour * 60 + y.ts.dt.minute; tp = (y.h + y.l + y.c) / 3; vw = lambda a, b: (tp * y.v)[(t >= a) & (t < b)].sum() / max(1, y.v[(t >= a) & (t < b)].sum()); b = vw(910, 920); n["rs"] = round(min(x.rs, .05 * (tp * y.v)[(t >= 555) & (t < 560)].sum()))
+        n["open_gap_pct"] = round((y.o.iloc[0] / W["close"].at[x.signal, x.symbol] - 1) * 100, 2)      # v15 filter: only >= 0 has a long record
         up = y[t >= 905]; b *= 1.02 if len(up) and up.h.max() == up.l.min() and up.h.max() >= y.h.max() * .9999 and up.h.max() / y.o.iloc[0] - 1 > .03 else 1      # locked at the upper limit
         for k, e in (("net_auction", y.o.iloc[0]), ("net_0915", vw(555, 556)), ("net_0916_20", vw(556, 561))): n[k] = round(n["rs"] * (1 - b / e - .00135) - 47) if b and e else None
     rows.append(n)

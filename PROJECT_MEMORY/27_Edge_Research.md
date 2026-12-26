@@ -321,3 +321,5 @@ Tuning every catalogue strategy per instrument found no edge. Selling index and 
 **2026-12-25:** all 100 experiments finished, no full pass. Best plan about Rs 2.45L/yr after tax on Rs 21L (2022-26, chosen with hindsight). Best open lead: shorting stocks the day after a >2% fall on results, same day only; paper record from 28 Dec 2026.
 
 **2026-12-26:** pooling three weakly correlated same-day shorts (results fall, faded gap-up, first F&O-ban day) passed a test frozen beforehand: t 3.8 on 1-minute prices 2022-26 at 5 bps. Account about Rs 4.7-6.3L/yr after tax, but 2026 is weak and fills in the first minutes decide it. Paper record from 28 Dec 2026: `research/money_v3/v14_kelly_book/paper.py`.
+
+**2026-12-26, later:** opening prices overshot for 15 years and stopped doing so in 2026 (142 bps gross in 2011, 39 in 2025, 7 in 2026). The pooled short book depends on this, so its forecast is doubtful until the paper record says otherwise.

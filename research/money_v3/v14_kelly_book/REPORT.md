@@ -11,6 +11,7 @@ Inverse-variance, Kelly and a NIFTY futures hedge add almost nothing over equal 
 **Not fully unseen:** each source alone was already looked at on 2022-26, and the gap rule was picked on 2010-21, so the 2010-21 figure is flattering.
 
 # Result (2026-12-26): PASSED the frozen test. Paper trade; not cleared for real money
+**Warning added later the same day (`v15_auction`):** all of the 2026 profit came from trades that never worked before 2026; the part with a long record lost money in 2026. The effect may have ended.
 94% of picks had 1-minute data. Rs L/yr pre-tax on Rs 21L (after tax in brackets):
 | | 2022-26 | 2022-24 | 2025 | 2026 | max DD |
 |---|---|---|---|---|---|
